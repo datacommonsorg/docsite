@@ -171,6 +171,7 @@ If you receive an alert, you will need to take some remedial action. The first t
 The following diagram shows the communication flows between the various components that make up a Data Commons Platform instance:
 
 ![DCP network](/assets/images/dcp/dcp_network1.png)
+*Default ingress and egress paths between Data Commons Platform components*
 
 There are a few important points to note:
 * The only component that has external communication with the public internet is the Cloud Run Data Commons service. It accepts traffic on the `run.app` domain, which is managed by Google and assigned ephemeral IP addresses from a shared pool. The only calls it makes to services outside the Google network are to the Google Data Commons, at `api.datacommons.org`. The Ingestion Helper Cloud Run service is configured to only allow internal traffic. 
@@ -193,6 +194,7 @@ Therefore, we recommend that you use your own "custom" VPC for these resources. 
 By default, the next time you run the ingestion workflow, the Batch and Dataflow workers will be started in that VPC and subnet. In addition, the Cloud Run service is configured to connect to the VPC for outgoing traffic to private ranges. This is necessary for connecting to Cloud Memorystore: it is hosted in a Google-managed VPC that only accepts traffic from a peered custom VPC. This is how the egress traffic flows now:
 
 ![DCP network](/assets/images/dcp/dcp_network2.png)
+*Egress paths with `enable_network = true` (and `enable_redis = true`)* 
 
 #### Configure an existing shared VPC
 
@@ -227,7 +229,8 @@ Regardless of whether or not you use Cloud Memorystore for Redis, you may have s
 
 In that case, the egress flows look like this:
 
-![DCP network](/assets/images/dcp/dcp_network2.png)
+![DCP network](/assets/images/dcp/dcp_network3.png)
+*Egress paths with `enable_network = true`, `network_vpc_egress_mode = ALL_TRAFFIC` and `network_enable_cloud_nat = true`*
 
 All traffic from Cloud Run services and jobs to Cloud API services, including Spanner, Storage, and Artifact Registry, and to the external internet is routed through the VPC. 
 
@@ -236,7 +239,9 @@ However, the Cloud Run service needs to make calls to the external internet; wit
 In your `terraform.tfvars` file, add the following:
 
 <pre>
+enable_network = true
 network_vpc_egress_mode = ALL_TRAFFIC
+network_enable_cloud_nat = true
 </pre>
 
 When you set this option, Terraform also provisions a Cloud Router, called <code><span data-var="instance"><var>Your DCP instance</var></span>-dc-router</code> and a NAT gateway called <code><span data-var="instance"><var>Your DCP instance</var></span>-dc-nat</code>. To view the details for your new router, go to <https://console.cloud.google.com/hybrid/routers/list> for your project. To view details for your new NAT gateway, go to <https://console.cloud.google.com/net-services/nat/list>.
