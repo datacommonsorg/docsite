@@ -15,11 +15,11 @@ has_children: true
 
 The Data Commons [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro) service gives AI agents access to the Data Commons knowledge graph and returns data related to statistical variables, topics, and observations. It allows end users to formulate complex natural-language queries interactively, get data in textual, structured or unstructured formats, and download the data as desired. For example, depending on the agent, a user can answer high-level questions such as "give me the economic indicators of the BRICS countries", view simple tables, and download a CSV file of the data in tabular format.
 
-The MCP service returns data from datacommons.org ("base") by default. It can also be configured to query a Custom Data Commons instance. 
+The MCP service returns data from datacommons.org by default. It can also be configured to query a Custom Data Commons instance. 
 
-For base Data Commons, the server is available as a hosted managed deployment to which you can connect from any AI agent running locally or remotely.
+For Google Data Commons, the server is available as a hosted managed deployment to which you can connect from any AI agent running locally or remotely.
 
-![base Data Commons](/assets/images/mcp1.png)
+![Google Data Commons](/assets/images/mcp1.png)
 
 ## Tools
 
@@ -44,15 +44,6 @@ The server currently supports the following tools:
    - "What are the current rice exports from Sri Lanka to Australia?"
    - "Which African countries has China provided the most financial aid to?"
 
-## Skills
-
-The MCP server has a library of skills packaged as MCP resources. The skills are recipes or "playbooks" that give detailed instructions to agents on how to interact with the server. Each skill is specialized for a different kind of workflow, including:
-
-* Queries for indicators and observations tied directly to a single, specified place, e.g. "France"
-* Queries for indicators and observations across contained-in places or sub-regions inside a parent location, e.g. "all countries in South America"
-* Queries for indicators and observations involving multiple places with directional relationships between them, e.g. "Canada to/from the United States"
-
-If you're curious, you can see the library at <https://github.com/datacommonsorg/agent-toolkit/tree/main/packages/datacommons-mcp/datacommons_mcp/instructions/agent_api/skills>{: target="_blank"}.
 
 ## Clients
 
@@ -61,7 +52,6 @@ To connect to the Data Commons MCP Server, you can use any available AI applicat
 ## Unsupported features
 
 At the current time, the following are not supported:
-- Non-geographical ("custom") entities
 - Events
 - Exploring nodes and relationships in the graph
 - Returning data formatted for graphic visualizations
