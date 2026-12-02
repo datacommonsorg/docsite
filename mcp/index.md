@@ -25,25 +25,18 @@ For Google Data Commons, the server is available as a hosted managed deployment 
 
 The server currently supports the following tools:
 
-- `search_indicators`: Searches for available variables and/or topics (a hierarchy of sub-topics and member variables) for a given place or metric. This allows queries such as:
+- `search_indicators`: Searches for available variables and/or topics (a hierarchy of sub-topics and member variables) for a given entity or metric. This allows queries such as:
    - "Tell me what data you have about health in Egypt."
    - "What census data do you have for Canada?"
-- `search_child_indicators`: Searches for available variables and topics for contained-in places of a specified type. This allows queries such as:
-   - "What census data do you have for the U.S. states?"
-   - "Do you have GDP data for Eastern European countries?"
 - `get_variable_metadata`: Returns more detailed data about candidate indicators, such as sources, available dates, etc. This allows queries such as:
    - "What are the sources of data you have about health in Egypt?"
    - "How far back does your population data for Canada go?"
-- `get_observations`: Fetches statistical time-series data for a given variable and place. This allows queries such as:
+- `resolve_entities`: Returns the Data Commons ID (DCID) for a given variable or entity. This allows queries such as:
+   - "What is the DCID for Palo Alto High School?"
+   - "Get the DCIDs for all states in the U.S.A."
+- `get_observations`: Fetches statistical time-series data for a given variable and entity. This allows queries such as:
    - "List the population of Canada since 1964."
    - "What are the current populations of China and India?"
-- `get_child_observations`: Fetches statistical time-series data for all contained-in places of a specified type. This allows queries such as:
-   - "Compare the life expectancy between different countries in South America."
-   - "Rank-order the GDP for all countries in Eastern Europe."
-- `get_multi_entity_observations`: Fetches statistical time-series data for observations involving places that have a directional relationship. This allows queries such as:
-   - "What are the current rice exports from Sri Lanka to Australia?"
-   - "Which African countries has China provided the most financial aid to?"
-
 
 ## Clients
 
