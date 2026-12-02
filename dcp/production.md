@@ -161,7 +161,7 @@ Once you've set up one or more notification channels, do the following:
 #### Take remedial action
 
 If you receive an alert, you will need to take some remedial action. The first thing to check is the stage at which a failed workflow got stuck:
-1. Go to the Cloud Console page for your workflow: if you're using the default workflow name, this is <code>https://pantheon.corp.google.com/workflows/workflow/<span data-var="region"><var>GCP region</var></span>/<span data-var="instance"><var>Your DCP instance</var></span>-dc-ingestion-workflow/executions?project=<span data-var="project"><var>Project ID</var></span></code>.
+1. Go to the Cloud Console page for your workflow: if you're using the default workflow name, this is <code>https://console.cloud.google.com/workflows/workflow/<span data-var="region"><var>GCP region</var></span>/<span data-var="instance"><var>Your DCP instance</var></span>-dc-ingestion-workflow/executions?project=<span data-var="project"><var>Project ID</var></span></code>.
 2. Click on the latest stalled or failed execution.
 3. Click the **Steps** tab. If the **launch_and_poll_dataflow** and **run_postprocessing_job** steps succeeded, the database should be in an OK state: [Release the lock](/dcp/emergency.html#release) and use the `datacommons` CLI to run the workflow again. 
 
@@ -175,10 +175,11 @@ If you receive an alert, you will need to take some remedial action. The first t
 The following diagram shows the communication flows between the various components that make up a Data Commons Platform instance:
 
 ![DCP network](/assets/images/dcp/dcp_network1.png)
+
 *Default ingress and egress paths between Data Commons Platform components*
 
 There are a few important points to note:
-* The only component that has external communication with the public internet is the Cloud Run Data Commons service. It accepts traffic on the `run.app` domain, which is managed by Google and assigned ephemeral IP addresses from a shared pool. The only calls it makes to services outside the Google network are to the Google Data Commons, at `api.datacommons.org`. The Ingestion Helper Cloud Run service is configured to only allow internal traffic. 
+* The only component that has external communication with the public internet is the Cloud Run Data Commons service. It accepts traffic on the `run.app` domain, which is managed by Google and assigned ephemeral IP addresses from a shared pool. The only calls it makes to services on the public internet are to the Google Data Commons, at `api.datacommons.org`. The Ingestion Helper Cloud Run service is configured to only allow internal traffic. 
 * In addition to sending requests to Cloud Spanner and Cloud Storage (pictured), the Cloud Run services, Cloud Run jobs, and Cloud Batch jobs also send requests to Google Cloud services that are not Data Commons Platform instance resources: Vertex AI, for generating embeddings, and the Artifact Registry, for pulling Docker container images. All of these services provide access via public APIs on public IP addresses; however, Google routes the traffic through Google's internet backbone network without exiting to the public internet.
 * The Cloud Batch and Dataflow jobs start up Cloud Compute Engine workers that must run in a virtual private cloud (VPC). GCP assigns a "default" VPC and subnet to your project, so when the Data Commons workflow triggers those jobs, the workers are automatically assigned to the default private subnet. (The reason the Cloud Workflow can communicate with these components is because it actually calls service APIs that are hosted in the regular Google Cloud "control plane": the Dataflow and Batch APIs are separate clients that manage the workers in the "data plane". The workflow has no direct communication with the workers.)
 
@@ -191,13 +192,14 @@ There are several steps you should take, depending on how much network isolation
 
 ### Configure a custom virtual private cloud (VPC) {#vpc}
 
-Cloud Batch and Dataflow workers must run on a [VPC subnet](https://docs.cloud.google.com/vpc/docs/vpc). If you haven't created a "custom" VPC, GCP starts them in the "default" VPC that is assigned to every GCP project. This is an "auto-mode" VPC, which creates one subnetwork in every GCP region. This is excessive for Data Commons, which only runs in a single region and therefore only needs a single subnetwork. In addition, if you plan to use Cloud Memorystore for Redis, a web caching solution which we strongly recommend for boosting query serving performance, you _must_ have a custom VPC. Finally, GCP does not recommend using the default VPC for production usage, as it may create subnetworks with IP ranges that collide. 
+Cloud Batch and Dataflow workers must run on a [VPC subnet](https://docs.cloud.google.com/vpc/docs/vpc){: target="_blank"}. If you haven't created a "custom" VPC, GCP starts them in the "default" VPC that is assigned to every GCP project. This is an "auto-mode" VPC, which creates one subnetwork in every GCP region. This is excessive for Data Commons, which only runs in a single region and therefore only needs a single subnetwork. In addition, if you plan to use Cloud Memorystore for Redis, a web caching solution which we strongly recommend for boosting query serving performance, you _must_ have a custom VPC. Finally, GCP does not recommend using the default VPC for production usage, as it may create subnetworks with IP ranges that collide. 
 
 Therefore, we recommend that you use your own "custom" VPC for these resources. The Data Commons Terraform allows you to create a new VPC and subnet, or provide a shared one you are already using. Custom VPC networks and subnetworks in Data Commons Platform carry zero cost.
 
 By default, the next time you run the ingestion workflow, the Batch and Dataflow workers will be started in that VPC and subnet. In addition, the Cloud Run service is configured to connect to the VPC for outgoing traffic to private ranges. This is necessary for connecting to Cloud Memorystore: it is hosted in a Google-managed VPC that only accepts traffic from a peered custom VPC. This is how the egress traffic flows now:
 
 ![DCP network](/assets/images/dcp/dcp_network2.png)
+
 *Egress paths with `enable_network = true` (and `enable_redis = true`)* 
 
 {:.no_toc}
@@ -230,21 +232,25 @@ To view details about new VPC and subnet and view flow logs, go to <https://cons
 
 ### Optional: Send all Cloud Run egress traffic through the VPC {#alltraffic}
 
-Regardless of whether or not you use Cloud Memorystore for Redis, you may have security policies that require all outgoing traffic to be sent through the VPC. If you don't want any public IP addresses to be exposed, and/or you want all outgoing traffic to the internet to be monitored and logged, you can configure Cloud Run to route all traffic through the VPC. 
+Regardless of whether or not you use Cloud Memorystore for Redis, you may have security policies that require all outgoing traffic to be sent through the VPC. If you don't want any public IP addresses to be exposed, and/or you want all outgoing Cloud Run traffic to the internet to be monitored and logged, you can configure the Cloud Run service to route all traffic through the VPC. 
 
 In that case, the egress flows look like this:
 
 ![DCP network](/assets/images/dcp/dcp_network3.png)
-*Egress paths with `enable_network = true`, `network_vpc_egress_mode = ALL_TRAFFIC` and `network_enable_cloud_nat = true`*
+
+*Egress paths with `enable_network = true`, `network_create_vpc = true` and `network_vpc_egress_mode = ALL_TRAFFIC` and `network_enable_cloud_nat = true`*
 
 All traffic from Cloud Run services and jobs to Cloud API services, including Spanner, Storage, and Artifact Registry, and to the external internet is routed through the VPC. 
 
-However, the Cloud Run service needs to make calls to the external internet; without a public IP address, this is not possible. Enabling this traffic requires network address translation. In GCP, this means provisioning a Cloud Router that provides a NAT gateway. This incurs additional cost; see below. 
+However, the Cloud Run service needs to make calls to the external internet; without a public IP address, this is not possible. Enabling this traffic requires network address translation. In GCP, this means provisioning a Cloud Router that provides a NAT gateway. This incurs additional cost; see below.
+
+> **Note:** You can only enable Cloud NAT on a new VPC you create in Data Commons. For an existing VPC, you need to enable it outside of Data Commons Terraform.
 
 In your `terraform.tfvars` file, add the following:
 
 <pre>
 enable_network = true
+network_create_vpc = true
 network_vpc_egress_mode = ALL_TRAFFIC
 network_enable_cloud_nat = true
 </pre>
