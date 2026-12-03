@@ -8,7 +8,7 @@ parent: MCP - Query data interactively with an AI agent
 {:.no_toc}
 # Use MCP
 
-This page describes how to run a local agent and connect to a Data Commons MCP server to query datacommons.org, using the centrally hosted server at `https://api.datacommons.org/mcp`. 
+This page describes how to run a local agent and connect to a Data Commons MCP server to query datacommons.org, using the centrally hosted server at `https://api.datacommons.org/mcp/*`. 
 
 For procedures for Custom Data Commons instances, please see instead [Use MCP tools](/custom_dc/mcp.html).
 
@@ -29,8 +29,8 @@ The MCP server provides endpoints for different versions. For most casual, inter
 
 | Endpoint | Description |
 |----------|-------------|
-| /mcp     | Equivalent to the latest version of the server (e.g. v2). Recommended for interactive use. |
-| /mcp/v2  | Provides 4 tools, including the new `resolve_entities` (details in [Tools](index.md#tools)). Removes 3 "child/parent" tools and all skills. Recommended if your application depends on the tools available in this version. |
+| /mcp/latest   | The latest version of the server (equivalent to the latest version number). See details about tools and resources on the [main page](index.md). Recommended for interactive use. |
+| /mcp/v2  | Provides 4 tools, including a new `resolve_entities` (details in [Tools](index.md#tools)) tool. Removes 3 "child/parent" tools and all skills. Recommended if your application depends on the tools available in this version. |
 | /mcp/v1  | Provides 6 tools (3 "child/parent" tools) and 3 skills. Recommended if your application depends on the 3 child tools and skills. |
 
 {: #antigravity}
