@@ -36,11 +36,11 @@ Finally, an R client library is available from a third-party provider, [Tidy Int
 {: #get-key}
 ## API keys
 
-A key is required for APIs to authenticate and authorize requests at the endpoint `api.datacommons.org` as follows:
+A key is required to authenticate and authorize requests at the endpoint `api.datacommons.org` as follows:
 - All REST [V2](rest/v2/index.md) APIs
 - [Python and Pandas V2](python/v2/index.md) APIs
 - Data Commons MCP server requests. These are served by `api.datacommons.org/mcp`. 
-- All requests coming from a custom Data Commons instance
+- All requests coming from a Custom Data Commons instance
 
 A key is currently not required for the following, although this may change in the future:
 - Google Sheets
