@@ -53,7 +53,6 @@ Data Commons API keys are managed by a self-service portal. To obtain an API key
 To use the key in requests, see the relevant documentation:
 - [REST V2 APIs](/api/rest/v2/index.html#authentication).
 - [Python/Pandas V2 APIs](api/python/v2/index.html#authentication).
-- For NL APIs in DataGemma, see the Colab notebooks in [https://github.com/datacommonsorg/llm-tools/tree/main/notebooks](https://github.com/datacommonsorg/llm-tools/tree/main/notebooks){: target="_blank"}
 
 
 
