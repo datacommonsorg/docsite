@@ -27,7 +27,7 @@ The server currently supports the following tools:
 
 - `search_indicators`: Searches for available variables and/or topics (a hierarchy of sub-topics and member variables) for a given entity or metric. This allows queries such as:
    - "Tell me what data you have about health in Egypt."
-   - "What census data do you have for Canada?"
+   - "What data do you have about Chicago schools?"
 - `get_variable_metadata`: Returns more detailed data about candidate indicators, such as sources, available dates, etc. This allows queries such as:
    - "What are the sources of data you have about health in Egypt?"
    - "How far back does your population data for Canada go?"
