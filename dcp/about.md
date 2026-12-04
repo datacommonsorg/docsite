@@ -13,7 +13,7 @@ noindex: true
 
 The following diagram shows the architecture of Data Commons Platform.
 
-![DCP architecture](/assets/images/dcp_prod.png)
+![DCP architecture](/assets/images/dcp/dcp_prod.png)
 
 Data Commons Platform consists of the following Google Cloud Platform services:
 
