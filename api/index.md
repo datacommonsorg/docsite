@@ -36,13 +36,11 @@ Finally, an R client library is available from a third-party provider, [Tidy Int
 {: #get-key}
 ## API keys
 
-A key is required for APIs to authenticate and authorize requests, as follows:
-- All REST [V2](rest/v2/index.md) APIs. These requests are served by endpoints at `api.datacommons.org`.
-- [Python and Pandas V2](python/v2/index.md) APIs, also served by `api.datacommons.org`.
+A key is required to authenticate and authorize requests at the endpoint `api.datacommons.org` as follows:
+- All REST [V2](rest/v2/index.md) APIs
+- [Python and Pandas V2](python/v2/index.md) APIs
 - Data Commons MCP server requests. These are served by `api.datacommons.org/mcp`. 
-- All requests coming from a custom Data Commons instance. These are also served by `api.datacommons.org`.
-- Data Commons MCP server requests. These are served by `api.datacommons.org/mcp`.
-- Data Commons NL API requests (used by the [DataGemma](https://ai.google.devgit/gemma/docs/datagemma){: target="_blank"} tool). These are served by endpoints at `nl.datacommons.org`.
+- All requests coming from a Custom Data Commons instance
 
 A key is currently not required for the following, although this may change in the future:
 - Google Sheets
@@ -55,7 +53,6 @@ Data Commons API keys are managed by a self-service portal. To obtain an API key
 To use the key in requests, see the relevant documentation:
 - [REST V2 APIs](/api/rest/v2/index.html#authentication).
 - [Python/Pandas V2 APIs](api/python/v2/index.html#authentication).
-- For NL APIs in DataGemma, see the Colab notebooks in [https://github.com/datacommonsorg/llm-tools/tree/main/notebooks](https://github.com/datacommonsorg/llm-tools/tree/main/notebooks){: target="_blank"}
 
 
 
