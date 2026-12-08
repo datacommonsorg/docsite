@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Frequently asked questions
-nav_order: 13
-parent: Build your own Data Commons
+nav_exclude: true
+noindex: true
 ---
 
 {:.no_toc}
