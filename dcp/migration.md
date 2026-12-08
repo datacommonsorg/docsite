@@ -1,6 +1,21 @@
+---
+layout: default
+title: Migrate from Custom Data Commons
+nav_exclude: true
+noindex: true
+include_scripts: 
+  - /assets/js/user-supplied-variables.js
+  - /assets/js/syntax_highlighting.js
+---
+
+* TOC
+{:toc}
+
+# Migrate from Custom Data Commons to Data Commons Platform
+
 ## Overview of changes
 
-The following section describes how the Platform differs from Custom Data Commons.
+The following section describes how the Data Commons Platform differs from Custom Data Commons.
 
 ### Infrastructure
 
