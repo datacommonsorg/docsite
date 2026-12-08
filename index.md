@@ -12,12 +12,12 @@ Data Commons offers many different ways to consume its data:
 
 - [Interact with the website](#interact), datacommons.org
 - [Learn about the data sources](#learn)
-- [Query the base data directly](#query), interactively and programmatically
+- [Query the data directly](#query), interactively and programmatically
 - [Embed data visualizations](#embed) in your own site
 - [Download data in CSV format](#download), for offline analysis
 
 There are also several options for providing new data to Data Commons:
-- [Contribute data to the base Data Commons](#contribute-data)
+- [Contribute data to Google Data Commons](#contribute-data)
 - [Host your own data site](#custom) using Data Commons' web framework 
 
 > **Tip:** To use this documentation with an LLM, point the agent to <https://docs.datacommons.org/llms.txt>.
@@ -46,7 +46,7 @@ There are several options for directly querying the data, without accessing the 
 
 ## Embed Data Commons visualizations in your website {#embed}
 
-Data Commons provides a [Web components API](/api/web_components/index.html) that makes it a snap to embed various chart elements in your own site, such as scatter plots, maps, pie charts, and many more, using the base Data Commons data.
+Data Commons provides a [Web components API](/api/web_components/index.html) that makes it a snap to embed various chart elements in your own site, such as scatter plots, maps, pie charts, and many more, using the Data Commons data.
 
 ## Download data for offline analysis {#download}
 
@@ -57,7 +57,7 @@ Data Commons provides tools for downloading its data in CSV format. To preview a
 
 ## Contribute data to datacommons.org {#contribute-data}
 
-We are always looking to expand the data available from the base Data Commons site, datacommons.org. If you are interested in contributing data, please file a ticket in our [IssueTracker](https://issuetracker.google.com/issues/new?component=1660823&template=2053232&pli=1){: target="_blank"}.
+We are always looking to expand the data available from the Google Data Commons site, datacommons.org. If you are interested in contributing data, please file a ticket in our [IssueTracker](https://issuetracker.google.com/issues/new?component=1660823&template=2053232&pli=1){: target="_blank"}.
 
 ## Develop and host a Data Commons site with your own data {#custom}
 
