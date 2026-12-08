@@ -23,7 +23,7 @@ For Google Data Commons, the server is available as a hosted managed deployment 
 
 ## Tools
 
-The latest version of the server currently supports the following tools:
+The server currently supports the following tools:
 
 - `search_indicators`: Searches for available variables and/or topics (a hierarchy of sub-topics and member variables) for a given entity or metric. This allows queries such as:
    - "Tell me what data you have about health in Egypt."
