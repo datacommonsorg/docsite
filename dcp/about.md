@@ -72,7 +72,7 @@ The core Data Commons Platform consists of the following Google Cloud Platform s
 
 ## Requirements and cost
 
-You will need A [GCP](http://console.cloud.google.com) billing account and project.
+You will need a [GCP](http://console.cloud.google.com) billing account and project.
 
 > **Note:** Data Commons does not support local development.
 
