@@ -8,10 +8,11 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
+{:.no_toc}
+# Migrate from Custom Data Commons to Data Commons Platform
+
 * TOC
 {:toc}
-
-# Migrate from Custom Data Commons to Data Commons Platform
 
 ## Overview of changes
 
