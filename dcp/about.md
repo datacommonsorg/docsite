@@ -70,7 +70,7 @@ Data Commons Platform consists of the following Google Cloud Platform services:
 * [Cloud Batch](https://cloud.google.com/batch){: target="_blank"} – execution of ingestion preprocessing logic 
 * (Optional) [Memorystore for Redis](https://docs.cloud.google.com/memorystore/docs/redis){: target="_blank"} – data caching engine to boost query performance
 
-> **Note**: You have full control and ownership of your data, which will live in Cloud Storage and Spanner data stores that you own and manage. Your data is never transferred to the Data Commons data stores managed by Google; see full details in this [FAQ](/dcp/faq.html#data-security). 
+> **Note**: You have full control and ownership of your data. Your data is stored in a Cloud Storage bucket and a Spanner database, both of which you own and manage. Your data is never transferred to the Data Commons data stores managed by Google; see full details in this [FAQ](/dcp/faq.html#data-security). 
 
 In addition to the data, Data Commons Platform consists of several Docker container images: 
 - 3 containers for ingesting and loading your data and embeddings used for natural-language processing
@@ -78,13 +78,11 @@ In addition to the data, Data Commons Platform consists of several Docker contai
 
 ## Requirements and cost
 
-Data Commons Platform runs on Google Cloud Platform (GCP), using Google Cloud Run, a serverless solution that provides auto-scaling and other benefits. You will need the following:
-
-- A [GCP](http://console.cloud.google.com) billing account and project
+Data Commons Platform runs on Google Cloud Platform (GCP), using Google Cloud Run, a serverless solution that provides auto-scaling and other benefits. You will need A [GCP](http://console.cloud.google.com) billing account and project
 
 > **Note:** Data Commons does not support local development.
 
-In terms of development time and effort, to launch a site with custom data in compatible format and no UI customization, you can expect it to take less than three weeks. If you need substantial UI customization it may take up to four months.
+In terms of development time and effort, to launch a site with your data in compatible format, you can expect it to take between 3 weeks and 4 months, depending on the personnel you have available.
 
 The cost of running a site on Google Cloud Platform depends on the size of your data, the traffic you expect to receive, and the amount of geographical replication you want. For a singly-homed service with 5 GB of data serving 1 M queries per month, you can expect a cost of approximately $400 per month. 
 
@@ -96,5 +94,5 @@ You can get precise information and cost estimation tools at [Google Cloud prici
 - Cloud Dataflow
 - Cloud Workflows
 
-You may also need Cloud Networking, Cloud Load balancing, and Redis Memorystore (see [Productionize your instance](production.md) for details).
+You may also need Cloud Networking, Cloud Load balancing, Cloud Memorystore for Redis, and Cloud Monitoring. See [Productionize your instance](production.md) for details.
 
