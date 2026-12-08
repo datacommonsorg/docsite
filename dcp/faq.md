@@ -32,7 +32,7 @@ Note that you cannot apply fine-grained access restrictions, such as access to s
 
 ### Will my data or queries end up in Google Data Commons? {#data-security}
 
-Your user queries, observations data, or property values are never transferred to Google Data Commons. Your Data Commons instance does make API calls to the Google Data Commons instance (as depicted in [this diagram](/assets/images/dcp/dcp_prod.png)) in the following instances:
+Your user queries, observations data, or property values are never transferred to Google Data Commons. Your Data Commons instance does make API calls to the Google Data Commons service (as depicted in [this diagram](/assets/images/dcp/dcp_prod.png)) in the following scenarios:
 - At data load time, API calls are made from your instance to the Google instance to resolve entity names to [DCIDs](/glossary.html#dcid); for example, if your data refers to a particular country name, your instance will send an API request to look up its DCID. 
 - At run time, for calls to the Resolve API, if you are using the default "target" setting, the Mixer server issues two requests for observations: a SQL query to your Spanner database and an API call to the Google Data Commons database. These requests only include DCIDs and contain no information about the original query or context of the user request. The data is joined by entity DCIDs.
 
