@@ -24,8 +24,8 @@ Your Data Commons instance is deployed on the Google Cloud Platform (GCP).
 If you have the resources to develop and maintain a Data Commons instance, this is a good option for the following use cases:
 
 - You want to host your data on your own website, and take advantage of Data Commons APIs and AI support.
-- You want to add your own data to Google Data Commons but want to maintain ownership of the Cloud data.
-- You want to add your own private data to Data Commons, and restrict access to it.
+- You want to overlay your data with Google Data Commons data but want to maintain ownership of the Cloud deployment and data.
+- You want to overlay your private data with Google Data Commons data, and restrict access to it.
 
 For the following use cases, you don't need your own Data Commons: 
 
@@ -41,6 +41,7 @@ For the following use cases, you don't need your own Data Commons:
 | Model Context Protocol (MCP) server | yes | yes |
 | REST APIs                                                   |  yes | yes |
 | Python and Pandas API wrappers                               |  yes  | yes |
+| SDMX APIs        | yes |
 | Interactive tools (Exploration tools, Statistical Variable Explorer, etc.) |  yes  |   no    |
 | Access controls | n/a | yes, using any supported Cloud Run mechanisms<sup>1</sup> |
 | Fine-grained data access controls<sup>2</sup> |  no | no | 
@@ -78,17 +79,15 @@ You will need a [GCP](http://console.cloud.google.com) billing account and proje
 
 In terms of development time and effort, to launch a site with your data in compatible format, you can expect it to take between 3 weeks and 4 months, depending on the personnel you have available.
 
-The cost of running a Data Commons instance depends on the size of your data, the traffic you expect to receive, and the amount of replication you want. For a singly-homed service with 5 GB of data serving 1 M queries per month, you can expect a cost of approximately $400 per month. 
+The cost of running a Data Commons instance depends on the size of your data, the traffic you expect to receive, and the throughput you want. For a singly-homed service with 5 GB of data serving 1 M queries per month, you can expect a cost of approximately $400 per month. 
 
-You can get precise information and cost estimation tools at [Google Cloud pricing](https://cloud.google.com/pricing){: target="_blank"}. A Data Commons setup must include:
-- Cloud Spanner
+You can get precise information and cost estimation tools at [Google Cloud pricing](https://cloud.google.com/pricing){: target="_blank"}. The major cost drivers are Cloud Spanner and Cloud Run services. You will also need the following, but their cost is orders of magnitude less:
 - Cloud Storage
-- Cloud Run jobs and services
+- Cloud Run jobs
 - Cloud Batch
 - Cloud Dataflow
-- Cloud Workflows
 
-For a fully operational production instance, you may also need:
+For a fully operational, robust production instance, you may also want:
 * Cloud Networking
 * Cloud Load balancing
 * Cloud Memorystore for Redis
