@@ -37,7 +37,7 @@ For the following use cases, you don't need your own Data Commons:
 
 | Feature                                                      |  Google Data Commons | Your Data Commons instance |
 |--------------------------------------------------------------|--------------------|---------------------|
-| Natural language query interface                            | yes  |  yes, using a custom-built MCP client |
+| Natural language query interface                            | yes  |  yes, using any MCP client |
 | Model Context Protocol (MCP) server | yes | yes |
 | REST APIs                                                   |  yes | yes |
 | Python and Pandas API wrappers                               |  yes  | yes |
