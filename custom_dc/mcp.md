@@ -161,27 +161,3 @@ To connect to a server running in Google Cloud, see [Connect an AI agent to the 
     The server name can be anything you want; for example, `datacommons-mcp-local`.
 1. Run the IDE or CLI as usual.
 1. Start sending [natural-language queries](/mcp/run_tools.html#sample-queries).
-
-### Use the sample agent
-
-1. Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/), a Python package manager.
-1. Start the services container if it's not already running.
-1. From the desired directory, clone the `agent-toolkit` repo:
-```bash
-git clone https://github.com/datacommonsorg/agent-toolkit.git
-```
-  > Tip: You do not need to install the Google ADK; when you use the [command we provide](/mcp/run_tools.html#run-sample) to start the agent, it downloads the ADK dependencies at run time.
-1. Modify [`packages/datacommons-mcp/examples/sample_agents/basic_agent/agent.py`](https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/examples/sample_agents/basic_agent/agent.py){: target="_blank"} to set the `url` parameter of the `StreamableHTTPConnectionParams` object. 
-   <pre>
-   ...
-   tools=[McpToolset(
-         connection_params=StreamableHTTPConnectionParams(
-            url="http://localhost:8080/mcp",
-            ...
-          )
-         )
-        ]
-   ...
-   </pre>
-1. Customize the agent as desired, as described in [Customize the agent](/mcp/run_tools.html#customize-agent).
-1. Start the agent as described in [Run the startup commands](/mcp/run_tools.html#run-sample).
