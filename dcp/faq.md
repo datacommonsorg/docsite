@@ -38,11 +38,7 @@ Your user queries, observations data, or property values are never transferred t
 
 ## AI support
 
-### Does the model use any Google technologies, such as Vertex AI?
+### Are Google AI technologies used?
 
-Yes. The ingestion workflow uses Vertex AI to generate embeddings for your statistical variables and topics. The embeddings are stored in your Spanner database. In addition, Vertex AI is used at run time (by the Mixer) when the Resolve API is triggered against variables and topics. All calls to Vertex AI are made from your GCP project, not touching any other project or Google Data Commons. 
-
-### Does the model use feedback from user behavior to adjust scoring?
-
-No.
+The ingestion workflow uses Vertex AI to generate embeddings for your statistical variables and topics. The embeddings are stored in your Spanner database. In addition, Vertex AI is used at run time (by the Mixer) when the Resolve API is triggered against variables and topics. All calls to Vertex AI are made from your GCP project, not touching any other project or Google Data Commons.
 
