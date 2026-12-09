@@ -52,7 +52,7 @@ For the following use cases, you don't need your own Data Commons:
 ## System overview
 {: #system-overview}
 
-Essentially, your Data Commons instance is a mirror of the Google Data Commons, that runs in [Docker](http://docker.com) containers hosted in Google Cloud Platform. When a query is sent to your instance, the Data Commons server fetches both Google and your data. 
+The Data Commons Platform runs entirely on Google Cloud Platform. It provides a "backend" data ingestion pipeline that transforms and loads your data into the Data Commons knowledge graph; and a "frontend" stack that serves queries for your data. Your instance is federated with the Google Data Commons so that, when a query is sent to your instance, the Data Commons service also sends calls to Google to join the data in the response.
 
 Your instance uses data that you provide as raw CSV files in Cloud Storage. An ingestion pipeline converts the CSV data into the Data Commons format and stores the data in a Cloud Spanner database. 
 
@@ -82,10 +82,10 @@ In terms of development time and effort, to launch a site with your data in comp
 The cost of running a Data Commons instance depends on the size of your data, the traffic you expect to receive, and the throughput you want. For a singly-homed service with 5 GB of data serving 1 M queries per month, you can expect a cost of approximately $400 per month. 
 
 You can get precise information and cost estimation tools at [Google Cloud pricing](https://cloud.google.com/pricing){: target="_blank"}. The major cost drivers are Cloud Spanner and Cloud Run services. You will also need the following, but their cost is orders of magnitude less:
-- Cloud Storage
-- Cloud Run jobs
-- Cloud Batch
-- Cloud Dataflow
+* Cloud Storage
+* Cloud Run jobs
+* Cloud Batch
+* Cloud Dataflow
 
 For a fully operational, robust production instance, you may also want:
 * Cloud Networking
