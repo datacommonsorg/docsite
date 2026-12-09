@@ -292,5 +292,5 @@ To provide customized instructions files:
    datacommons_services_mcp_instructions_path = "gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/mcp-instructions"
    </pre>
 1. Rerun `terraform apply`. 
-1. To verify that the Mixer is using the custom instructions, when the `dc-datacommons-service` Cloud service restarts, 
+<!-- TODO add the verification step to check the info message that is output -->
 
