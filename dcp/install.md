@@ -242,3 +242,53 @@ Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INST
     terraform output spanner_database_id
   ```
   You should see a list of tables at the bottom of the page.
+
+## Optional: Customize the MCP server
+
+The MCP server is identical to the one hosted in Google Data Commons, including the versioning scheme. However, Data Commons Platforms provides a few customization options, as Terraform variables. These are as follows.
+
+| **Option** | **Default** | **Description** |
+| :----------|:------------|:----------------|
+| `datacommons_services_mcp_search_scope` | `base_and_custom` | This controls the datasets (base and/or custom) that are searched in response to AI queries. If you would like to search only your custom data, set this variable to `custom_only`. |
+| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. The value must be a GCS bucket and folder, in a specific structure. For details, see [below](#instructions).
+
+{: #instructions}
+### Provide custom instructions for the server
+
+The MCP server tools are prompted by instructions Markdown files located at [mixer/tree/master/internal/server/mcp/instructions/](https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions){: target="_blank"} for each version of the MCP server. These instructions are also used by agents when they make tool calls to the server.
+
+You can customize the instructions by providing your own versions of the Markdown files for the tools whose instructions you want to replace. 
+
+The server expects a specific directory structure and naming, as follows:
+
+<pre>
+<var>INSTRUCTIONS_DIRECTORY</var>/
+├── server.md
+└── tools/
+    └──<var>TOOL_NAME</var>.md
+</pre>
+
+You can provide a Markdown file for each tool you want to customize. Any file you provide will completely replace the default version of the file. For any tool file you don't provide, the server will just use the default instructions.
+
+> Tip: Most AI agents ignore `server.md` so there is little benefit to overriding this file specifically.
+
+To provide customized instructions files:
+
+1. Create a local directory that will act as your top-level instructions folder. The folder name can be anything you want. For example:
+   ```
+   mkdir mcp-instructions
+   mkdir mcp-instructions/tools
+   cd mcp-instructions/tools
+   ```
+1. Download the default Markdown instruction file(s) you want to customize from https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions/_VERSION_/, and save them to your `tools` directory. 
+1. Make the desired edits to the local files.
+1. Create a Cloud Storage directory and copy the files to it. From the `tools` directory, run:
+   <pre>
+   gcloud storage cp *.md gs://<var>GCS_BUCKET_NAME</var>/<var>INSTRUCTIONS_FOLDER</var>/tools/</pre>
+   </pre>
+1. In your `terraform.tfvars` file, set the `datacommons_services_mcp_instructions_path` to the top-level GCS path. For example:
+   <pre>
+   datacommons_services_mcp_instructions_path = gs://<var>GCS_BUCKET_NAME</var>/<var>INSTRUCTIONS_FOLDER</var>
+   </pre>
+1. Rerun `terraform apply`.
+
