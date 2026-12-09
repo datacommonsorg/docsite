@@ -42,7 +42,7 @@ The following section describes how the Data Commons Platform differs from Custo
 
 * Observations can contain up to 3 entities/places. 
 * Data sources and provenances are defined in MCF (not `config.json`).
-* `config.json` has several new configuration fields.
+* `config.json` is slightly modified.
 * CSV column headings must be mapped to DCIDs (no built-in default names).
 
 ### APIs
@@ -52,7 +52,7 @@ The following section describes how the Data Commons Platform differs from Custo
 
 ### MCP
 
-* New tools for getting metadata, searching child indicators, getting child observations, and getting multi-entity observations
+* New tools for getting metadata, searching child indicators, and resolving entities to DCIDs
 
 ## What's not changing
 
