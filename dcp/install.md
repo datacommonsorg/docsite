@@ -125,6 +125,9 @@ If you'd like to copy and paste commands directly from this page to a command li
 <label for="instance">Data Commons Platform instance:</label>
 <input type="text" id="instance" data-bind="instance" placeholder="Your DCP instance" />
 <br/>
+<label for="bucket">Google Cloud Storage artifacts bucket:</label>
+<input type="text" id="bucket" data-bind="bucket" placeholder="Your GCS artifacts bucket" />
+<br/>
 
 ## Step 4: Run the Terraform deployment
 
@@ -185,19 +188,19 @@ You can grant these roles as follows:
 From any directory, run the following commands:
 
 <pre>
-gcloud projects add-iam-policy-binding "<span data-var="project">Your GCP project ID</span>" \
---member="user:<span data-var="user">Your user account</span>" \
+gcloud projects add-iam-policy-binding "<span data-var="project"><var>Your GCP project ID</var></span>" \
+--member="user:<span data-var="user"><var>Your user account</var></span>" \
 --role="roles/spanner.databaseAdmin"
 
-gcloud projects add-iam-policy-binding "<span data-var="project">Your GCP project ID</span>" \
---member="user:<span data-var="user">Your user account</span>" \
+gcloud projects add-iam-policy-binding "<span data-var="project"><var>Your GCP project ID</var></span>" \
+--member="user:<span data-var="user"><var>Your user account</var></span>" \
 --role="roles/spanner.databaseUser"
 </pre>
 
 ### 2. Permissions for workflow execution
 
 Terraform creates a project-wide [service account](https://docs.cloud.google.com/iam/docs/service-account-overview){: target="_blank"} to run the data ingestion workflow:
-<code><span data-var="instance">Your Data Commons instance name</span>-dc-ing-wf-sa@<span data-var="project">Your GCP project ID</span>.iam.gserviceaccount.com</code>.
+<code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf-sa@<span data-var="project"><var>Your GCP project ID</var></span>.iam.gserviceaccount.com</code>.
 
 To run the `datacommons admin ingest start` command, you need to impersonate this service account using your own credentials. To do so, create an IAM binding giving your account the Token Creator role:
 
@@ -208,14 +211,14 @@ To run the `datacommons admin ingest start` command, you need to impersonate thi
 1. Run the following command:
    <pre>
    gcloud iam service-accounts add-iam-policy-binding "<var>SERVICE_ACCOUNT</var>" \
-    --member="user:<span data-var="user">Your user account</span>" \
+    --member="user:<span data-var="user"><var>Your user account</var></span>" \
     --role="roles/iam.serviceAccountTokenCreator" \
-    --project="<span data-var="project">Your GCP project ID</span>"</pre>
+    --project="<span data-var="project"><var>Your GCP project ID</var></span>"</pre>
 
 To verify that your account has been added as a principal to the service account, you can look up the details as follows:
 
-1. Go to <code>https://console.cloud.google.com/iam-admin/serviceaccounts?project=<span data-var="project">Your GCP project ID</span></code>.
-1. From the list of service accounts, click on the <code><span data-var="instance">Your Data Commons instance name</span>-dc-ing-wf</code> account and select **Principals with access**. You should see your user account in the list.
+1. Go to <code>https://console.cloud.google.com/iam-admin/serviceaccounts?project=<span data-var="project"><var>Your GCP project ID</var></span></code>.
+1. From the list of service accounts, click on the <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf</code> account and select **Principals with access**. You should see your user account in the list.
 
 ## Step 6: Create the Spanner schema and tables
 
@@ -229,14 +232,14 @@ This command connects directly to Cloud Spanner using your authenticated credent
 
 When it completes, verify that the tables are created correctly:
 
-Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INSTANCE</var>/databases/<var>DATABASE</var>/details/tables?project=<span data-var="project">Your GCP project ID</span></code>
+Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INSTANCE</var>/databases/<var>DATABASE</var>/details/tables?project=<span data-var="project"><var>Your GCP project ID</var></span></code>
 
-* Your <code><var>SPANNER_INSTANCE</var></code> is set by the Terraform `spanner_instance_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance">Your Data Commons instance name</span>-dc-instance</code>. To look it up, from your Terraform directory, you can run:
+* Your <code><var>SPANNER_INSTANCE</var></code> is set by the Terraform `spanner_instance_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-instance</code>. To look it up, from your Terraform directory, you can run:
 
   ```shell
     terraform output spanner_instance_id
   ```
-* The _`DATABASE`_ is set by the Terraform `spanner_database_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance">Your Data Commons instance name</span>-dc-db.</code> To look it up, from your Terraform directory, you can run:
+* The _`DATABASE`_ is set by the Terraform `spanner_database_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-db.</code> To look it up, from your Terraform directory, you can run:
 
   ```shell
     terraform output spanner_database_id
@@ -245,17 +248,17 @@ Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INST
 
 ## Optional: Customize the MCP server
 
-The MCP server is identical to the one hosted in Google Data Commons, including the versioning scheme. However, Data Commons Platforms provides a few customization options, as Terraform variables. These are as follows.
+The MCP server is identical to the one [hosted in Google Data Commons](/mcp/index.html), including the versioning scheme. However, Data Commons Platform provides a few customization options, as Terraform variables. These are as follows.
 
 | **Option** | **Default** | **Description** |
-| :----------|:------------|:----------------|
-| `datacommons_services_mcp_search_scope` | `base_and_custom` | This controls the datasets (base and/or custom) that are searched in response to AI queries. If you would like to search only your custom data, set this variable to `custom_only`. |
-| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. The value must be a GCS bucket and folder, in a specific structure. For details, see [below](#instructions).
+|-----------|------------|----------------|
+| `datacommons_services_mcp_search_scope` | `base_and_custom` | This controls the datasets (Google and/or custom) that are searched in response to AI queries. If you would like to search only your data, set this to `custom_only`. |
+| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions).
 
 {: #instructions}
 ### Provide custom instructions for the server
 
-The MCP server tools are prompted by instructions Markdown files located at [mixer/tree/master/internal/server/mcp/instructions/](https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions){: target="_blank"} for each version of the MCP server. These instructions are also used by agents when they make tool calls to the server.
+The MCP server tools are prompted by instructions Markdown files located at [mixer/tree/master/internal/server/mcp/instructions/](https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions){: target="_blank"} for each [version of the MCP server](/mcp/run_tools.html#endpoints). These instructions are also used by agents when they make tool calls to the server.
 
 You can customize the instructions by providing your own versions of the Markdown files for the tools whose instructions you want to replace. 
 
@@ -268,7 +271,7 @@ The server expects a specific directory structure and naming, as follows:
     └──<var>TOOL_NAME</var>.md
 </pre>
 
-You can provide a Markdown file for each tool you want to customize. Any file you provide will completely replace the default version of the file. For any tool file you don't provide, the server will just use the default instructions.
+You can customize the Markdown file for any or all of the tools. Each file you provide will completely replace the default version of the file. For any tool file you don't provide, the server will just use the default instructions.
 
 > Tip: Most AI agents ignore `server.md` so there is little benefit to overriding this file specifically.
 
@@ -277,18 +280,17 @@ To provide customized instructions files:
 1. Create a local directory that will act as your top-level instructions folder. The folder name can be anything you want. For example:
    ```
    mkdir mcp-instructions
-   mkdir mcp-instructions/tools
-   cd mcp-instructions/tools
    ```
-1. Download the default Markdown instruction file(s) you want to customize from https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions/_VERSION_/, and save them to your `tools` directory. 
+1. Download all the contents of <code>https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions/<var>VERSION</var>/</code> to your new directory, preserving the directory and file structure.
 1. Make the desired edits to the local files.
-1. Create a Cloud Storage directory and copy the files to it. From the `tools` directory, run:
+1. Create a Cloud Storage directory and copy the files to it. For example:
    <pre>
-   gcloud storage cp *.md gs://<var>GCS_BUCKET_NAME</var>/<var>INSTRUCTIONS_FOLDER</var>/tools/</pre>
+   gcloud storage cp -r mcp-instructions/* gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/mcp-instructions
    </pre>
 1. In your `terraform.tfvars` file, set the `datacommons_services_mcp_instructions_path` to the top-level GCS path. For example:
    <pre>
-   datacommons_services_mcp_instructions_path = gs://<var>GCS_BUCKET_NAME</var>/<var>INSTRUCTIONS_FOLDER</var>
+   datacommons_services_mcp_instructions_path = "gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/mcp-instructions"
    </pre>
-1. Rerun `terraform apply`.
+1. Rerun `terraform apply`. 
+1. To verify that the Mixer is using the custom instructions, when the `dc-datacommons-service` Cloud service restarts, 
 
