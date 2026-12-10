@@ -16,3 +16,5 @@ noindex: true
 - [Productionize your instance](/dcp/production.html)
 - [Troubleshoot problems](/dcp/troubleshoot.html)
 - [Emergency procedures](/dcp/emergency.html)
+
+- [Frequently asked questions](/dcp/faq.html)
