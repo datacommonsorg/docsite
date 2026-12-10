@@ -24,8 +24,8 @@ Your Data Commons instance is deployed on the Google Cloud Platform (GCP).
 If you have the resources to develop and maintain a Data Commons instance, this is a good option for the following use cases:
 
 - You want to host your data on your own website, and take advantage of Data Commons APIs and AI support.
-- You want to add your own data to Google Data Commons but want to maintain ownership of the Cloud data.
-- You want to add your own private data to Data Commons, and restrict access to it.
+- You want to overlay your data with Google Data Commons data but want to maintain ownership of the Cloud deployment and data.
+- You want to overlay your private data with Google Data Commons data, and restrict access to it.
 
 For the following use cases, you don't need your own Data Commons: 
 
@@ -37,10 +37,11 @@ For the following use cases, you don't need your own Data Commons:
 
 | Feature                                                      |  Google Data Commons | Your Data Commons instance |
 |--------------------------------------------------------------|--------------------|---------------------|
-| Natural language query interface                            | yes  |  yes, using a custom-built MCP client |
+| Natural language query interface                            | yes  |  yes, using any MCP client |
 | Model Context Protocol (MCP) server | yes | yes |
 | REST APIs                                                   |  yes | yes |
 | Python and Pandas API wrappers                               |  yes  | yes |
+| SDMX APIs        | yes |
 | Interactive tools (Exploration tools, Statistical Variable Explorer, etc.) |  yes  |   no    |
 | Access controls | n/a | yes, using any supported Cloud Run mechanisms<sup>1</sup> |
 | Fine-grained data access controls<sup>2</sup> |  no | no | 
@@ -51,7 +52,7 @@ For the following use cases, you don't need your own Data Commons:
 ## System overview
 {: #system-overview}
 
-Essentially, your Data Commons instance is a mirror of the Google Data Commons, that runs in [Docker](http://docker.com) containers hosted in Google Cloud Platform. When a query is sent to your instance, the Data Commons server fetches both Google and your data. 
+The Data Commons Platform runs entirely on Google Cloud Platform. It provides a "backend" data ingestion pipeline that transforms and loads your data into the Data Commons knowledge graph; and a "frontend" stack that serves queries for your data. Your instance is federated with the Google Data Commons so that, when a query is sent to your instance, the Data Commons service also sends calls to Google Data Commons to join the data in the response.
 
 Your instance uses data that you provide as raw CSV files in Cloud Storage. An ingestion pipeline converts the CSV data into the Data Commons format and stores the data in a Cloud Spanner database. 
 
@@ -76,19 +77,15 @@ You will need a [GCP](http://console.cloud.google.com) billing account and proje
 
 > **Note:** Data Commons does not support local development.
 
-In terms of development time and effort, to launch a site with your data in compatible format, you can expect it to take between 3 weeks and 4 months, depending on the personnel you have available.
+The cost of running a Data Commons instance depends on the size of your data, the traffic you expect to receive, and the throughput you want. Data Commons runs in a single Cloud region. For a service with 5 GB of data serving 1 M queries per month, you can expect a cost of approximately $400 per month. 
 
-The cost of running a Data Commons instance depends on the size of your data, the traffic you expect to receive, and the amount of replication you want. For a singly-homed service with 5 GB of data serving 1 M queries per month, you can expect a cost of approximately $400 per month. 
+You can get precise information and cost estimation tools at [Google Cloud pricing](https://cloud.google.com/pricing){: target="_blank"}. The major cost drivers are Cloud Spanner and Cloud Run services. You will also need the following, but their cost is orders of magnitude less:
+* Cloud Storage
+* Cloud Run jobs
+* Cloud Batch
+* Cloud Dataflow
 
-You can get precise information and cost estimation tools at [Google Cloud pricing](https://cloud.google.com/pricing){: target="_blank"}. A Data Commons setup must include:
-- Cloud Spanner
-- Cloud Storage
-- Cloud Run jobs and services
-- Cloud Batch
-- Cloud Dataflow
-- Cloud Workflows
-
-For a fully operational production instance, you may also need:
+For a fully operational, robust production instance, you may also want:
 * Cloud Networking
 * Cloud Load balancing
 * Cloud Memorystore for Redis
