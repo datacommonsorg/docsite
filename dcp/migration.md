@@ -9,6 +9,9 @@ include_scripts:
 ---
 
 {:.no_toc}
+# <span style="color: red;">Note: This page is a work in progress. Please do not use.</span>
+
+{:.no_toc}
 # Migrate from Custom Data Commons to Data Commons Platform
 
 * TOC
