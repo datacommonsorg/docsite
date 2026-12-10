@@ -253,7 +253,7 @@ The MCP server is identical to the one [hosted in Google Data Commons](/mcp/inde
 | **Option** | **Default** | **Description** |
 |-----------|------------|----------------|
 | `datacommons_services_mcp_search_scope` | `base_and_custom` | This controls the datasets (Google and/or custom) that are searched in response to AI queries. If you would like to search only your data, set this to `custom_only`. |
-| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions).
+| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions). |
 
 {: #instructions}
 ### Provide custom instructions for the server
@@ -271,9 +271,9 @@ The server expects a specific directory structure and naming, as follows:
     └──<var>TOOL_NAME</var>.md
 </pre>
 
-You can customize the Markdown file for any or all of the tools. Each file you provide will completely replace the default version of the file. For any tool file you don't provide, the server will just use the default instructions.
+You can customize `server.md` and any or all of the tool Markdown files. Each file you provide will completely replace the default version of the file. For any tool file you don't provide, the server will just use the default instructions.
 
-> Tip: Most AI agents ignore `server.md` so there is little benefit to overriding this file specifically.
+> Note: `server.md` is required in your directory, whether you customize it or not.
 
 To provide customized instructions files:
 
