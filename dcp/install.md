@@ -253,7 +253,7 @@ The MCP server is identical to the one [hosted in Google Data Commons](/mcp/inde
 | **Option** | **Default** | **Description** |
 |-----------|------------|----------------|
 | `datacommons_services_mcp_search_scope` | `base_and_custom` | This controls the datasets (Google and/or custom) that are searched in response to AI queries. If you would like to search only your data, set this to `custom_only`. |
-| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions).
+| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions). |
 
 {: #instructions}
 ### Provide custom instructions for the server
