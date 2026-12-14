@@ -262,11 +262,134 @@ When you set this option, Terraform also provisions a Cloud Router, called <code
 
 The cost for a Cloud NAT gateway involves an hourly baseline fee for the NAT gateway and IP address, plus per-GB data processing fees for outbound traffic. With current [pricing models](https://cloud.google.com/nat/pricing){: target="_blank"}, the monthly baseline fee is approximately $35.
 
+## Add a caching layer to improve serving performance
+
+Depending on your traffic volume, you are likely going to need to provision a caching layer to boost query performance. Data Commons provisions [Google Cloud Memorystore for Redis](https://cloud.google.com/memorystore){: target="\_blank"}, a fully managed solution that delivers high-throughput, in-memory response caching. Redis caches API query results and entity nodes, which significantly accelerates frontend response time for natural-language queries and regular database lookups.
+
+Redis Memorystore runs as a standalone instance in a Google-managed virtual private cloud (VPC), and connects to your VPC network via direct peering](https://cloud.google.com/vpc/docs/vpc-peering){: target="\_blank"}. Your Cloud Run service connects to the instance using [direct VPC egress](https://cloud.google.com/run/docs/configuring/vpc-direct-vpc){: target="\_blank"}.
+
+
+### View query performance data
+
+
+By default, when you enable Cloud Memorystore Redis, Terraform automatically creates a cryptographically strong random password for Redis authentication. 
+The password is saved into Google Cloud Secret Manager (<instance>-dc-redis-auth-password).
+
+Cloud Run mounts the secret as the REDIS_PASSWORD environment variable.
+ Use redis_tier = "STANDARD_HA" for high availability with automated multi-zone failover.
+
+The Terraform scripts set up a single Redis instance called <code><var>NAMESPACE</var>-datacommons-redis-instance</code>.
+
+enable_redis = true
+
+# Memory capacity in GB
+redis_memory_size_gb = 2
+
+# Service tier: "BASIC" (single node) or "STANDARD_HA" (high-availability failover)
+redis_tier = "BASIC"
+
+variable "enable_redis" {
+  description = "Enable a Memorystore Redis instance for caching. NOTE: Cloud Memorystore instances only have private IP addresses and require VPC networking (enable_network = true) to be accessible from Cloud Run services."
+  type        = bool
+  default     = false
+}
+
+variable "redis_instance_name" {
+  description = "The name of the Redis instance. If not provided, a name will be automatically generated following the pattern [instance_name-]dc-redis-instance"
+  type        = string
+  default     = ""
+}
+
+variable "redis_memory_size_gb" {
+  description = "The memory capacity of the Redis instance in GB"
+  type        = number
+  default     = 2
+}
+
+variable "redis_tier" {
+  description = "The service tier of the Redis instance (BASIC or STANDARD_HA)"
+  type        = string
+  default     = "STANDARD_HA"
+}
+
+variable "redis_location_id" {
+  description = "The primary zone where the Redis instance will be located"
+  type        = string
+  default     = null
+}
+
+variable "redis_alternative_location_id" {
+  description = "The alternative zone for the failover Redis instance (required for STANDARD_HA tier)"
+  type        = string
+  default     = null
+}
+
+variable "redis_replica_count" {
+  description = "The number of read replicas for the Redis instance"
+  type        = number
+  default     = 1
+}
+
+variable "redis_enable_auth" {
+  description = "Enable Redis AUTH (password authentication) on the Memorystore instance. When true, the auto-generated AUTH password is stored in Secret Manager and mounted as REDIS_PASSWORD on DCP services."
+  type        = bool
+  default     = true
+}
+
+variable "redis_enable_tls" {
+  description = "Enable in-transit TLS encryption (SERVER_AUTHENTICATION) on the Memorystore instance. When true, the auto-generated CA certificate is passed as REDIS_CA_CERT on DCP services."
+  type        = bool
+  default     = true
+
+It will take several minutes to create the Redis instance. To verify that queries are hitting the cache, see below.
+
+{: .no_toc}
+
+#### Verify caching
+
+To verify that traffic is hitting the cache:
+
+1. Run some queries against your running Cloud Run service.
+1. Go to <https://console.cloud.google.com/memorystore/redis/instances>{: target="\_blank"} for your project.
+1. Select the Redis instance that has just been created.
+1. Under **Instance Functions**, click **Monitoring**.
+1. Scroll to the **Cache Hit Ratio** graph. You should see a significant percentage of your traffic hitting the cache.
+
+{: .no_toc}
+
+#### Clearing the cache after data load
+
+When the `REDIS_HOST` (and optionally `REDIS_PORT`) variables are configured for the data management job, the Redis instance is flushed any time data is reloaded. The Terraform scripts configure this for you, so there is no need to manually clear the cache after reloading data.
+
+{: .no_toc}
+
+#### Boost Redis resources
+
+By default, the Terraform scripts configure the Redis instance with the following characteristics:
+
+- 2 GiB memory reservation
+- "Standard high-availability" tier, without read replicas
+
+If you encounter performance problems after launch, there are a few Redis parameters you can adjust. In particular, if needed, we suggest increasing the memory allocation.
+
+1. Go to <https://console.cloud.google.com/memorystore/redis/instances>{: target="\_blank"} for your project and select your Redis instance.
+1. Go to **Overview** > **Monitoring** and from the **Chart** menu, select **Memory usage/Max memory graph**.
+1. If you notice that memory usage is approaching the max memory, add the following variable in your production `.tfvars` file, with this recommended value:
+
+```
+redis_memory_size_gb = 4
+```
+
+1. [Run the Terraform deployment](deploy_cloud.md#multiple) as usual.
+
+You may also want to enable read-only replication; you can set `redis_replica_count = 3` if needed.
+
+### Cost
+
+STANDARD_HA provisions a primary node plus a replica node with automated failover, roughly doubling the hourly cost compared to BASIC tier.
+
 ## Manage external traffic to your service {#traffic}
 
 coming soon
 
 
-## Add a caching layer to improve serving performance
-
-coming soon
