@@ -47,7 +47,7 @@ The `key` always uses the wildcard *.
 {: #authentication}
 ## Authentication
 
-All access to the base Data Commons (datacommons.org) using the SDMX APIs must be authenticated and authorized with an API key.
+All access to Google Data Commons (datacommons.org) using the SDMX APIs must be authenticated and authorized with an API key.
 
 We provide a trial API key for general public use. This key will let you try the API and make single requests.
 
