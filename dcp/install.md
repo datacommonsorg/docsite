@@ -273,8 +273,6 @@ The server expects a specific directory structure and naming, as follows:
 
 You can customize `server.md` and any or all of the tool Markdown files. Each file you provide will completely replace the default version of the file. For any tool file you don't provide, the server will just use the default instructions.
 
-> Note: `server.md` is required in your directory, whether you customize it or not.
-
 To provide customized instructions files:
 
 1. Create a local directory that will act as your top-level instructions folder. The folder name can be anything you want. For example:
