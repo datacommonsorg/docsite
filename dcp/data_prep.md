@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Prepare your data
+title: Prepare your input files
 nav_exclude: true
 noindex: true
 include_scripts: /assets/js/syntax_highlighting.js
@@ -10,9 +10,9 @@ include_scripts: /assets/js/syntax_highlighting.js
 {:toc}
 
 {:.no_toc}
-# Prepare your data
+# Prepare your input files
 
-The following procedures assume that you are familiar with defining nodes in MCF, structuring CSV file data, and the structure of the `config.json` file. If not, please familiarize yourself with [Prepare your own data](https://docs.datacommons.org/custom_dc/custom_data.html) in the Custom Data Commons documentation before proceeding.
+The following procedures assume that you are familiar with defining nodes in MCF and structuring CSV file data. If not, please familiarize yourself with [Model your data](data_model.md) before proceeding.
 
 If you'd like to just start with some sample data, you can download the files from [https://github.com/datacommonsorg/datacommons/tree/main/samples/](https://github.com/datacommonsorg/datacommons/tree/main/samples/){: target="_blank"} and skip to [Import your data](data_import.md).
 
@@ -113,24 +113,7 @@ ingestion_base /
     |– data2.csv
 ```
 
-## Step 2: Choose a namespace
-
-All custom nodes that you define in your instance –- statistical variables, entities, etc. –- require a unique namespace. The namespace will be used as a prefix to all custom nodes you declare in MCF, and reference in CSV and configuration files.
-
-To choose a namespace, pick a short, descriptive string that represents your organization. Use lowercase characters and numbers. For example, the United Nations might use a prefix such as  `undata` or `unorg`.
-
-```
-undata:My_Variable
-```
-
-When you refer to a node that exists in base Data Commons, you use the following prefixes:
-
-* `schema`: for nodes defined in [schema.org](https://schema.org){: target="_blank"}
-* `dcs`: for nodes defined in the core Data Commons schema (in [https://github.com/datacommonsorg/schema/blob/main/core/dcschema.mcf](https://github.com/datacommonsorg/schema/blob/main/core/dcschema.mcf){: target="_blank"})
-* `dcid`: for all other nodes defined in base Data Commons
-
-
-## Step 3: Define provenances and sources in MCF
+## Step 2: Define provenances and sources in MCF
 
 In Data Commons, a *source* is the provider of the data, usually an organization, represented by their web page URL. A *provenance* is the actual origin data, typically a database, a table in a database, or a CSV file. For public data, it is typically provided as a download from a specific web page.
 
@@ -192,123 +175,27 @@ The following fields are required:
 
 * Node: The DCID of the provenance you are defining, prefixed by the custom namespace.
 * `typeOf`: This must be `dcs:Provenance`.
-* `name`: A human-readable name.
+* `name`: A human-readable name. For example, "Current Population Survey (CPS) Monthly Labor Force Statistics".
+* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity granularity (e.g. national, state, county, census tract).
 * `source`: The provider of the data, using its ID. This may be a source that already exists in base Data Commons, like the OECD in this example. If there is no suitable existing source, you need to define one, as described above and then refer to it, using your custom namespace, here.
-* url or `sourceDataUrl`: This is the URL of a downloadable file, or a web page providing a link to the data. Note that it must include the prefix, i.e. http(s).
+* `url`: The public landing page that embeds the data or refers to a downloadable artifact. It must include the prefix, i.e. http(s).
+* `sourceDataUrl`: The URL of a direct download or API call. It must include the prefix, i.e. http(s).
+* `citation`: The publisher citation (organization, edition, table title/ID and URL). For example: "U.S. Bureau of Labor Statistics, Consumer Price Index, https://www.bls.gov/cpi/".
+* `license`: 
 
 You can also include the following optional metadata:
 
+* `descriptionUrl`: Metadata, codebook, or methodology page that describes the data. Recommended.
 * `earliestObservationDate` and/or `latestObservationDate`: This should be in ISO format, i.e. *YYYY*, *YYYY*-*MM*, or *YYYYY*-*MM*-*DD*
-
 
 ## Step 4: Define variables in MCF
 
-Data Commons Platform supports observations and variables with up to 3 entities. These can be place or non-place entities. If you need any new non-place entities, please first see [Define custom (non-place) entities](https://docs.datacommons.org/custom_dc/custom_entities.html) for details.
-
-A variable must refer to one or more entities, defined as `observationProperties`.  You can reuse the built-in `observationAbout` property, reuse other existing properties, or create your own. You will likely want to use more descriptive names.
-
-
-### Define a single-entity variable
-
-To define variables that only involve a single entity, e.g. one location, see [Define statistical variables in MCF](https://docs.datacommons.org/custom_dc/custom_data.html#mcf) and be sure to add the following:
-
-* A custom namespace prefix
-* An additional property: `observationProperties: dcs:observationAbout`. 
-
-The following example defines a variable that provides per-country measurements (assume there is an existing property called `cigaretteSmoking`):
-
-```
-Node: who:Ratio_CigaretteSmoking_Adults
-typeOf: dcs:StatisticalVariable
-name: "Prevalence of current cigarette smoking among adults (%)"
-description: "Percentage of adults that currently smoke cigarettes"
-populationType: dcid:Adult
-measuredProperty: dcid:cigaretteSmoking
-observationProperties: dcs:observationAbout
-statType: dcid:Ratio
-```
-
-### Define a multi-entity variable
-
-With multi-entity variables, you can reuse any existing property in base Data Commons. More likely, you will need to define your own.
-
-#### Step 4a: Identify or define an observation property
-
-There are many common properties already available in base Data Commons. To check if a property you need exists, go to <code>datacommons.org/browser/<var>PROPERTY_NAME.</var></code> Properties are always in lowercase. For example, we're going to make use of the existing `dcid:country` and `dcid:gender` in step 2. 
-
-If there is no existing property you can reuse, you'll need to declare custom observation properties. For example, let's say you are tracking exchanges (of people, funds, etc.) between 2 countries. You could define the source and destination countries as observation properties as follows:
-
-
-```
-Node: mynamespace:sourceCountry
-typeOf: schema:Property
-name: "Source country"
-domainIncludes: dcs:StatisticalVariable
-rangeIncludes: schema:Country
-
-Node: mynamespace:destinationCountry
-typeOf: schema:Property
-name: "Destination country"
-domainIncludes: dcs:StatisticalVariable
-rangeIncludes: schema:Country
-```
-
-In the case of places, you don't need to define the actual places, such as countries, since they all exist in base Data Commons. However, if the property represented something different, for example, an organization, and there are no existing nodes representing the relevant organizations in your data, you'd need to define them as [custom entities](https://docs.datacommons.org/custom_dc/custom_entities.html). 
-
-
-#### Step 4b: Define the variable
-
-In this example, we're going to revisit the smoking variable. In this case, observations are broken down by country and gender. We can reuse existing properties in Data Commons, namely country and gender as observation properties.
-
-```
-Node: who:Ratio_CigaretteSmoking_Adults_ByGender
-typeOf: dcs:StatisticalVariable
-name: "Prevalence of current cigarette smoking among adults, by gender"
-description: "Percentage of smokers in the adult population, broken down into male and female"
-populationType: schema:Adult
-measuredProperty: dcid:cigaretteSmoking
-statType: dcid:Ratio
-observationProperties: dcs:country, dcs:gender
-```
-
-## Step 5 (optional): Define statistical variable groups
-
-If you would your variables to be grouped together (for, say, UI purposes), you will want to create custom statvar groups. See [Define a statistical variable group](https://docs.datacommons.org/custom_dc/custom_data.html#statvar-group) for details.
 
 ## Step 6: Prepare the CSV observation files
 
 ### Prepare a single-entity observations file
 
 For single-entity observations, the structure is the same as that defined in [Prepare the CSV observation files](https://docs.datacommons.org/custom_dc/custom_data.html#exp_csv), with the exception that there are no built-in default column names. You must map column names to DCIDs, as described in [Step 6: Write your config.json file](#config). Column names can be anything you want, and columns can be in any order.
-
-Here's an example of a CSV file of observations for the corresponding to the `Ratio_CigaretteSmoking_Adults` variable:
-
-```
-variable,country,year,value
-who:Ratio_CigaretteSmoking_Adults,dcid:country/AFG,2019,7.5
-who:Ratio_CigaretteSmoking_Adults,dcid:country/ARE,2018,6.3
-```
-
-### Prepare a multiple-entity observations file
-
-For multiple-entity observations, in addition to the [standard required and optional columns](https://docs.datacommons.org/custom_dc/custom_data.html#exp_csv), you add a column for each observation property you have defined. So, for the example variable above, there is an additional column for the "gender" observation property. The CSV file could look like this:
-
-```
-variable,gender,country,year,value
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Female,dcid:country/AFG,2019,1.2
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Male,dcid:country/AFG,2019,13.4
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Female,dcid:country/AGO,2016,1.8
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Male,dcid:country/AGO,2016,14.3
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Female,dcid:country/ALB,2018,4.5
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Male,dcid:country/ALB,2018,35.7
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Male,dcid:country/ARE,2018,11.1
-who:Ratio_CigaretteSmoking_Adults_ByGender,dcid:Female,dcid:country/ARE,2018,1.6
-```
-
-The heading columns can be whatever you want; the observation properties don't have to match the edges you defined in MCF.
-
-> **Note:** The observation properties are required to be present in all observations using this variable. If there are observations (rows) missing values for any observation property, your data may be corrupted. Do not include observations that don't provide values for all required properties in a given CSV file. Instead, create a separate variable with the columns that are present, and provide the observations in a separate CSV file.
-
 
 ## Step 7: Write your config.json file(s) {#config}
 
