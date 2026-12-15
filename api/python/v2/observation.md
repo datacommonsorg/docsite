@@ -132,7 +132,7 @@ With `select=["variable", "entity", "facet"]`, the response looks like:
 </pre>
 {: .response-signature .scroll}
 
-> **Note**: A single entity or variable may be associated with multiple [_facets_](/glossary.html#facet). By default, a query returns all available facets. This means that your results may consist of timeseries from multiple facets. To ensure restrict your query to a specific facet, you must use a facet filter, as described in [fetch](#fetch).
+> **Note**: A single entity or variable may be associated with multiple [_facets_](/glossary.html#facet). By default, a query returns all available facets. This means that your results may consist of timeseries from multiple facets. To fetch results from a specific facet, you must use a facet filter, as described in [fetch](#fetch).
 
 There are additional methods you can call on the response to structure the data differently. See [Response property methods](#response-property-methods) for details.
 
