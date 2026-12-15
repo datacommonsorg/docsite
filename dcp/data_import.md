@@ -184,7 +184,7 @@ The `config.json` would look like this:
   "inputFiles": [
     {
       "pattern": "schema.mcf",
-      "provenance": "who:UN_WHO"
+      "provenance": "dcid:UN_WHO"
     }
   ]
 } 
@@ -206,11 +206,11 @@ The `config.json` would look like this:
   "inputFiles": [
     {
       "pattern": "provenance1/schema1.mcf",
-      "provenance": "oecd:OECDWages"
+      "provenance": "dcid:OECDWages"
      },
     {
       "pattern": "provenance2/schema2.mcf",
-      "provenance": "oecd:OECDGenderWageGap"
+      "provenance": "dcid:OECDGenderWageGap"
     }
   ]
 }
@@ -233,15 +233,15 @@ The `config.json` file would look like this:
   "inputFiles": [
     {
       "pattern": "schema.mcf",
-      "provenance": "who:UN_WHO"
+      "provenance": "dcid:UN_WHO"
      },
     {
       "pattern": "smokers_multi_entity.csv",
-      "provenance": "who:UN_WHO",
+      "provenance": "dcid:UN_WHO",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
-        "dcid:country": "country",
-        "dcid:gender": "gender",
+        "dcid:SourceCountry": "SourceCountry",
+        "dcid:DestinationCountry": "DestinationCountry",
         "dcid:observationDate": "year",
         "dcid:value": "value"
       }
@@ -266,15 +266,15 @@ The config.json would look like this:
   "inputFiles": [
     {
       "pattern": "shared.mcf",
-      "provenance": "who:UN_WHO"
+      "provenance": "dcid:UN_WHO"
     },
     {
       "pattern": "multi_entity_files/*",
-      "provenance": "who:UN_WHO",
+      "provenance": "dcid:UN_WHO",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
-        "dcid:country": "country",
-        "dcid:gender": "gender",
+        "dcid:SourceCountry": "SourceCountry",
+        "dcid:DestinationCountry": "DestinationCountry",
         "dcid:observationDate": "year",
         "dcid:value": "value"
       }

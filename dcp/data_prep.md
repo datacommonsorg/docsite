@@ -137,7 +137,7 @@ A provenance must be linked to a specific source. Your source may already exist 
 You define your source(s) in MCF. For example, let's say you get data from the International Olympic Committee (which is not in base Data Commons). You could define the following source:
 
 ```
-Node: ioc:IOC
+Node: dcid:IOC
 typeOf: dcs:Source
 name: "International Olympic Committee"
 domain: "olympics.com"
@@ -146,11 +146,10 @@ url: "https://olympics.com/ioc"
 
 The following fields are required:
 
-* `Node`: The DCID of the source you are defining. The node must have a namespace prefix.
-* `typeOf`: This must be `dcs:Source`
+* `Node`: The DCID of the source you are defining.
+* `typeOf`: This must be `dcs:Source`.
 * `name`: A human-readable name.
-* `source`: The provider of the data, using its DCID. This may be a source that already exists in base Data Commons (as in the OECD example above). If there is no suitable existing source, you need to define one, as described below.
-* `url`: This is the URL of a downloadable file, or a web page providing a link to the data. Note that it must include the prefix, i.e. http(s).
+* `url`: The organization's landing page.
 
 You may also include the following optional fields:
 
@@ -173,15 +172,16 @@ url: "https://www.oecd.org/en/data/indicators/average-annual-wages.html"
 
 The following fields are required:
 
-* Node: The DCID of the provenance you are defining, prefixed by the custom namespace.
+* Node: The DCID of the provenance you are defining.
 * `typeOf`: This must be `dcs:Provenance`.
-* `name`: A human-readable name. For example, "Current Population Survey (CPS) Monthly Labor Force Statistics".
-* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity granularity (e.g. national, state, county, census tract).
-* `source`: The provider of the data, using its ID. This may be a source that already exists in base Data Commons, like the OECD in this example. If there is no suitable existing source, you need to define one, as described above and then refer to it, using your custom namespace, here.
-* `url`: The public landing page that embeds the data or refers to a downloadable artifact. It must include the prefix, i.e. http(s).
-* `sourceDataUrl`: The URL of a direct download or API call. It must include the prefix, i.e. http(s).
+* `name`: A human-readable name. For example: "Current Population Survey (CPS) Monthly Labor Force Statistics".
+* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity granularity (e.g. national, state, county, census tract). For example: "Monthly and annual Consumer Price Index (CPI) datasets across US national, regional, and metropolitan area levels, produced by the U.S. Bureau of Labor Statistics (BLS)."
+* `source`: The provider of the data, using its DCID. This may be a source that already exists in base Data Commons, like the OECD in this example. If there is no suitable existing source, you need to define one, as described above and then refer to it here.
+* `url`: The public landing page that embeds the data or refers to a downloadable artifact. It must include the prefix, i.e. http(s). For example: "https://www.bls.gov/cpi/".
+* `sourceDataUrl`: The URL of a direct download or API call. It must include the prefix, i.e. http(s). For example: "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems".
 * `citation`: The publisher citation (organization, edition, table title/ID and URL). For example: "U.S. Bureau of Labor Statistics, Consumer Price Index, https://www.bls.gov/cpi/".
-* `license`: 
+* `license`: The URL of the web page that provides the license or terms of use of the data. For example: "https://www.bls.gov/bls/linksite.htm".
+* `licenseType`: The DCID of the value of the Data Commons [`LicenseTypeEnum`](https://datacommons.org/browser/LicenseTypeEnum){: target="_blank"} for the license. For example: `dcs:PublicDomain`.
 
 You can also include the following optional metadata:
 
@@ -190,12 +190,13 @@ You can also include the following optional metadata:
 
 ## Step 4: Define variables in MCF
 
+See [Model your data](data_model.md) for details.
 
-## Step 6: Prepare the CSV observation files
+## Step 5: Prepare the CSV observation files
 
-### Prepare a single-entity observations file
+See [Model your data](data_modelmd) for details.
 
-For single-entity observations, the structure is the same as that defined in [Prepare the CSV observation files](https://docs.datacommons.org/custom_dc/custom_data.html#exp_csv), with the exception that there are no built-in default column names. You must map column names to DCIDs, as described in [Step 6: Write your config.json file](#config). Column names can be anything you want, and columns can be in any order.
+Your files can have any column headings you want; you will map them to DCIDs, as described in [Step 6: Write your config.json file](#config). Columns can be in any order.
 
 ## Step 7: Write your config.json file(s) {#config}
 
@@ -271,11 +272,11 @@ The config.json file would be as follows:
   "inputFiles": [
     {
       "pattern": "schema.mcf",
-      "provenance": "who:UN_WHO"
+      "provenance": "dcid:UN_WHO"
      },
      {
       "pattern": "smokers_single_entity.csv",
-      "provenance": "who:UN_WHO",
+      "provenance": "dcid:UN_WHO",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
         "dcid:observationAbout": "country",
@@ -285,11 +286,11 @@ The config.json file would be as follows:
     },
     {
       "pattern": "smokers_multi_entity.csv",
-      "provenance": "who:UN_WHO",
+      "provenance": "dcid:UN_WHO",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
-        "dcid:country": "country",
-        "dcid:gender": "gender",
+        "dcid:SourceCountry": "SourceCountry",
+        "dcid:DestinationCountry": "DestinationCountry",
         "dcid:observationDate": "year",
         "dcid:value": "value"
       }
@@ -344,8 +345,8 @@ The config.json file could be as follows:
       "provenance": "who:UN_WHO",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
-        "dcid:country": "country",
-        "dcid:gender": "gender",
+        "dcid:DestinationCountry": "DestinationCountry",
+        "dcid:SourceCountry": "SourceCountry",
         "dcid:observationDate": "year",
         "dcid:value": "value"
       }
@@ -378,7 +379,7 @@ The `config.json `file would look like this:
   "inputFiles": [
     {
       "pattern": "provenance1/*",
-      "provenance": "oecd:OECDWages",
+      "provenance": "dcid:OECDWages",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
         "dcid:observationAbout": "country",
@@ -388,7 +389,7 @@ The `config.json `file would look like this:
     },
     {
       "pattern": "provenance2/*",
-      "provenance": "oecd:OECDGenderWageGap",
+      "provenance": "dcid:OECDGenderWageGap",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
         "dcid:observationAbout": "country",
