@@ -23,7 +23,7 @@ This is required for all clients accessing Google Data Commons:
 
 - A (free) Data Commons API key. To obtain an API key, go to <https://apikeys.datacommons.org>{: target="_blank"} and request a key for the `api.datacommons.org` domain.
 
-## Server endpoints {#endpoints}
+## Versioning and server endpoints {#endpoints}
 
 The MCP server provides endpoints for different versions. For most casual, interactive use, the default `/mcp`, which always points to the latest version, is recommended. For programmatic use, you should use a specific version, as new versions may introduce breaking changes.
 
