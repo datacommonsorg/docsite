@@ -77,7 +77,7 @@ This step runs the pipeline to convert your data files into Spanner table data. 
 From your Terraform directory, run:
 
 <pre>
-uvx datacommons-cli admin  ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1</var>[,<var>IMPORT_PATH2</var>, ...] [--dry-run] [--wait]
+uvx datacommons-cli admin ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1</var>[,<var>IMPORT_PATH2</var>, ...] [--dry-run] [--wait]
 </pre>
 
 * `--imports` (required): Lists out the imports you want to ingest on this run. Specify either of the following arguments:
@@ -90,13 +90,15 @@ uvx datacommons-cli admin  ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH
 
 > **Note:** When you combine multiple imports in the same command, they are ingested concurrently and there is no guarantee of processing order. If processing order is important because, for example, you have imports with dependencies on each other, follow the procedure in [Imports with dependencies](#dependencies) below.
 
-A link to the workflow in the Cloud Storage is shown whether `--wait` is specified or not. Depending on the amount of data being processed, the full workflow can take from 10 minutes to over an hour to complete. 
+Depending on the amount of data being processed, the full workflow can take from 10 minutes to over an hour to complete. To view the status of the workflow beyond the postprocessing stage (if you're not running in dry run mode):
+1.  Click the `Workflow Console Link` in the CLI output. (This is always shown.)
+1.  On the Cloud Console page for the workflow execution, look for the **Executions > State** heading. When the workflow is complete, it shows **return result - succeeded**. 
+
+If you encounter workflow failures, see the [Troubleshoot problems](#troubleshoot-problems) section for tips on debugging configuration or data issues.
 
 > **Note:** If you need to restart the workflow for any reason, never try to execute it from the Cloud Console, but be sure to use the `datacommons-cli` command. The CLI passes in parameters that are needed for the workflow, so if you try to run the workflow without the CLI, the workflow will fail.
 
 > **Important!:** Do not manually cancel a workflow anytime after the **run_preprocessing** stage, or your database will be corrupted. If you do need to cancel a workflow at this stage, you won't be able to restart it without clearing the database lock. See [Release database lock from ingestion workflow](emergency.md#release) for the procedure.
-
-If you encounter workflow failures, see the [Troubleshoot problems](#troubleshoot-problems) section for tips on debugging configuration or data issues.
 
 ### Optional: View the pre-ingestion report {#report}
 
