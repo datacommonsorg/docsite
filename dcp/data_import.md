@@ -75,13 +75,17 @@ This step runs the pipeline to convert your data files into Spanner table data. 
 
 From any directory, run:
 
-```shell
-uvx datacommons-cli admin ingest start --imports ALL_IMPORTS 
-```
-or
 <pre>
-uvx datacommons-cli admin ingest start --imports <var>IMPORT_PATH1</var>[,<var>IMPORT_PATH2</var>, ...]
+uvx datacommons-cli admin --project-id <span data-var="project"><var>Your GCP project ID</var> --instance-name <span data-var="instance"><var>Your Data Commons instance name</var></span> ingest start --imports <var>IMPORT_PATH1</var>[,<var>IMPORT_PATH2</var>, ...] [--dry-run] [--wait]
 </pre>
+
+Or, from your Terraform directory, run:
+
+<pre>
+uvx datacommons-cli admin  ingest start --imports <var>IMPORT_PATH1</var>[,<var>IMPORT_PATH2</var>, ...] [--dry-run] [--wait]
+</pre>
+
+* `--dry-run` runs only the preprocessing job without running the rest of the workflow. This is strongly recommended when you are first testing out your data as it allows you to catch common errors quickly. If the preprocessing is successful, the CLI prints out a summary message with 
 
 The *IMPORT_PATH* is the directory containing a `config.json` file, and is relative to the value of the `ingestion_input_path` Terraform variable. So, for example, if you provide a single config.json file in `ingestion/input/myimport`, you would specify `--imports myimport`. 
 
