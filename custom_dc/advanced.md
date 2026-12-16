@@ -8,8 +8,6 @@ include_scripts:
   - /assets/js/user-supplied-variables.js
 ---
 
-{% include cdc_deprecation_banner.html %}
-
 {: .no_toc}
 # Advanced setups
 
