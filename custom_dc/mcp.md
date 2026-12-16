@@ -7,8 +7,6 @@ redirect_from: /run_mcp_tools
 include_scripts: /assets/js/customdc-doc-tabs.js
 ---
 
-{% include cdc_deprecation_banner.html %}
-
 {:.no_toc}
 # Configure the MCP server
 

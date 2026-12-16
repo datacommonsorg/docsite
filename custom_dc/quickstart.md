@@ -5,8 +5,6 @@ nav_order: 2
 parent: Build your own Data Commons
 ---
 
-{% include cdc_deprecation_banner.html %}
-
 {:.no_toc}
 # Quickstart
 
