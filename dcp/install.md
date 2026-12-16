@@ -222,16 +222,16 @@ To verify that your account has been added as a principal to the service account
 
 ## Step 6: Create the Spanner schema and tables
 
-From any directory, run the following command:
-
-<pre>
-uvx datacommons-cli admin --project-id <span data-var="project"><var>Your GCP project ID</var> --instance-name <span data-var="instance"><var>Your Data Commons instance name</var></span> init-db
-</pre>
-
-Or, from your Terraform directory, run:
+From your Terraform directory, run:
 
 <pre>
 uvx datacommons-cli admin init-db
+</pre>
+
+Or, from any directory, run:
+
+<pre>
+uvx datacommons-cli admin --project-id <span data-var="project"><var>Your GCP project ID</var> --instance-name <span data-var="instance"><var>Your Data Commons instance name</var></span> init-db
 </pre>
 
 This command connects directly to Cloud Spanner using your authenticated credentials to execute the bundled DDL schema and apply pending migrations.
