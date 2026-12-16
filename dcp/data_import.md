@@ -84,9 +84,9 @@ uvx datacommons-cli admin  ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH
   * _`IMPORT_PATH`_ is the name of a directory containing a `config.json` file, relative to the value of the `ingestion_input_path` Terraform variable. So, for example, if you provide a single `config.json` file in `ingestion/input/myimport`, you would specify `--imports myimport`. To ingest multiple imports, specify comma-separated directory names; for example `–-imports import1,import2`. 
   * `ALL_IMPORTS` ingests all data imports.
 
-* `--dry-run` (optional): Runs only the preprocessing stage without running the rest of the workflow. This option is strongly recommended when you are first developing and testing out your data as it allows quickly and easily debug common configuration errors. Without this option, the entire workflow is run, including Dataflow and postprocessing stages.
+* `--dry-run` (optional): Runs only the preprocessing stage of the ingestion workflow. Without this option, the entire workflow is run, including Dataflow and postprocessing stages. This option is strongly recommended, along with the `--wait` option, when you are first developing and testing out your data. It generally completes in less than a minute, allowing for quick and easy debugging of common configuration errors.
 
-* `--wait` (optional): Stops the CLI from exiting until the workflow has completed, shows whether the workflow succeeded or failed at any step, and displays a summary of the [preprocessing report](#report). If `--dry-run` is also specified, the workflow exits when the preprocessing job completes. Without this option, the CLI exits without showing the success/failure message and preprocessing summary report. This option is useful during development so you can easily find out if the workflow succeeded or failed, without having to look it up in the Console.
+* `--wait` (optional): Stops the CLI from exiting until the preprocessing stage completed, and displays a summary of the [pre-ingestion report](#report), including the preprocessing status (success/failure). Without this option, the CLI exits without showing any preprocessing output. This option is useful during development to quickly and easily identify the cause of preprocessing failures. 
 
 > **Note:** When you combine multiple imports in the same command, they are ingested concurrently and there is no guarantee of processing order. If processing order is important because, for example, you have imports with dependencies on each other, follow the procedure in [Imports with dependencies](#dependencies) below.
 
@@ -98,9 +98,9 @@ A link to the workflow in the Cloud Storage is shown whether `--wait` is specifi
 
 If you encounter workflow failures, see the [Troubleshoot problems](#troubleshoot-problems) section for tips on debugging configuration or data issues.
 
-### Optional: View the preprocessing report {#report}
+### Optional: View the pre-ingestion report {#report}
 
-Every time you run an ingestion, the preprocessing job writes a report in JSON format to Cloud Storage at <code>gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/ingestion/internal/datacommons/preprocessor_reports/<var>WORKFLOW_EXECUTION_ID</var>/ingestion_report.json</code>. The report provides stats on the number of input files processed and the number of observations, provenances, and nodes (broken down by type) ingested.
+Every time you run an ingestion workflow, the preprocessing stage writes a report in JSON format to Cloud Storage at <code>gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/ingestion/internal/datacommons/preprocessor_reports/<var>WORKFLOW_EXECUTION_ID</var>/ingestion_report.json</code>. The report provides stats on the preprocessing step (timing, success/failure), the number of input files processed, and the number of observations, provenances, and nodes (broken down by type) created.
 
 You can also view the summary report at any time using the CLI as follows:
 <pre>
