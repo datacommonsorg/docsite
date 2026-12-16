@@ -84,7 +84,7 @@ uvx datacommons-cli admin ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1
   * _`IMPORT_PATH`_ is the name of a directory containing a `config.json` file, relative to the value of the `ingestion_input_path` Terraform variable. So, for example, if you provide a single `config.json` file in `ingestion/input/myimport`, you would specify `--imports myimport`. To ingest multiple imports, specify comma-separated directory names; for example `–-imports import1,import2`. 
   * `ALL_IMPORTS` ingests all data imports.
 
-* `--dry-run` (optional): Runs only the preprocessing stage of the ingestion workflow. Without this option, the entire workflow is run, including Dataflow and postprocessing stages. This option is strongly recommended, along with the `--wait` option, when you are first developing and testing out your data. It generally completes in less than a minute, allowing for quick and easy debugging of common configuration errors.
+* `--dry-run` (optional): Runs only the preprocessing stage of the ingestion workflow. Without this option, the entire workflow is run, including Dataflow and postprocessing stages. This option is strongly recommended, along with the `--wait` option, when you are first developing and testing out your data. It generally completes in minutes, allowing for quick and easy debugging of common configuration errors.
 
 * `--wait` (optional): Stops the CLI from exiting until the preprocessing stage completed, and displays a summary of the [pre-ingestion report](#report), including the preprocessing status (success/failure). Without this option, the CLI exits without showing any preprocessing output. This option is useful during development to quickly and easily identify the cause of preprocessing failures. 
 
