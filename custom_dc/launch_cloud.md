@@ -6,8 +6,9 @@ parent: Build your own Data Commons
 include_scripts: /assets/js/customdc-doc-tabs.js
 ---
 
-{: .no_toc}
+{% include cdc_deprecation_banner.html %}
 
+{: .no_toc}
 # Launch your Data Commons
 
 * TOC
