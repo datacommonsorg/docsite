@@ -7,8 +7,9 @@ include_scripts:
   - /assets/js/user-supplied-variables.js
   - /assets/js/customdc-doc-tabs.js
   - /assets/js/syntax_highlighting.js
-
 ---
+
+{% include cdc_deprecation_banner.html %}
 
 {: .no_toc}
 # Deploy your custom instance to Google Cloud

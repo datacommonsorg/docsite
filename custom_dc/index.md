@@ -5,6 +5,8 @@ nav_order: 90
 has_children: true
 ---
 
+{% include cdc_deprecation_banner.html %}
+
 {:.no_toc}
 # Build your own Data Commons
 
