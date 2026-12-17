@@ -86,7 +86,7 @@ uvx datacommons-cli admin ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1
 
 * `--dry-run` (optional): Runs only the preprocessing stage of the ingestion workflow. Without this option, the entire workflow is run, including Dataflow and postprocessing stages. This option is strongly recommended, along with the `--wait` option, when you are first developing and testing out your data. It generally completes in minutes, allowing for quick and easy debugging of common configuration errors.
 
-* `--wait` (optional): Stops the CLI from exiting until the preprocessing stage completed, and displays a summary of the [pre-ingestion report](#report), including the preprocessing status (success/failure). Without this option, the CLI exits without showing any preprocessing output. This option is useful during development to quickly and easily identify the cause of preprocessing failures. 
+* `--wait` (optional): Stops the CLI from exiting until the preprocessing stage has completed, and displays a summary of the [pre-ingestion report](#report) for each import, including the preprocessing status (success/failure). Without this option, the CLI exits without showing any preprocessing output. This option is useful during development to quickly and easily identify the cause of preprocessing failures. 
 
 > **Note:** When you combine multiple imports in the same command, they are ingested concurrently and there is no guarantee of processing order. If processing order is important because, for example, you have imports with dependencies on each other, follow the procedure in [Imports with dependencies](#dependencies) below.
 
