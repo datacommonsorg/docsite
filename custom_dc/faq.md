@@ -5,6 +5,8 @@ nav_order: 13
 parent: Build your own Data Commons
 ---
 
+{% include cdc_deprecation_banner.html %}
+
 {:.no_toc}
 # Custom Data Commons frequently asked questions
 
