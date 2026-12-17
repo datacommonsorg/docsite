@@ -9,8 +9,6 @@ include_scripts:
    - /assets/js/syntax_highlighting.js
 ---
 
-{% include cdc_deprecation_banner.html %}
-
 {:.no_toc}
 # Build and run images
 
