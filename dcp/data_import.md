@@ -19,8 +19,15 @@ include_scripts:
 
 If you'd like to copy and paste commands directly from this page to a command line interface, provide the value of the following variable; this will automatically populate all occurrences on this page.
 
-<label for="storageBucket">Google Cloud Storage bucket name:</label>
-<input type="text" id="storageBucket" data-bind="storage_bucket" placeholder="Your GCS bucket" />
+<label for="project">Google Cloud Platform project ID:</label>
+<input type="text" id="project" data-bind="project" placeholder="Your GCP project ID" />
+<br/>
+<label for="instance">Data Commons Platform instance:</label>
+<input type="text" id="instance" data-bind="instance" placeholder="Your DCP instance" />
+<br/>
+<label for="bucket">Google Cloud Storage artifacts bucket:</label>
+<input type="text" id="bucket" data-bind="bucket" placeholder="Your GCS artifacts bucket" />
+<br/>
 
 ## Step 1: Upload your data files {#upload}
 
@@ -28,13 +35,13 @@ In this step, you upload your CSV, MCF and `config.json` files to a new or exist
 
 > **Note:** The artifacts bucket inherits bucket access settings defined for the project. To upload data files or inspect artifacts, individual users or operators must be granted either the Storage Object User (`roles/storage.objectUser`) or Storage Object Admin (`roles/storage.objectAdmin`) role directly on the bucket (or project).
 > If you need to grant this permission to a user, run the following command:
-> <pre>gcloud storage buckets add-iam-policy-binding gs://<span data-var="storage_bucket">Your GCS bucket</span> \
+> <pre>gcloud storage buckets add-iam-policy-binding gs://<span data-var="bucket"><var>Your GCS bucket</var></span> \
 >   --member="user:<var>USER_EMAIL</var>" \
 >   --role="roles/storage.objectUser" </pre>
 
 If you created a new bucket:
 
-* The name is set by the Terraform `storage_artifacts_bucket_name` variable. If you didn't set this explicitly, the default is <code><span data-var="instance">Your Data Commons instance name</span>-dc-artifacts-<span data-var="project">Your GCP project ID</span></code>.
+* The name is set by the Terraform `storage_artifacts_bucket_name` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-artifacts-<span data-var="project"><var>Your GCP project ID</var></span></code>.
 * The <code><var>INGESTION_BASE</var></code> is set by the Terraform `ingestion_input_path` variable. If you didn't set this explicitly, the default is `ingestion/input`.
 
 To look up your bucket name and ingestion base folder name, from your Terraform directory, run:
@@ -44,61 +51,64 @@ terraform output storage_artifacts_bucket_name
 terraform output ingestion_input_path
 ```
 
-Here we give gcloud commands for uploading files from a local directory or transferring files from another Cloud Storage bucket and/or directory. To transfer files from other source types, you can use the Cloud Console to do so; go to <code>https://console.cloud.google.com/storage/browser/<span data-var="storage_bucket">Your GCS bucket</span></code>and select **Transfer** > **Transfer in**.
+Here we give gcloud commands for uploading files from a local directory or transferring files from another Cloud Storage bucket and/or directory. To transfer files from other source types, you can use the Cloud Console to do so; go to <code>https://console.cloud.google.com/storage/browser/<span data-var="bucket"><var>Your GCS bucket</var></span></code>and select **Transfer** > **Transfer in**.
 
 > **Note:** As part of the import process, you must add a subdirectory under the ingestion base path. You can create it in the same command as uploading your files below. Alternatively, you can create it as a first step by running the following command:
-
-  <pre>
-  gcloud storage folders create gs://<span data-var="storage_bucket">Your GCS bucket</span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var></pre>
+  <pre>gcloud storage folders create gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var></pre>
 
 To upload files from a local directory:
 
 1. Go to the top-level local directory where your data files are located.
 2. Run the following command:
-
-    <pre>
-    gcloud storage cp -R * gs://<span data-var="storage_bucket">Your GCS bucket</span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var>/</pre>
+    <pre>gcloud storage cp -R * gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var>/</pre>
 
 To copy files from another Cloud Storage bucket and/or folder:
 
 From any directory, run the following command:
-
-<pre>
-gcloud storage cp -r gs://<var>SOURCE_GCS_BUCKET</var>/<var>FOLDER</var>/* gs://<span data-var="storage_bucket">Your GCS bucket</span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var>/
+<pre>gcloud storage cp -r gs://<var>SOURCE_GCS_BUCKET</var>/<var>FOLDER</var>/* gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var>/
 </pre>
 
-To verify that your files are uploaded correctly, go to <code>https://console.cloud.google.com/storage/browser/<span data-var="storage_bucket">Your GCS bucket</span></code>.
+To verify that your files are uploaded correctly, go to <code>https://console.cloud.google.com/storage/browser/<span data-var="bucket"><var>Your GCS bucket</var></span></code>.
 
 ## Step 2: Run the ingestion workflow {#workflow}
 
 This step runs the pipeline to convert your data files into Spanner table data. You run this procedure every time you make updates to your data.
 
-From any directory, run:
+From your Terraform directory, run:
 
-```shell
-uvx datacommons-cli admin ingest start --imports ALL_IMPORTS 
-```
-or
 <pre>
-uvx datacommons-cli admin ingest start --imports <var>IMPORT_PATH1</var>[,<var>IMPORT_PATH2</var>, ...]
+uvx datacommons-cli admin ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1</var>[,<var>IMPORT_PATH2</var>, ...] [--dry-run] [--wait]
 </pre>
 
-The *IMPORT_PATH* is the directory containing a `config.json` file, and is relative to the value of the `ingestion_input_path` Terraform variable. So, for example, if you provide a single config.json file in `ingestion/input/myimport`, you would specify `--imports myimport`. 
+* `--imports` (required): Lists out the imports you want to ingest on this run. Specify either of the following arguments:
+  * _`IMPORT_PATH`_ is the name of a directory containing a `config.json` file, relative to the value of the `ingestion_input_path` Terraform variable. So, for example, if you provide a single `config.json` file in `ingestion/input/myimport`, you would specify `--imports myimport`. To ingest multiple imports, specify comma-separated directory names; for example `–-imports import1,import2`. 
+  * `ALL_IMPORTS` ingests all data imports.
 
-* To ingest multiple imports, specify comma-separated values for each `config.json` directory you would like to ingest now; for example `–-imports import1,import2.` 
-* To ingest all data imports, specify `–-imports ALL_IMPORTS`.
+* `--dry-run` (optional): Runs only the preprocessing stage of the ingestion workflow. Without this option, the entire workflow is run, including Dataflow and postprocessing stages. This option is strongly recommended, along with the `--wait` option, when you are first developing and testing out your data. It generally completes in minutes, allowing for quick and easy debugging of common configuration errors.
+
+* `--wait` (optional): Stops the CLI from exiting until the preprocessing stage has completed, and displays a summary of the [pre-ingestion report](#report) for each import, including the preprocessing status (success/failure). Without this option, the CLI exits without showing any preprocessing output. This option is useful during development to quickly and easily identify the cause of preprocessing failures. 
 
 > **Note:** When you combine multiple imports in the same command, they are ingested concurrently and there is no guarantee of processing order. If processing order is important because, for example, you have imports with dependencies on each other, follow the procedure in [Imports with dependencies](#dependencies) below.
 
-Depending on the amount of data being processed, it can take anywhere from 10 minutes to over an hour to complete. You can verify the processing by clicking on any of the output links to see the workflow's progress at any time.
+Depending on the amount of data being processed, the full workflow can take from 10 minutes to over an hour to complete. To view the status of the workflow beyond the postprocessing stage (if you're not running in dry run mode):
+1.  Click the `Workflow Console Link` in the CLI output. (This is always shown.)
+1.  On the Cloud Console page for the workflow execution, look for the **Executions > State** heading. When the workflow is complete, it shows **return result - succeeded**. 
 
-To verify that the workflow has completed, click the `Workflow Console Link` in the output and look for the **Executions** > **State** heading. When the workflow is complete, it shows **return result** - **succeeded**. 
+If you encounter workflow failures, see the [Troubleshoot problems](#troubleshoot-problems) section for tips on debugging configuration or data issues.
 
 > **Note:** If you need to restart the workflow for any reason, never try to execute it from the Cloud Console, but be sure to use the `datacommons-cli` command. The CLI passes in parameters that are needed for the workflow, so if you try to run the workflow without the CLI, the workflow will fail.
 
 > **Important!:** Do not manually cancel a workflow anytime after the **run_preprocessing** stage, or your database will be corrupted. If you do need to cancel a workflow at this stage, you won't be able to restart it without clearing the database lock. See [Release database lock from ingestion workflow](emergency.md#release) for the procedure.
 
-If you encounter workflow failures, see the [Troubleshoot problems](#troubleshoot-problems) section for tips on debugging configuration or data issues.
+### Optional: View the pre-ingestion report {#report}
+
+Every time you run an ingestion workflow, the preprocessing stage writes a report in JSON format to Cloud Storage at <code>gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/ingestion/internal/datacommons/preprocessor_reports/<var>WORKFLOW_EXECUTION_ID</var>/ingestion_report.json</code>. The report provides stats on the preprocessing step (timing, success/failure), the number of input files processed, and the number of observations, provenances, and nodes (broken down by type) created.
+
+You can also view the summary report at any time using the CLI as follows:
+<pre>
+uvx datacommons-cli admin ingest view --workflow_id=<var>WORKFLOW_EXECUTION_ID</var>
+</pre>
+
 
 ### Imports with dependencies {#dependencies}
 
