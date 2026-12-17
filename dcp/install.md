@@ -88,6 +88,8 @@ This step does the following:
 If you're happy with the settings as they are, you can skip ahead to step 4. More likely, you will want to change some of the default settings in step 3 before proceeding.
 
 
+> **Tip:** Once your instance Terraform directory is created, whenever you run the Data Commons CLI, if you run it from that directory, you can omit the `--project-id` and `--instance-name` flags. If you run it from any other directory, you will always need to add those flags. Throughout this documentation, we will use the short form.
+
 ## Step 3: Set/edit optional Terraform variables
 
 The `terraform.tfvars` file you generated in the previous step provides optional but frequently configured variables, with overrides of default values set in `variables.tf`. Commented-out variables are the same as the defaults; to change them, uncomment the line you want and set the variable accordingly.
@@ -222,11 +224,11 @@ To verify that your account has been added as a principal to the service account
 
 ## Step 6: Create the Spanner schema and tables
 
-From the directory where your Terraform configuration is stored, run the following command:
+From your Terraform directory, run:
 
-```shell
+<pre>
 uvx datacommons-cli admin init-db
-```
+</pre>
 
 This command connects directly to Cloud Spanner using your authenticated credentials to execute the bundled DDL schema and apply pending migrations.
 
