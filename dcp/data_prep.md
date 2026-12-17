@@ -344,6 +344,7 @@ Here is the general structure of the file:
 }
 </pre>
 
+
 * The `pattern` is a single file name or a wildcard expression that identifies matching files in the current directory and/or subdirectory. Expressions use glob syntax. Here are some examples:
     * `*` or `./*` matches all files in the current directory only
     * `**/*` or `./**/*` matches all files in the current directory and all subdirectories. 
@@ -351,7 +352,6 @@ Here is the general structure of the file:
     * `{schema.mcf,csv/*}` matches a file named `schema.mcf` and all files under directory `csv`.
 
     The pattern must match both CSV and MCF files.
-
 
     **Note:** If you specify any pattern that refers to subdirectories, be sure to also set `includeInputSubdirs = true`.
 
