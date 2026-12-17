@@ -324,7 +324,6 @@ Here is the general structure of the file:
 
 <pre>
 {
-  "includeInputSubdirs": "true", # Required if files in subdirectories are to be included in this import
   "inputFiles": [
     {
       "pattern": "<var>FILE_MATCHING_EXPRESSION</var>",
@@ -344,8 +343,9 @@ Here is the general structure of the file:
 }
 </pre>
 
+The fields are as follows:
 
-* The `pattern` is a single file name or a wildcard expression that identifies matching files in the current directory and/or subdirectory. Expressions use glob syntax. Here are some examples:
+* `pattern` (required):  A single file name or a wildcard expression that identifies matching files in the current directory and/or subdirectory. Expressions use glob syntax. Here are some examples:
     * `*` or `./*` matches all files in the current directory only
     * `**/*` or `./**/*` matches all files in the current directory and all subdirectories. 
     * `my_sub/*` matches all files in the `my_sub` directory only
@@ -353,12 +353,10 @@ Here is the general structure of the file:
 
     The pattern must match both CSV and MCF files.
 
-    **Note:** If you specify any pattern that refers to subdirectories, be sure to also set `includeInputSubdirs = true`.
-
-* The `provenance` is required for all input files (including MCF files). It applies to all the observations contained in the matched files.
-* The `columnMappings` section is required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) The first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs.
+* `provenance`:  Required for all input files (including MCF files). It applies to all the observations contained in the matched files.
+* `columnMappings`: Required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) The first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs.
   * The _ENTITY_ can be `dcid:observationAbout` or <code>dcid:<var>CUSTOM_OBSERVATION_PROPERTY_NAME</var></code> you have defined in MCF.
-* The `ignoreColumns` section is required if any of the CSV files have additional columns that are not listed in the column mappings. It is not needed otherwise.
+* `ignoreColumns`: Required if any of the CSV files have additional columns that are not listed in the column mappings. Not needed otherwise.
 
 ### Examples
 
