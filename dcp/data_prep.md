@@ -335,8 +335,11 @@ Here is the general structure of the file:
          "dcid:value": "<var>COLUMN_HEADING</var>",
          "dcid:<var>ENTITY</var>": "<var>COLUMN_HEADING</var>", 
          ...
+      },
+      "ignoreColumns": [ "<var>COLUMN_HEADING1</var>", "<var>COLUMN_HEADING</var>2" ] # Required if there are additional columns in the CSV files. 
+        "
       }
-    },
+    }, 
     {...},
     {...} 
   ]
@@ -356,7 +359,8 @@ Here is the general structure of the file:
 
 * The `provenance` is required for all input files (including MCF files). It applies to all the observations contained in the matched files.
 * The `columnMappings` section maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) The first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs.
-* The _ENTITY_ can be `dcid:observationAbout` or any existing property or custom property you have defined in the MCF.
+  * The _ENTITY_ can be `dcid:observationAbout` or any custom `observationProperties` property you have defined in the MCF. If there are more than one, specify each one.
+* The `ignoreColumns` section is required if you have additional columns in the CSV file(s). If you have stripped them out, you don't need this.
 
 ### Examples
 
