@@ -20,10 +20,10 @@ Terraform manages the deployment of all GCP service accounts, resources, and sec
 
 ## Prerequisites
 
-* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the [Service Usage API enabled](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"}.
+* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the [Service Usage API](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"} and [Secret Manager API](https://cloud.google.com/secret-manager/docs/configuring-secret-manager){: target="_blank"} enabled.
 * You must have a Data Commons API key. If you haven't obtained one yet, go to [https://apikeys.datacommons.org](https://apikeys.datacommons.org/){: target="_blank"} and request a key for the `api.datacommons.org` domain.
 * Install [gcloud CLI](https://cloud.google.com/sdk/docs/install-sdk){: target="_blank"} on your local machine. 
-* Install [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform){: target="_blank"} on your local machine. Terraform is used to automate the setup steps of all the components.
+* Install the latest version of [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform){: target="_blank"} on your local machine. Terraform is used to automate the setup steps of all the components.
 * Install [uv](https://docs.astral.sh/uv/getting-started/installation/){: target="_blank"} on your local machine. uv is used to manage Python packages and is recommended for running the Data Commons CLI.  
 
 ### Permission roles
@@ -55,15 +55,19 @@ This step does the following:
 
 * Creates a subdirectory to store Terraform modules and scripts
 * Creates a basic `terraform.tfvars` configuration file in the subdirectory
+* Creates and stores a secret for your Data Commons API key in Google Cloud Secret Manager.
 * By default, stores Terraform state files remotely, in a Google Cloud Storage bucket. You can provide an existing bucket in the same project that you are using for Terraform state files, or create a new one.  You can disable remote state management, in which case state files are saved locally. However, to ensure that state is maintained correctly across multiple administrators, we _strongly_ recommend that you keep the default option.
 
+1. Optionally, to enable the CLI to pick up your API key from your environment, set it as an environment variable:
+   <pre>
+   export DC_API_KEY=<var>YOUR_API_KEY</var>
+   </pre>
 1. From any project directory where you will store and run Terraform script, run the following command:
 
     <pre>
     uvx datacommons-cli admin init \ 
     --project-id "<var>YOUR_GOOGLE_CLOUD_PROJECT_ID</var>" \
-    --instance-name "<var>INSTANCE_NAME</var>" \
-    --dc-api-key "<var>YOUR_DATA_COMMONS_API_KEY</var>" \
+    --instance-name "<var>INSTANCE_NAME</var>" \ \
     [--no-tf-remote-state] | [--tf-state-bucket "<var>BUCKET_NAME</var>"] \
     [--tf-state-bucket-location "<var>REGION</var>" ]
     </pre>
@@ -76,9 +80,12 @@ This step does the following:
 
     * If you are creating a new bucket, by default it is created in the `US` location, which is a [multi-region zone](https://docs.cloud.google.com/storage/docs/locations#location-dr){: target="_blank"}. To specify an alternate location, use `--tf-state-bucket-location`. (See [Bucket locations -- Cloud Storage](https://docs.cloud.google.com/storage/docs/locations){: target="_blank"} for supported locations.)
 
+2. When prompted to create the state file bucket, press `Y` to proceed.
+3. If you didn't set your Data Commons API key as an environment variable, enter it when prompted.
+
     A new subdirectory is created named according to your instance name, and a basic `terraform.tfvars` file is created with required variables set. 
 
-2. Check the defaults set in the following files:
+4. Check the defaults set in the following files:
 
     <pre>
     cd <var>INSTANCE_NAME</var>
@@ -86,7 +93,6 @@ This step does the following:
     cat variables.tf</pre>
 
 If you're happy with the settings as they are, you can skip ahead to step 4. More likely, you will want to change some of the default settings in step 3 before proceeding.
-
 
 > **Tip:** Once your instance Terraform directory is created, whenever you run the Data Commons CLI, if you run it from that directory, you can omit the `--project-id` and `--instance-name` flags. If you run it from any other directory, you will always need to add those flags. Throughout this documentation, we will use the short form.
 
@@ -136,10 +142,9 @@ If you'd like to copy and paste commands directly from this page to a command li
 This step does the following:
 
 * Creates various [service accounts](https://docs.cloud.google.com/iam/docs/service-account-overview){: target="_blank"} for your project and instance name and assigns them various permissions ([IAM roles](https://docs.cloud.google.com/iam/docs/roles-overview){: target="_blank"}).
-* Enables all necessary APIs. (For the full list of APIs enabled, see the `main.tf` file in your Terraform directory.)
+* Enables all remaining necessary APIs. (For the full list of APIs enabled, see the `main.tf` file in your Terraform directory.)
 * Provisions and deploys all the infrastructure components listed in the [architecture section](index.md#architecture).
-* Stores all secrets (API keys and database passwords) in the [Cloud Secret Manager](https://cloud.google.com/secret-manager/docs/overview){: target="_blank"}.
-* Creates a URL for accessing your service in the browser.
+* References the Data Commons API key secret and stores other generated secrets (such as a Google Maps API key) in the [Cloud Secret Manager](https://cloud.google.com/secret-manager/docs/overview){: target="_blank"}.
 
 1. From the directory where your Terraform configuration is stored, run the following command one time:
     ```shell

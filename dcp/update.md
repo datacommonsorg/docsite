@@ -22,10 +22,12 @@ We recommend that you do not use Cloud Console or gcloud to edit your configurat
 
 **Important:** Please be sure to read the section below regarding [special resource creation variables](#handle) before proceeding.
 
+See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+
 To make deployment changes:
 
 1. Edit or add updated variables in your `terraform.tfvars` file.
-2. Regenerate GCP credentials if needed.
+2. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 3. Run `terraform plan` to validate the changes.
 4. Run `terraform apply`.
 5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the web service as well:
@@ -69,6 +71,8 @@ Terraform maintains state across the lifecycle of a deployment. For stateful and
 
 Data Commons Platform is under ongoing development, with new versions being released frequently, as well as database schema changes that require migration. All container images and the Dataflow template are versioned with the same numbering system, represented as a tag at the end of the image name; for example, <code><var>IMAGE_NAME</var>:1.1.4</code>.
 
+See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+
 If you'd like to copy and paste the commands below directly to a command line interface, provide the values for the following variables; this will automatically populate all occurrences.
 
 <label for="project">Google Cloud Platform project ID:</label>
@@ -80,6 +84,7 @@ If you'd like to copy and paste the commands below directly to a command line in
 
 To migrate your system to the latest version of the platform, follow this procedure:
 
+1. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 1. Go to your project (instance) directory:
    <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span>
    </pre>
@@ -113,4 +118,16 @@ To migrate your system to the latest version of the platform, follow this proced
    terraform init -upgrade
    terraform apply
    ```
+
+## Rotate your Data Commons API key
+
+If you want to rotate your Data Commons API key from time to time, once you have generated a new key at [https://apikeys.datacommons.org](https://apikeys.datacommons.org/){: target="_blank"}, you'll need to update the secret in the Cloud Secret Manager. You can do so by rerunning `datacommons admin init` or by directly updating Cloud Secret Manager. Both procedures are provided here.
+
+To set a new Data Commons API key using the CLI:
+
+1. If you have set the `DC_API_KEY` variable in your environment and/or startup scripts (e.g. `.bashrc`) remove the old key.
+
+
+
+1. 
 
