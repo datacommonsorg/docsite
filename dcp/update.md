@@ -20,6 +20,8 @@ Whenever you need to make changes to your deployment, including pointing to a ne
 
 We recommend that you do not use Cloud Console or gcloud to edit your configuration. If you try to run Terraform again, it will override any changes you have made outside of Terraform. Make all changes inside Terraform to ensure your deployment state is synchronized at all times.
 
+To rotate your Data Commons API key, add a new version to the secret in Cloud Secret Manager (using `gcloud secrets versions add`) or rerun `datacommons admin init` with the new key. Terraform no longer manages the Data Commons API key secret and ignores `auth_google_datacommons_api_key`.
+
 **Important:** Please be sure to read the section below regarding [special resource creation variables](#handle) before proceeding.
 
 To make deployment changes:
@@ -69,6 +71,8 @@ Terraform maintains state across the lifecycle of a deployment. For stateful and
 
 Data Commons Platform is under ongoing development, with new versions being released frequently, as well as database schema changes that require migration. All container images and the Dataflow template are versioned with the same numbering system, represented as a tag at the end of the image name; for example, <code><var>IMAGE_NAME</var>:1.1.4</code>.
 
+> **Prerequisites:** Upgrades to releases after v1.1.7 require Terraform 1.7.0 or later (`terraform version`). Ensure `secretmanager.googleapis.com` is enabled in your project (it is already enabled for existing deployments).
+
 If you'd like to copy and paste the commands below directly to a command line interface, provide the values for the following variables; this will automatically populate all occurrences.
 
 <label for="project">Google Cloud Platform project ID:</label>
@@ -98,6 +102,7 @@ To migrate your system to the latest version of the platform, follow this proced
     --project-id "<span data-var="project"><var>Your GCP project ID</var></span>" \
     --instance-name "<span data-var="instance"><var>Your Data Commons instance name</var></span>" \
     --force </pre>
+    `admin init` checks Cloud Secret Manager before writing files, so authenticate first with `gcloud auth application-default login` and make sure you have the Secret Manager Viewer role (to reuse an existing secret) or Secret Manager Admin role (to create or update one). When prompted, accept the existing <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-api-key</code> secret (for non-interactive runs, set `DC_API_KEY` or pass `--dc-api-key-secret-id`). Keep the CLI version and `--tf-git-ref` aligned, which is the default.
 1. Go back to your instance directory:
    <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span></pre>
 1. Optionally, verify that version tags are updated to the correct number:
@@ -105,6 +110,7 @@ To migrate your system to the latest version of the platform, follow this proced
     cat variables.tf
     ```
 1. Merge the contents of the backup file with the new `terraform.tfvars` file.
+    Keep the generated `auth_dc_api_key_secret_id` setting (or omit it to use the default <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-api-key</code>). Remove `auth_google_datacommons_api_key` if it is in your backup; Terraform ignores it with a deprecation warning, and `terraform apply` removes the legacy secret resource from Terraform state without deleting the secret in Secret Manager.
 1. If necessary, migrate the database by running:
    <pre>
    uvx datacommons-cli@<var>VERSION_NUMBER</var> admin migrate-db</pre>
