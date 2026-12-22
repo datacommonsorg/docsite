@@ -436,7 +436,6 @@ The config.json file could be as follows:
 
 ```json
 {
-  "includeInputSubdirs": true,
   "inputFiles": [
     {
       "pattern": "shared.mcf",
@@ -487,7 +486,6 @@ The `config.json `file would look like this:
 
 ```json
 {
-  "includeInputSubdirs": true,
   "inputFiles": [
     {
       "pattern": "provenance1/*",
