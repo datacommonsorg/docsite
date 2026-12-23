@@ -12,7 +12,7 @@ Links below point to GitHub raw Markdown on the master branch for the freshest a
 ## Query data with agents
 
 - [MCP - Query data interactively with an AI agent](https://raw.githubusercontent.com/datacommonsorg/docsite/master/mcp/index.md): Overview of Data Commons MCP and supported tools.
-- [Use MCP tools](https://raw.githubusercontent.com/datacommonsorg/docsite/master/mcp/run_tools.md): Instructions for connecting Google Antigravity or another MCP-capable agent to the hosted Data Commons MCP server.
+- [Use MCP tools](https://raw.githubusercontent.com/datacommonsorg/docsite/master/mcp/run_tools.md): Instructions for connecting Google Antigravity or another MCP-capable agent to query the hosted Data Commons MCP server.
 
 ## Query data programmatically
 
