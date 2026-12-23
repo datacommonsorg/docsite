@@ -69,7 +69,7 @@ This step does the following:
     <pre>
     uvx datacommons-cli admin init \ 
     --project-id "<var>YOUR_GOOGLE_CLOUD_PROJECT_ID</var>" \
-    --instance-name "<var>INSTANCE_NAME</var>" \ \
+    --instance-name "<var>INSTANCE_NAME</var>" \
     [--no-tf-remote-state] | [--tf-state-bucket "<var>BUCKET_NAME</var>"] \
     [--tf-state-bucket-location "<var>REGION</var>" ]
     </pre>
