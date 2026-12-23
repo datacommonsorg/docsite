@@ -20,7 +20,9 @@ Terraform manages the deployment of all GCP service accounts, resources, and sec
 
 ## Prerequisites
 
-* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the [Service Usage API](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"} and [Secret Manager API](https://cloud.google.com/secret-manager/docs/configuring-secret-manager){: target="_blank"} enabled.
+* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the following APIs enabled:
+   * [Service Usage API](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"}
+   * [Secret Manager API](https://cloud.google.com/secret-manager/docs/configuring-secret-manager){: target="_blank"}
 * You must have a Data Commons API key. If you haven't obtained one yet, go to [https://apikeys.datacommons.org](https://apikeys.datacommons.org/){: target="_blank"} and request a key for the `api.datacommons.org` domain.
 * Install [gcloud CLI](https://cloud.google.com/sdk/docs/install-sdk){: target="_blank"} on your local machine. 
 * Install the latest version of [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform){: target="_blank"} on your local machine. Terraform is used to automate the setup steps of all the components.
