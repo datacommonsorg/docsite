@@ -33,10 +33,10 @@ To make deployment changes:
 5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the web service as well:
 
   ```shell
-  uvx datacommons-cli admin ingest start
+  uvx datacommons-cli admin ingest start --imports ...
   ```
 
-If you have only made changes affecting the web service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
+   If you have only made changes affecting the web service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
 
 To deploy several Data Commons Platform instances, in multiple environments (e.g. dev, staging, pre-prod etc.), you should use Terraform Workspaces. See [Manage multiple Terraform deployments](https://docs.datacommons.org/custom_dc/deploy_cloud.html#multiple) for details. (Substitute the Terraform modules directory with your Terraform directory.)
 

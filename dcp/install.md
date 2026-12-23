@@ -64,7 +64,7 @@ This step does the following:
    <pre>
    export DC_API_KEY=<var>YOUR_API_KEY</var>
    </pre>
-1. From any project directory where you will store and run Terraform script, run the following command:
+1. From any project directory where you would like to store and run the Terraform scripts, run the following command:
 
     <pre>
     uvx datacommons-cli admin init \ 
@@ -74,7 +74,7 @@ This step does the following:
     [--tf-state-bucket-location "<var>REGION</var>" ]
     </pre>
 
-    * _`INSTANCE_NAME`_ should be a meaningful name that will be used as a prefix for various resource names. If you intend to set up multiple deployments (e.g. "staging", "production", etc.), it's a good idea to include the environment in the name.
+    * _`INSTANCE_NAME`_ should be a meaningful name that will be used as a prefix for various resource names. It is also used as the name of the subdirectory that is created. If you intend to set up multiple deployments (e.g. "staging", "production", etc.), it's a good idea to include the environment in the name. 
 
         > **WARNING:** You _must_ provide a name that is different from any Terraform namespaces you have used previously, to avoid destroying or corrupting existing components.
 
