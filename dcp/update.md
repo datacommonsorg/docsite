@@ -103,7 +103,7 @@ To migrate your system to the latest version of the platform, follow this proced
     --project-id "<span data-var="project"><var>Your GCP project ID</var></span>" \
     --instance-name "<span data-var="instance"><var>Your Data Commons instance name</var></span>" \
     --force </pre>
-1. When prompted to use the existing API key secret in Cloud Manager, press `Y`.
+1. When prompted to use the existing API key secret in Secret Manager, press `Y`.
 1. When prompted to use the existing state bucket, press `Y`.
 1. Go back to your instance directory:
    <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span></pre>
