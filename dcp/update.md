@@ -104,6 +104,7 @@ To migrate your system to the latest version of the platform, follow this proced
     --instance-name "<span data-var="instance"><var>Your Data Commons instance name</var></span>" \
     --force </pre>
 1. When prompted to use the existing API key secret in Cloud Manager, press `Y`.
+1. When prompted to use the existing state bucket, press `Y`.
 1. Go back to your instance directory:
    <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span></pre>
 1. Optionally, verify that version tags are updated to the correct number:
@@ -119,16 +120,3 @@ To migrate your system to the latest version of the platform, follow this proced
    terraform init -upgrade
    terraform apply
    ```
-
-## Rotate your Data Commons API key
-
-If you want to rotate your Data Commons API key from time to time, once you have generated a new key at [https://apikeys.datacommons.org](https://apikeys.datacommons.org/){: target="_blank"}, you'll need to update the secret in the Cloud Secret Manager. You can do so by rerunning `datacommons admin init` or by directly updating Cloud Secret Manager. Both procedures are provided here.
-
-To set a new Data Commons API key using the CLI:
-
-1. If you have set the `DC_API_KEY` variable in your environment and/or startup scripts (e.g. `.bashrc`) remove the old key.
-
-
-
-1. 
-
