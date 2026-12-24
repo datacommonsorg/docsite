@@ -22,19 +22,21 @@ We recommend that you do not use Cloud Console or gcloud to edit your configurat
 
 **Important:** Please be sure to read the section below regarding [special resource creation variables](#handle) before proceeding.
 
+See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+
 To make deployment changes:
 
 1. Edit or add updated variables in your `terraform.tfvars` file.
-2. Regenerate GCP credentials if needed.
+2. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 3. Run `terraform plan` to validate the changes.
 4. Run `terraform apply`.
 5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the web service as well:
 
   ```shell
-  uvx datacommons-cli admin ingest start
+  uvx datacommons-cli admin ingest start --imports ...
   ```
 
-If you have only made changes affecting the web service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
+   If you have only made changes affecting the web service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
 
 To deploy several Data Commons Platform instances, in multiple environments (e.g. dev, staging, pre-prod etc.), you should use Terraform Workspaces. See [Manage multiple Terraform deployments](https://docs.datacommons.org/custom_dc/deploy_cloud.html#multiple) for details. (Substitute the Terraform modules directory with your Terraform directory.)
 
@@ -69,6 +71,8 @@ Terraform maintains state across the lifecycle of a deployment. For stateful and
 
 Data Commons Platform is under ongoing development, with new versions being released frequently, as well as database schema changes that require migration. All container images and the Dataflow template are versioned with the same numbering system, represented as a tag at the end of the image name; for example, <code><var>IMAGE_NAME</var>:1.1.4</code>.
 
+See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+
 If you'd like to copy and paste the commands below directly to a command line interface, provide the values for the following variables; this will automatically populate all occurrences.
 
 <label for="project">Google Cloud Platform project ID:</label>
@@ -80,6 +84,7 @@ If you'd like to copy and paste the commands below directly to a command line in
 
 To migrate your system to the latest version of the platform, follow this procedure:
 
+1. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 1. Go to your project (instance) directory:
    <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span>
    </pre>
@@ -98,6 +103,8 @@ To migrate your system to the latest version of the platform, follow this proced
     --project-id "<span data-var="project"><var>Your GCP project ID</var></span>" \
     --instance-name "<span data-var="instance"><var>Your Data Commons instance name</var></span>" \
     --force </pre>
+1. When prompted to use the existing API key secret in Secret Manager, press `Y`.
+1. When prompted to use the existing state bucket, press `Y`.
 1. Go back to your instance directory:
    <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span></pre>
 1. Optionally, verify that version tags are updated to the correct number:
@@ -113,4 +120,3 @@ To migrate your system to the latest version of the platform, follow this proced
    terraform init -upgrade
    terraform apply
    ```
-
