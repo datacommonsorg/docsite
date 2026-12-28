@@ -425,24 +425,23 @@ Continuing our example of hospitals in California, although Google Data Commons 
 In the source data, the entities and observations are provided in the same CSV file. But in Data Commons, we need to separate them. Here's how an entities CSV file might look. The `hospitalId` is a number that uniquely identifies California hospitals, which we can use as the DCIDs. 
 
 ```csv
-hospitalId,hospitalName,hospitalAddress,City,zip,County
-106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,geoId/0617918,94015,geoId/06081
-106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,geoId/0649446,94038,geoId/06081
-106414139,Kaiser Foundation Hospital - Redwood City,1100 Veterans Blvd.,geoId/0660102,94063,geoId/06081
-106410806,Kaiser Foundation Hospital - South San Francisco,1200 El Camino Real,geoId/0673262,94080,geoId/06081
-106410852,Mills-Peninsula Medical Center,1501 Trousdale Drive,geoId/0609066,94010,geoId/06081
-106410782,San Mateo Medical Center,222 West 39Th Avenue,geoId/0668252,94403,geoId/06081
-106410891,Sequoia Hospital,170 Alameda De Las Pulgas,geoId/0660102,94062,geoId/06081
+type,hospitalId,hospitalName,hospitalAddress,City,zip,County
+dcid:Hospital,106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,dcid:geoId/0617918,94015,dcid:geoId/06081
+dcid:Hospital,106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,dcid:geoId/0649446,94038,dcid:geoId/06081
+dcid:Hospital,106414139,Kaiser Foundation Hospital - Redwood City,1100 Veterans Blvd.,dcid:geoId/0660102,94063,dcid:geoId/06081
+dcid:Hospital,106410806,Kaiser Foundation Hospital - South San Francisco,1200 El Camino Real,dcid:geoId/0673262,94080,dcid:geoId/06081
+dcid:Hospital,106410852,Mills-Peninsula Medical Center,1501 Trousdale Drive,dcid:geoId/0609066,94010,dcid:geoId/06081
+dcid:Hospital,106410782,San Mateo Medical Center,222 West 39Th Avenue,dcid:geoId/0668252,94403,dcid:geoId/06081
+dcid:Hospital,106410891,Sequoia Hospital,170 Alameda De Las Pulgas,dcid:geoId/0660102,94062,dcid:geoId/06081
 ...
 ```
 
-A given CSV file can only contain one entity type, so if you are defining entities of more than one type (for example, schools and hospitals), use a separate file for each.
-
 Here are the important points to note in this example:
-* Each entity CSV file can contain as many columns as you need to define various properties of the entity.
+* You can mix multiple entity types in one CSV file; you specify the type of the row in one column, in this example called `type`. In this example, there is only one type, but it could be possible to have two types, such as, say, `PublicHospital` and `PrivateHospital`. (Or see the section on [Properties and enumerations schema](#props) for another hospital category you could use in this way.)
 * You must have one column that defines DCIDs for the entities. Here we use the `hospitalId`.
+* Each entity CSV file can contain as many columns as you need to define various properties of the entity.
 * Columns can be in any order, with any heading. Even the column defining the DCIDs does not need to be first; you will specify the column to use for DCIDs in the configuration file.
-* For any cells that reference existing entities, if you want to link your entities to them, you must specify them by DCID. In addition, the column heading must use the existing DCID. In the above example, there is a `City` column, that uses the existing [`City`](https://datacommons.org/browser/City){: target="_blank"} DCIDs
+* For any cells that reference existing entities, if you want to link your entities to them, you must specify them by DCID, with the prefix `dcid:`. If you don't use a DCID, they will be considered as `text` fields in the nodes created.
 
 > **Important:** Whenever you want to link properties of entities you are defining to existing entities, the cell values must contain DCIDs of the relevant entities. If you don't know the DCID, see [Search for an existing entity](custom_data.md#search).
 
@@ -543,7 +542,6 @@ rangeIncludes: dcid:HospitalCategoryEnum
 description: "The HCAI (Department of Health Care Access and Information) license category designation"
 ```
 
-
 These are the important fields to note:
 
 * `name` and `description` are always required for enum and property nodes.
@@ -618,8 +616,9 @@ For an example of defining a new property and enum values that are used as const
 
 ### Key modelling decisions
 
-
 #### New class or enum value? 
+
+
 
 
 ## Multi-entity variables and observations {#multi}
