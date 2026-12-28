@@ -365,7 +365,7 @@ An _entity_ is an instance of an entity type. For example, for `PublicSchool`, G
 
 > **Note:** You should always reuse existing entity types and entities from base Data Commons rather than re-defining them. This way, you get all the properties already defined for those entities and all their linked nodes, and can more easily join with base data if needed. On the other hand, do not  "override" an entity/entity type definition by changing the value of existing fields. If you need to override the values of existing fields, you should create a new entity/entity type, with a new DCID.
 
-In the previous data example, the primary entity of the observations was `Country` and we were able to reuse existing entities. Now let's look at a more complex example where we need to define 3 variables and several new entities. This example concerns yearly [hospital utilization data](https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report){: target="_blank"} provided by the [California Department of Health and Human Services Agency](https://data.chhs.ca.gov/organization){: target="_blank"}. Here is a small subset of the data:
+In the previous data example, the primary entity of the observations was `Country` and we were able to reuse existing entities. Now let's look at a more complex example where we need to define 3 variables and several new entities. This example concerns yearly [hospital utilization data](https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report){: target="_blank"} provided by the [California Department of Health Care Access and Information](https://hcai.ca.gov/){: target="_blank"}. Here is a small subset of the data:
 
 | facility_no | Facility_name | facility_address | facility_city | facility_county | facility_zip | year | total_inpatient_beds | total_inpatient_discharges | total_inpatient_days | total_inpatient_average_length_of_stay |
 |------------|-----------------|-----------------|-----------------|--------------|-----------------|------------|--------|-------------|--------------|---------------|
@@ -479,6 +479,7 @@ populationType: dcid:HospitalStay
 measuredProperty: dcid:duration
 statType: dcs:meanValue
 ```
+
 Note that if the dataset also included data about outpatients, you would probably want to have a constraint property defined for "patient type", and have different variables for `patientType: outpatient` and `patientType: inpatient`. To define such a property, see [Properties of variables](#propsvars).
 
 Just like for geographical entities, you provide observations for these variables in a CSV file. The CSV observations file uses the same variable-per-row format and [column headings](custom_data.md#exp-csv) as places: the indicators have to appear in separate rows and not columns. The only difference from a place-based CSV is that the entity column contains the DCIDs of the entities you have defined in a separate CSV (or MCF) file, instead of places. In our example, the DCIDs are the facility IDs of the hospitals. We also add a unit (days) where it's relevant and the observation period of one year.
@@ -675,7 +676,8 @@ measuredProperty: dcid:diplomaticRepresentation
 observationProperties: dcid:SendingCountry, dcid:DestinationCountry
 statType: dcs:index
 ```
-Finally, multiple-entity observations, in addition to the [standard required and optional columns](https://docs.datacommons.org/custom_dc/custom_data.html#exp_csv), you add a column for each observation property you have defined. The CSV file could look like this:
+
+Finally, for multiple-entity observations, you add a column for each observation property you have defined (in addition to the other [standard required and optional columns](#obs)). The CSV file could look like this:
 
 ```
 SendingCountry,DestinationCountry,Year,Variable,Value

@@ -134,14 +134,14 @@ A provenance must be linked to a specific source. Your source may already exist 
     https://api.datacommons.org/v2/node?key=<var>YOUR_API_KEY</var>&nodes=Source&property=%3C-typeOf</pre>
     If you don't find your source here, you will need to define one.
 
-You define your source(s) in MCF. For example, let's say you get data from the International Olympic Committee (which is not in base Data Commons). You could define the following source:
+You define your source(s) in MCF. For example, let's define the source of hospital data described in the [data modelling page](data_model.md) in [Entity types and entities schema](data_model.md#entities).
 
 ```
-Node: dcid:IOC
+Node: dcid:CalHCAI
 typeOf: dcs:Source
-name: "International Olympic Committee"
-domain: "olympics.com"
-url: "https://olympics.com/ioc"
+name: "California Department of Health Access and Information"
+url: "https://hcai.ca.gov/"
+description: "The California Department of Health Access and Information is part of the California Health and Human Services Agency."
 ```
 
 The following fields are required:
@@ -156,18 +156,32 @@ You may also include the following optional fields:
 * `description`: An extended, more detailed description of the source.
 * `domain`: The source's internet domain name.
 
-When you link to this source in a provenance definition, you use its DCID, in this case `ioc:IOC`.
+When you link to this source in a provenance definition, you use its DCID, in this case `dcid:CalHCAI`.
+
+Here's another example, for the diplomatic representation data described in the [data modelling page](data_model.md) in [Multi-entity variables](data_model.md#multi).
+
+```
+Node: dcid:PardeeInstitute
+typeOf: dcs:Source
+name: "University of Denver Pardee Institute"
+url: "https://korbel.du.edu/pardee/"
+description: "Pardee Institute, Joseph Korbel School of Global and Public Affairs, University of Denver"
+```
 
 ### Define a provenance
 
-You declare provenances for your data files in an MCF file. Here is an example of a provenance declaration for a sample dataset on wage data from the OECD:
+You declare provenances for your data files in an MCF file. Let's define a provenance for the adolescent smoking dataset from the World Health Organization (WHO), descibed in [data modelling page](data_model.md) in [Statistical variables](data_model.md#vars). In this case, the WHO is already defined as a source in Data Commons, so we don't need to redefine it.
 
 ```
-Node: oecd:OECDWages
+Node: dcid:CalHCAIHospitalUtilization
 typeOf: dcs:Provenance
-name: "OECD Average Annual Wages"
-source: dcid:dc/s/OrganisationForEconomicCo-operationAndDevelopmentOecd
-url: "https://www.oecd.org/en/data/indicators/average-annual-wages.html"
+source: dcid:CalHCAI
+name: "Prevalence of current cigarette smoking among adolescents"
+description: "Annual utilization data reported by hospitals contains basic licensing information including bed classifications; patient demographics including occupancy rates, the number of discharges and patient days by bed classification, and the number of live births; as well as information on the type of services provided including the number of surgical operating rooms, number of surgeries performed (both inpatient and outpatient), the number of cardiovascular procedures performed, and licensed emergency medical services provided."
+url: "https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report"
+sourceDataUrl: "https://data.chhs.ca.gov/dataset/1902083c-f16a-434d-b8ac-f7a573a305df/resource/355051b2-a10c-4429-9da6-69edc65b7834/download/hosp25_util_data_final.xlsx"
+license: "https://data.chhs.ca.gov/pages/terms"
+citation: "Department of Health Care Access and Information, (HCAI) Hospital Annual Utilization Report"
 ```
 
 The following fields are required:
@@ -262,7 +276,7 @@ In the following examples, all files constitute a single import.
 
 #### Example 1: 1 MCF file, 1 CSV files, 1 provenance, single directory {#ex1}
 
-This uses the smokers sample from the [data modelling page](data_model.md#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the the files are organized into the same directory, as follows:
+The following example uses the smokers sample from the [data modelling page](data_model.md#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the the files are organized into the same directory, as follows:
 
 
 ```
@@ -270,7 +284,7 @@ ingestion_base /
   |- my_import_directory /    
     |– config.json 
     |– schema.mcf
-    |- smokers_.csv
+    |- smokers.csv
 ```
 
 The config.json file would be as follows:
@@ -279,7 +293,7 @@ The config.json file would be as follows:
 {
   "inputFiles": [
      {
-      "pattern": "**",
+      "pattern": "*",
       "provenance": "dcid:UN_WHO",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
@@ -291,6 +305,8 @@ The config.json file would be as follows:
   ]
 }
 ```
+
+For the diplomatic relationships dataset involving multi-entity variables, let's 
 
 
 {:.no_toc}
