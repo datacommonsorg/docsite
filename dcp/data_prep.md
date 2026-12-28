@@ -215,15 +215,23 @@ Here is the general structure of the file:
   "inputFiles": [
     {
       "pattern": "<var>FILE_MATCHING_EXPRESSION</var>",
+      "importType": "observations" | "entities",
       "provenance": "<var>PROVENANCE_DCID</var>",
       "columnMappings": {
+        # The following mappings apply to an observations import:
          "dcid:variableMeasured": "<var>COLUMN_HEADING</var>",
          "dcid:observationDate": "<var>COLUMN_HEADING</var>",
          "dcid:value": "<var>COLUMN_HEADING</var>",
          "dcid:<var>ENTITY</var>": "<var>COLUMN_HEADING</var>", 
-         ...
+         ...,
+        # The following mappings apply to an entities import:
+         "dcid:dcid": "<var>COLUMN_HEADING</var>",
+         "dcid:typeOf": "<var>COLUMN_HEADING</var>",
+         "dcid:<var>EXISTING_ENTITY_TYPE</var>": "<var>COLUMN_HEADING3</var>",
+         "dcid:<var>EXISTING_ENTITY_TYPE</var>": "<var>COLUMN_HEADING4</var>",
+         ...,
       },
-      "ignoreColumns": [ "<var>COLUMN_HEADING1</var>", "<var>COLUMN_HEADING</var>2" ], # Required if there are additional columns in the CSV files. 
+      "ignoreColumns": [ "<var>COLUMN_HEADING1</var>", "<var>COLUMN_HEADING2</var>" ], # Required if there are additional columns in the CSV files. 
     }, 
     {...},
     {...} 
@@ -242,18 +250,19 @@ The fields are as follows:
     The pattern must match both CSV and MCF files.
 
 * `provenance`:  Required for all input files (including MCF files). It applies to all the observations contained in the matched files.
-* `columnMappings`: Required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) The first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs.
-  * The _ENTITY_ can be `dcid:observationAbout` or <code>dcid:<var>CUSTOM_OBSERVATION_PROPERTY_NAME</var></code> you have defined in MCF.
+* `importType`: Specifies whether the CSV files matching the pattern contain observations or entities. (The default is `observations`).
+* `columnMappings`: Required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) 
+   * For observations imports, the first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs. The _ENTITY_ is `dcid:observationAbout` or <code>dcid:<var>CUSTOM_OBSERVATION_PROPERTY_NAME</var></code> you have defined in MCF.
+   * For entities imports, the first 2 mappings are always required, and mappings are required for all remaining columns. (If there is no existing entity type to which to map your heading, you will need to [create one]().)
 * `ignoreColumns`: Required if any of the CSV files have additional columns that are not listed in the column mappings. Not needed otherwise.
 
 ### Examples
 
 In the following examples, all files constitute a single import.
 
-{:.no_toc}
-#### Example 1: 1 shared MCF file, mixed-entity CSV files, single provenance {#ex1}
+#### Example 1: 1 MCF file, 1 CSV files, 1 provenance, single directory {#ex1}
 
-This uses the MCF and CSV examples listed above. There is a single MCF file that defines all nodes (variables, provenances, statvar groups) for all observations. Let's say the the files are organized into the same directory, as follows:
+This uses the smokers sample from the [data modelling page](data_model.md#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the the files are organized into the same directory, as follows:
 
 
 ```
@@ -261,8 +270,7 @@ ingestion_base /
   |- my_import_directory /    
     |– config.json 
     |– schema.mcf
-    |- smokers_single_entity.csv
-    |– smokers_multi_entity.csv 
+    |- smokers_.csv
 ```
 
 The config.json file would be as follows:
@@ -270,27 +278,12 @@ The config.json file would be as follows:
 ```json
 {
   "inputFiles": [
-    {
-      "pattern": "schema.mcf",
-      "provenance": "dcid:UN_WHO"
-     },
      {
-      "pattern": "smokers_single_entity.csv",
+      "pattern": "**",
       "provenance": "dcid:UN_WHO",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
         "dcid:observationAbout": "country",
-        "dcid:observationDate": "year",
-        "dcid:value": "value"
-      }
-    },
-    {
-      "pattern": "smokers_multi_entity.csv",
-      "provenance": "dcid:UN_WHO",
-      "columnMappings": {
-        "dcid:variableMeasured": "variable",
-        "dcid:SourceCountry": "SourceCountry",
-        "dcid:DestinationCountry": "DestinationCountry",
         "dcid:observationDate": "year",
         "dcid:value": "value"
       }
@@ -299,8 +292,57 @@ The config.json file would be as follows:
 }
 ```
 
+
 {:.no_toc}
-#### Example 2: 1 shared MCF file, 2 specific MCF files, mixed-entity CSV files, 1 provenance {#ex2}
+#### Example 2: 2 MCF files, 2 CSV files, 2 provenances, 2 subdirectories {#ex2}
+
+This uses the sample OECD dataset in the Data commons [`datacommons` Github repo](https://github.com/datacommonsorg/datacommons/tree/main/samples/OECD_wage_data){: target="_blank"}. There is a single MCF file and CSV file for each provenance. Rather than having all files in a single directory, let's look at organizing the files into subfolders per provenance -- which is a common and recommended pattern.
+
+```
+ingestion_base /
+  |- my_import_directory /    
+    |– config.json 
+    |- average_annual_wage/
+       |- schema.mcf
+       |- observations.csv
+    |- gender_wage_gap/
+          |- schema.mcf
+          |- observations.csv
+```
+
+The config.json file would be as follows:
+
+```json
+{
+  "inputFiles": [
+    {
+      "pattern": "gender_wage_gap/*",
+      "provenance": "dcid:OECDGenderWageGap",
+      "columnMappings": {
+        "dcid:observationAbout": "entity",
+        "dcid:variableMeasured": "variable",
+        "dcid:observationDate": "date",
+        "dcid:value": "value",
+        "dcid:unit": "unit"
+      }
+    },
+    {
+      "pattern": "average_annual_wage/*",
+      "provenance": "dcid:OECDWages",
+      "columnMappings": {
+        "dcid:observationAbout": "entity",
+        "dcid:variableMeasured": "variable",
+        "dcid:observationDate": "date",
+        "dcid:value": "value",
+        "dcid:unit": "unit"
+      }
+    }
+  ]
+}
+```
+
+{:.no_toc}
+#### Example 3: 1 shared MCF file, 2 specific MCF files, mixed-entity CSV files, 1 provenance {#ex2}
 
 In this example, we imagine this scenario, which is a good design pattern:
 
