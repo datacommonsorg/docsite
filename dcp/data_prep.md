@@ -158,19 +158,21 @@ You may also include the following optional fields:
 
 When you link to this source in a provenance definition, you use its DCID, in this case `dcid:CalHCAI`.
 
-Here's another example, for the diplomatic representation data described in the [data modelling page](data_model.md) in [Multi-entity variables](data_model.md#multi).
-
-```
-Node: dcid:PardeeInstitute
-typeOf: dcs:Source
-name: "University of Denver Pardee Institute"
-url: "https://korbel.du.edu/pardee/"
-description: "Pardee Institute, Joseph Korbel School of Global and Public Affairs, University of Denver"
-```
-
 ### Define a provenance
 
 You declare provenances for your data files in an MCF file. Let's define a provenance for the adolescent smoking dataset from the World Health Organization (WHO), descibed in [data modelling page](data_model.md) in [Statistical variables](data_model.md#vars). In this case, the WHO is already defined as a source in Data Commons, so we don't need to redefine it.
+
+```
+Node: dcid:WHOPrevalenceOfAdolescentSmoking
+typeOf: dcs:Provenance
+source: dcid:dc/s/WorldHealthOrganizationWho
+name: "Prevalence of current cigarette smoking among adolescents"
+description: "Annual global percentage of school-going adolescents of a specified age range who report smoking cigarettes either daily or occasionally, usually with reference to the 30 days prior to the survey. Data is collected via the Global School-based Student Health Survey, the Global Youth Tobacco Survey and other national surveys."
+url: "https://platform.who.int/data/maternal-newborn-child-adolescent-ageing/indicator-explorer-new/MCA/prevalence-of-current-cigarette-smoking-among-adolescents"
+sourceDataUrl: "https://platform.who.int/data/maternal-newborn-child-adolescent-ageing/indicator-explorer-new/MCA/prevalence-of-current-cigarette-smoking-among-adolescents"
+```
+
+And here's an example for the California hospitals data described in descibed in [data modelling page](data_model.md) in [Entity types and entities schema](data_model.md#entities).
 
 ```
 Node: dcid:CalHCAIHospitalUtilization
@@ -274,7 +276,8 @@ The fields are as follows:
 
 In the following examples, all files constitute a single import.
 
-#### Example 1: 1 MCF file, 1 CSV files, 1 provenance, single directory {#ex1}
+{:.no_toc}
+#### Example 1: 1 MCF file, 1 CSV file, 1 provenance, single directory {#ex1}
 
 The following example uses the smokers sample from the [data modelling page](data_model.md#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the the files are organized into the same directory, as follows:
 
@@ -294,7 +297,7 @@ The config.json file would be as follows:
   "inputFiles": [
      {
       "pattern": "*",
-      "provenance": "dcid:UN_WHO",
+      "provenance": "dcid:WHOPrevalenceOfAdolescentSmoking",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
         "dcid:observationAbout": "country",
@@ -305,126 +308,37 @@ The config.json file would be as follows:
   ]
 }
 ```
-
-For the diplomatic relationships dataset involving multi-entity variables, let's 
-
-
 {:.no_toc}
-#### Example 2: 2 MCF files, 2 CSV files, 2 provenances, 2 subdirectories {#ex2}
+#### Example 2: Column mappings for multi-entity observations
 
-This uses the sample OECD dataset in the Data commons [`datacommons` Github repo](https://github.com/datacommonsorg/datacommons/tree/main/samples/OECD_wage_data){: target="_blank"}. There is a single MCF file and CSV file for each provenance. Rather than having all files in a single directory, let's look at organizing the files into subfolders per provenance -- which is a common and recommended pattern.
+Using the example diplomatic relationships dataset described in [data modelling page](data_model.md#multi) involving a multi-entity variable, the column mappings would look like this:
 
 ```
-ingestion_base /
-  |- my_import_directory /    
-    |– config.json 
-    |- average_annual_wage/
-       |- schema.mcf
-       |- observations.csv
-    |- gender_wage_gap/
-          |- schema.mcf
-          |- observations.csv
-```
-
-The config.json file would be as follows:
-
-```json
-{
-  "inputFiles": [
-    {
-      "pattern": "gender_wage_gap/*",
-      "provenance": "dcid:OECDGenderWageGap",
-      "columnMappings": {
-        "dcid:observationAbout": "entity",
-        "dcid:variableMeasured": "variable",
-        "dcid:observationDate": "date",
-        "dcid:value": "value",
-        "dcid:unit": "unit"
-      }
-    },
-    {
-      "pattern": "average_annual_wage/*",
-      "provenance": "dcid:OECDWages",
-      "columnMappings": {
-        "dcid:observationAbout": "entity",
-        "dcid:variableMeasured": "variable",
-        "dcid:observationDate": "date",
-        "dcid:value": "value",
-        "dcid:unit": "unit"
-      }
-    }
-  ]
-}
+...
+ "columnMappings": {
+    "dcid:variableMeasured": "Variable",
+    "dcid:sendingCountry": "SendingCountry",
+    "dcid:destinationCountry": "DestinationCountry",
+    "dcid:observationDate": "Year",
+    "dcid:value": "Value"
+  }
+...
 ```
 
 {:.no_toc}
-#### Example 3: 1 shared MCF file, 2 specific MCF files, mixed-entity CSV files, 1 provenance {#ex2}
+#### Example 3: 2 specific MCF files, 2 CSV files, 2 provenances, 2 subdirectories {#ex3}
 
-In this example, we imagine this scenario, which is a good design pattern:
-
-* A top-level MCF file that defines the shared nodes, namely the provenance and the statvar group
-* Directory-specific MCF files that define the variables and property nodes that are used by the CSV files in that directory
-
-```
-ingestion_base /
-  |- my_import_directory /    
-    |– config.json 
-    |– shared_schema.mcf
-    |- single_entity_files/
-      |- single_entity_schema.mcf
-      |- smokers_single_entity.csv
-    |- multiple_entity_files/
-      |- multi_entity_schema.mcf
-      |– smokers_multi_entity.csv 
-```
-
-The config.json file could be as follows:
-
-```json
-{
-  "inputFiles": [
-    {
-      "pattern": "shared.mcf",
-      "provenance": "who:UN_WHO"
-    },
-    {
-      "pattern": "single_entity_files/*",
-      "provenance": "who:UN_WHO",
-      "columnMappings": {
-        "dcid:variableMeasured": "variable",
-        "dcid:observationAbout": "country",
-        "dcid:observationDate": "year",
-        "dcid:value": "value"
-      }
-    },
-    {
-      "pattern": "multi_entity_files/*",
-      "provenance": "who:UN_WHO",
-      "columnMappings": {
-        "dcid:variableMeasured": "variable",
-        "dcid:DestinationCountry": "DestinationCountry",
-        "dcid:SourceCountry": "SourceCountry",
-        "dcid:observationDate": "year",
-        "dcid:value": "value"
-      }
-    }
-  ]
-}
-```
-
-{:.no_toc}
-#### Example 3: 2 specific MCF files, 2 single-entity CSV files, 2 provenances, 2 subdirectories {#ex3}
-
-This example is similar to the one above, except it uses different provenances instead of different types of variables. We'll imagine that there are no shared nodes, so no shared, top-level MCF file. Instead, there is one MCF file for one provenance and its variables, and a second MCF for a second provenance and its variables. The file structure is like this:
+This example reuses the OECD sample in the [Data Commons Github repo](https://github.com/datacommonsorg/datacommons/tree/main/samples/OECD_wage_data){: target="_blank"}, but separates the 
+2 provenances into subdirectories, which is a common (and recommended) design pattern.
 
 ```
 my_import_directory /    
 |– config.json 
-|- provenance1/
-   |- schema1.mcf
+|- annual_average_wages/
+   |- annual_average_wages.mcf
    |- annual_average_wages.csv
-|- provenance2/
-   |- schema2.mcf
+|- gender_wage_gap/
+   |- gender_wage_gap.mcf
    |– gender_wage_gap.csv 
 ```
 
@@ -434,7 +348,7 @@ The `config.json `file would look like this:
 {
   "inputFiles": [
     {
-      "pattern": "provenance1/*",
+      "pattern": "annual_average_wages/*",
       "provenance": "dcid:OECDWages",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
@@ -444,13 +358,107 @@ The `config.json `file would look like this:
       }
     },
     {
-      "pattern": "provenance2/*",
+      "pattern": "gender_wage_gap/*",
       "provenance": "dcid:OECDGenderWageGap",
       "columnMappings": {
         "dcid:variableMeasured": "variable",
         "dcid:observationAbout": "country",
         "dcid:observationDate": "year",
         "dcid:value": "value"
+      }
+    }
+  ]
+}
+```
+
+{:.no_toc}
+#### Example 4: 1 shared MCF file, 2 specific MCF files, 2 CSV files, 2 provenances, 2 subdirectories {#ex3}
+
+This is the same example as above, but let's imagine that we had to create a new source for the OECD. Instead of redefining the source for every provenance, we can create a top-level file that defines it once.
+
+```
+my_import_directory /    
+|– config.json
+|- shared.mcf
+|- annual_average_wages/
+   |- annual_average_wages.mcf
+   |- annual_average_wages.csv
+|- gender_wage_gap/
+   |- gender_wage_gap.mcf
+   |– gender_wage_gap.csv 
+```
+
+The `config.json `file would look like this:
+
+```json
+{
+  "inputFiles": [
+    { "pattern": "shared.mcf" },
+    {
+      "pattern": "annual_average_wages/*",
+      "provenance": "dcid:OECDWages",
+      "columnMappings": {
+        "dcid:variableMeasured": "variable",
+        "dcid:observationAbout": "country",
+        "dcid:observationDate": "year",
+        "dcid:value": "value"
+      }
+    },
+    {
+      "pattern": "gender_wage_gap/*",
+      "provenance": "dcid:OECDGenderWageGap",
+      "columnMappings": {
+        "dcid:variableMeasured": "variable",
+        "dcid:observationAbout": "country",
+        "dcid:observationDate": "year",
+        "dcid:value": "value"
+      }
+    }
+  ]
+}
+```
+
+#### Example 5: 1 MCF file, 1 observation + 1 entity CSV files, 1 provenance, single directory
+
+If you're importing both entity and CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modelling page](data_model.md#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both variables and observations. Let's say the the files are organized into the same directory, as follows:
+
+```
+ingestion_base /
+  |- my_import_directory /    
+    |– config.json 
+    |– schema.mcf
+    |- hospital_entities.csv
+    |- hospital_observations.csv
+```
+
+The `config.json `file would look like this:
+
+```json
+{
+  "inputFiles": [
+    {
+      "pattern": "{schema.mcf,hospital_entities.csv}",
+      "provenance": "dcid:CalHCAIHospitalUtilization",
+      "importType": "entities",
+      "columnMappings": {
+         "dcid:typeOf": "Type",
+         "dcid:dcid": "Facility_ID",
+         "dcid:name": "Name",
+         "dcid:address": "Address",
+         "dcid:City": "City",
+         "dcid:postalCode": "Zip",
+         "dcid:County": "County",
+         "dcid:hospitalCategory": "License_type"
+    }
+  },
+    {
+      "pattern": "{schema.mcf,hospital_observations.csv}",
+      "provenance": "dcid:CalHCAIHospitalUtilization",
+      "columnMappings": {
+         "dcid:observationAbout": "FacilityID",
+         "dcid:observationDate": "Year",
+         "dcid:variableMeasured": "Variable",
+         "dcid:value": "Value"
       }
     }
   ]
