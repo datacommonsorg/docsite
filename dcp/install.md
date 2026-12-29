@@ -20,10 +20,12 @@ Terraform manages the deployment of all GCP service accounts, resources, and sec
 
 ## Prerequisites
 
-* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the [Service Usage API enabled](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"}.
+* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the following APIs enabled:
+   * [Service Usage API](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"}
+   * [Secret Manager API](https://cloud.google.com/secret-manager/docs/configuring-secret-manager){: target="_blank"}
 * You must have a Data Commons API key. If you haven't obtained one yet, go to [https://apikeys.datacommons.org](https://apikeys.datacommons.org/){: target="_blank"} and request a key for the `api.datacommons.org` domain.
 * Install [gcloud CLI](https://cloud.google.com/sdk/docs/install-sdk){: target="_blank"} on your local machine. 
-* Install [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform){: target="_blank"} on your local machine. Terraform is used to automate the setup steps of all the components.
+* Install the latest version of [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform){: target="_blank"} on your local machine. Terraform is used to automate the setup steps of all the components.
 * Install [uv](https://docs.astral.sh/uv/getting-started/installation/){: target="_blank"} on your local machine. uv is used to manage Python packages and is recommended for running the Data Commons CLI.  
 
 ### Permission roles
@@ -55,20 +57,24 @@ This step does the following:
 
 * Creates a subdirectory to store Terraform modules and scripts
 * Creates a basic `terraform.tfvars` configuration file in the subdirectory
+* Creates and stores a secret for your Data Commons API key in Google Cloud Secret Manager.
 * By default, stores Terraform state files remotely, in a Google Cloud Storage bucket. You can provide an existing bucket in the same project that you are using for Terraform state files, or create a new one.  You can disable remote state management, in which case state files are saved locally. However, to ensure that state is maintained correctly across multiple administrators, we _strongly_ recommend that you keep the default option.
 
-1. From any project directory where you will store and run Terraform script, run the following command:
+1. Optionally, to enable the CLI to pick up your API key from your environment, set it as an environment variable:
+   <pre>
+   export DC_API_KEY=<var>YOUR_API_KEY</var>
+   </pre>
+1. From any project directory where you would like to store and run the Terraform scripts, run the following command:
 
     <pre>
     uvx datacommons-cli admin init \ 
     --project-id "<var>YOUR_GOOGLE_CLOUD_PROJECT_ID</var>" \
     --instance-name "<var>INSTANCE_NAME</var>" \
-    --dc-api-key "<var>YOUR_DATA_COMMONS_API_KEY</var>" \
     [--no-tf-remote-state] | [--tf-state-bucket "<var>BUCKET_NAME</var>"] \
     [--tf-state-bucket-location "<var>REGION</var>" ]
     </pre>
 
-    * _`INSTANCE_NAME`_ should be a meaningful name that will be used as a prefix for various resource names. If you intend to set up multiple deployments (e.g. "staging", "production", etc.), it's a good idea to include the environment in the name.
+    * _`INSTANCE_NAME`_ should be a meaningful name that will be used as a prefix for various resource names. It is also used as the name of the subdirectory that is created. If you intend to set up multiple deployments (e.g. "staging", "production", etc.), it's a good idea to include the environment in the name. 
 
         > **WARNING:** You _must_ provide a name that is different from any Terraform namespaces you have used previously, to avoid destroying or corrupting existing components.
 
@@ -76,9 +82,12 @@ This step does the following:
 
     * If you are creating a new bucket, by default it is created in the `US` location, which is a [multi-region zone](https://docs.cloud.google.com/storage/docs/locations#location-dr){: target="_blank"}. To specify an alternate location, use `--tf-state-bucket-location`. (See [Bucket locations -- Cloud Storage](https://docs.cloud.google.com/storage/docs/locations){: target="_blank"} for supported locations.)
 
+2. When prompted to create the state file bucket, press `Y` to proceed.
+3. If you didn't set your Data Commons API key as an environment variable, enter it when prompted.
+
     A new subdirectory is created named according to your instance name, and a basic `terraform.tfvars` file is created with required variables set. 
 
-2. Check the defaults set in the following files:
+4. Check the defaults set in the following files:
 
     <pre>
     cd <var>INSTANCE_NAME</var>
@@ -87,6 +96,7 @@ This step does the following:
 
 If you're happy with the settings as they are, you can skip ahead to step 4. More likely, you will want to change some of the default settings in step 3 before proceeding.
 
+> **Tip:** Once your instance Terraform directory is created, whenever you run the Data Commons CLI, if you run it from that directory, you can omit the `--project-id` and `--instance-name` flags. If you run it from any other directory, you will always need to add those flags. Throughout this documentation, we will use the short form.
 
 ## Step 3: Set/edit optional Terraform variables
 
@@ -125,16 +135,18 @@ If you'd like to copy and paste commands directly from this page to a command li
 <label for="instance">Data Commons Platform instance:</label>
 <input type="text" id="instance" data-bind="instance" placeholder="Your DCP instance" />
 <br/>
+<label for="bucket">Google Cloud Storage artifacts bucket:</label>
+<input type="text" id="bucket" data-bind="bucket" placeholder="Your GCS artifacts bucket" />
+<br/>
 
 ## Step 4: Run the Terraform deployment
 
 This step does the following:
 
 * Creates various [service accounts](https://docs.cloud.google.com/iam/docs/service-account-overview){: target="_blank"} for your project and instance name and assigns them various permissions ([IAM roles](https://docs.cloud.google.com/iam/docs/roles-overview){: target="_blank"}).
-* Enables all necessary APIs. (For the full list of APIs enabled, see the `main.tf` file in your Terraform directory.)
+* Enables all remaining necessary APIs. (For the full list of APIs enabled, see the `main.tf` file in your Terraform directory.)
 * Provisions and deploys all the infrastructure components listed in the [architecture section](index.md#architecture).
-* Stores all secrets (API keys and database passwords) in the [Cloud Secret Manager](https://cloud.google.com/secret-manager/docs/overview){: target="_blank"}.
-* Creates a URL for accessing your service in the browser.
+* References the Data Commons API key secret and stores other generated secrets (such as a Google Maps API key) in the [Cloud Secret Manager](https://cloud.google.com/secret-manager/docs/overview){: target="_blank"}.
 
 1. From the directory where your Terraform configuration is stored, run the following command one time:
     ```shell
@@ -185,19 +197,19 @@ You can grant these roles as follows:
 From any directory, run the following commands:
 
 <pre>
-gcloud projects add-iam-policy-binding "<span data-var="project">Your GCP project ID</span>" \
---member="user:<span data-var="user">Your user account</span>" \
+gcloud projects add-iam-policy-binding "<span data-var="project"><var>Your GCP project ID</var></span>" \
+--member="user:<span data-var="user"><var>Your user account</var></span>" \
 --role="roles/spanner.databaseAdmin"
 
-gcloud projects add-iam-policy-binding "<span data-var="project">Your GCP project ID</span>" \
---member="user:<span data-var="user">Your user account</span>" \
+gcloud projects add-iam-policy-binding "<span data-var="project"><var>Your GCP project ID</var></span>" \
+--member="user:<span data-var="user"><var>Your user account</var></span>" \
 --role="roles/spanner.databaseUser"
 </pre>
 
 ### 2. Permissions for workflow execution
 
 Terraform creates a project-wide [service account](https://docs.cloud.google.com/iam/docs/service-account-overview){: target="_blank"} to run the data ingestion workflow:
-<code><span data-var="instance">Your Data Commons instance name</span>-dc-ing-wf-sa@<span data-var="project">Your GCP project ID</span>.iam.gserviceaccount.com</code>.
+<code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf-sa@<span data-var="project"><var>Your GCP project ID</var></span>.iam.gserviceaccount.com</code>.
 
 To run the `datacommons admin ingest start` command, you need to impersonate this service account using your own credentials. To do so, create an IAM binding giving your account the Token Creator role:
 
@@ -208,37 +220,84 @@ To run the `datacommons admin ingest start` command, you need to impersonate thi
 1. Run the following command:
    <pre>
    gcloud iam service-accounts add-iam-policy-binding "<var>SERVICE_ACCOUNT</var>" \
-    --member="user:<span data-var="user">Your user account</span>" \
+    --member="user:<span data-var="user"><var>Your user account</var></span>" \
     --role="roles/iam.serviceAccountTokenCreator" \
-    --project="<span data-var="project">Your GCP project ID</span>"</pre>
+    --project="<span data-var="project"><var>Your GCP project ID</var></span>"</pre>
 
 To verify that your account has been added as a principal to the service account, you can look up the details as follows:
 
-1. Go to <code>https://console.cloud.google.com/iam-admin/serviceaccounts?project=<span data-var="project">Your GCP project ID</span></code>.
-1. From the list of service accounts, click on the <code><span data-var="instance">Your Data Commons instance name</span>-dc-ing-wf</code> account and select **Principals with access**. You should see your user account in the list.
+1. Go to <code>https://console.cloud.google.com/iam-admin/serviceaccounts?project=<span data-var="project"><var>Your GCP project ID</var></span></code>.
+1. From the list of service accounts, click on the <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf</code> account and select **Principals with access**. You should see your user account in the list.
 
 ## Step 6: Create the Spanner schema and tables
 
-From the directory where your Terraform configuration is stored, run the following command:
+From your Terraform directory, run:
 
-```shell
+<pre>
 uvx datacommons-cli admin init-db
-```
+</pre>
 
 This command connects directly to Cloud Spanner using your authenticated credentials to execute the bundled DDL schema and apply pending migrations.
 
 When it completes, verify that the tables are created correctly:
 
-Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INSTANCE</var>/databases/<var>DATABASE</var>/details/tables?project=<span data-var="project">Your GCP project ID</span></code>
+Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INSTANCE</var>/databases/<var>DATABASE</var>/details/tables?project=<span data-var="project"><var>Your GCP project ID</var></span></code>
 
-* Your <code><var>SPANNER_INSTANCE</var></code> is set by the Terraform `spanner_instance_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance">Your Data Commons instance name</span>-dc-instance</code>. To look it up, from your Terraform directory, you can run:
+* Your <code><var>SPANNER_INSTANCE</var></code> is set by the Terraform `spanner_instance_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-instance</code>. To look it up, from your Terraform directory, you can run:
 
   ```shell
     terraform output spanner_instance_id
   ```
-* The _`DATABASE`_ is set by the Terraform `spanner_database_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance">Your Data Commons instance name</span>-dc-db.</code> To look it up, from your Terraform directory, you can run:
+* The _`DATABASE`_ is set by the Terraform `spanner_database_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-db.</code> To look it up, from your Terraform directory, you can run:
 
   ```shell
     terraform output spanner_database_id
   ```
   You should see a list of tables at the bottom of the page.
+
+## Optional: Customize the MCP server
+
+The MCP server is identical to the one [hosted in Google Data Commons](/mcp/index.html), including the versioning scheme. However, Data Commons Platform provides a few customization options, as Terraform variables. These are as follows.
+
+| **Option** | **Default** | **Description** |
+|-----------|------------|----------------|
+| `datacommons_services_mcp_search_scope` | `base_and_custom` | This controls the datasets (Google and/or custom) that are searched in response to AI queries. If you would like to search only your data, set this to `custom_only`. |
+| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions). |
+
+{: #instructions}
+### Provide custom instructions for the server
+
+The MCP server tools are prompted by instructions Markdown files located at [mixer/tree/master/internal/server/mcp/instructions/](https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions){: target="_blank"} for each [version of the MCP server](/mcp/run_tools.html#endpoints). These instructions are also used by agents when they make tool calls to the server.
+
+You can customize the instructions by providing your own versions of the Markdown files for the tools whose instructions you want to replace. 
+
+The server expects a specific directory structure and naming, as follows:
+
+<pre>
+<var>INSTRUCTIONS_DIRECTORY</var>/
+├── server.md
+└── tools/
+    └──<var>TOOL_NAME</var>.md
+</pre>
+
+You can customize `server.md` and any or all of the tool Markdown files. Each file you provide will completely replace the default version of the file. For any tool file you don't provide, the server will just use the default instructions.
+
+To provide customized instructions files:
+
+1. Create a local directory that will act as your top-level instructions folder. The folder name can be anything you want. For example:
+   ```
+   mkdir mcp-instructions
+   ```
+1. Download all the contents of <code>https://github.com/datacommonsorg/mixer/tree/master/internal/server/mcp/instructions/<var>VERSION</var>/</code> to your new directory, preserving the directory and file structure.
+1. Make the desired edits to the local files.
+1. Create a Cloud Storage directory and copy the files to it. For example:
+   <pre>
+   gcloud storage cp -r mcp-instructions/* gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/mcp-instructions
+   </pre>
+1. In your `terraform.tfvars` file, set the `datacommons_services_mcp_instructions_path` to the top-level GCS path. For example:
+   <pre>
+   datacommons_services_mcp_instructions_path = "gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/mcp-instructions"
+   </pre>
+1. Rerun `terraform apply`. 
+<!-- TODO add the verification step to check the info message that is output -->
+
