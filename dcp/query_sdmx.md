@@ -12,7 +12,7 @@ include_scripts: /assets/js/syntax_highlighting.js
 * TOC
 {:toc}
 
-In addition to the [REST](https://docs.datacommons.org/api/rest/v2/) and [Python](https://docs.datacommons.org/api/python/v2/) APIs, Data Commons Platform supports a limited version of the [SDMX](https://sdmx.org/){: target="_blank"} (Statistical Data and Metadata eXchange) [version 3.0](https://sdmx.org/wp-content/uploads/SDMx_3-0-0_Major_Changes_FINAL-1_0.pdf){: target="_blank"} standard API GET requests. For Milestone 1, the equivalent of the REST Observation API is supported: you can query to discover what data is available for given entities, and to fetch time series data (observations), both single-entity and multi-entity. 
+In addition to the [REST](/api/rest/v2/index.html) and [Python](/api/python/v2/index.html) APIs, Data Commons Platform supports a limited version of the [SDMX](https://sdmx.org/){: target="_blank"} (Statistical Data and Metadata eXchange) [version 3.0](https://sdmx.org/wp-content/uploads/SDMx_3-0-0_Major_Changes_FINAL-1_0.pdf){: target="_blank"} standard API GET requests. For Milestone 1, the equivalent of the REST Observation API is supported: you can query to discover what data is available for given entities, and to fetch time series data (observations), both single-entity and multi-entity. 
 
 > **Note:** Currently, *only* the SDMX API can be used to query multi-entity observations. You can continue to use REST and Python for single-entity observations.
 
@@ -63,7 +63,6 @@ Request:
 <pre>
 curl -g "https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/availability/dataflow/DC/DF_OBS/1.0.0/*/destinationCountry?c[variableMeasured]=Index_DiplomaticRepresentation_Embassy&c[sendingCountry]=country/FRA"
 </pre>
-{: .example-box-content .scroll}
 
 Response:
 {: .example-box-title}
@@ -150,7 +149,6 @@ Request:
 <pre>
 https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/availability/dataflow/DC/DF_OBS/1.0.0/*/country?c[variableMeasured]=Index_DiplomaticRepresentation_Embassy&c[sendingCountry.containedInPlace+]=europe&c[sendingCountry.typeOf]=Country
 </pre>
-{: .example-box-content .scroll}
 
 Response:
 {: .example-box-title}
@@ -362,7 +360,6 @@ Request:
 <pre>
 curl -g "https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/data/dataflow/DC/DF_OBS/1.0.0/*?c[variableMeasured]=Index_DiplomaticRepresentation_Embassy&c[sendingCountry]=country/ALB"
 </pre>
-{: .example-box-content .scroll}
 
 Response:
 {: .example-box-title}
@@ -412,7 +409,6 @@ dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/USA,c
 dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/VAT,country/ALB,NotApplicable,NotApplicable,NotApplicable,DiplomaticsDiplomaticRepresentation,2023,1,,17703211814267338422
 dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/XKS,country/ALB,NotApplicable,NotApplicable,NotApplicable,DiplomaticsDiplomaticRepresentation,2023,1,,17703211814267338422
 ```
-{: .example-box-content .scroll}
 
 {:.no_toc}
 #### Example 2: Get all the observations for 2 properties (sending country and destination country)
@@ -425,7 +421,6 @@ Request:
 <pre>
 curl -g "https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/data/dataflow/DC/DF_OBS/1.0.0/*?c[variableMeasured]=Index_DiplomaticRepresentation_Embassy&c[sendingCountry]=country/ALB&c[destinationCountry]=country/CAN"
 </pre>
-{: .example-box-content .scroll}
 
 Response:
 {: .example-box-title}
@@ -434,7 +429,6 @@ Response:
 STRUCTURE,STRUCTURE_ID,ACTION,variableMeasured,destinationCountry,sendingCountry,unit,measurementMethod,observationPeriod,provenance,TIME_PERIOD,OBS_VALUE,scalingFactor,facetId
 dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/CAN,country/ALB,NotApplicable,NotApplicable,NotApplicable,DiplomaticsDiplomaticRepresentation,2023,1,,17703211814267338422
 ```
-{: .example-box-content .scroll}
 
 {:.no_toc}
 #### Example 3: Get all the observations for one specific property (sending country) and all entities (places), filtered by entity (place) type and parent
@@ -447,7 +441,6 @@ Request:
 <pre>
 curl -g "https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/data/dataflow/DC/DF_OBS/1.0.0/*?c[variableMeasured]=Index_DiplomaticRepresentation_Embassy&c[sendingCountry]=country/CAN&c[destinationCountry.containedInPlace+]=europe&c[destinationCountry.typeOf]=Country"
 </pre>
-{: .example-box-content .scroll}
 
 Response:
 {: .example-box-title}
@@ -487,4 +480,3 @@ dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/AUT,c
 dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/ESP,country/CAN,NotApplicable,NotApplicable,NotApplicable,DiplomaticsDiplomaticRepresentation,2023,1,,17703211814267338422
 dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/IRL,country/CAN,NotApplicable,NotApplicable,NotApplicable,DiplomaticsDiplomaticRepresentation,2023,1,,17703211814267338422
 ```
-{: .example-box-content .scroll}
