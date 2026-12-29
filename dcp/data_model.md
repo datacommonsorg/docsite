@@ -134,11 +134,9 @@ To make these concepts more concrete, let's look at a real-life example from a W
 | Prevalence of current cigarette smoking among adolescents | 2024 | AUT | Austria | Female | 21.3 |
 | Prevalence of current cigarette smoking among adolescents | 2024 | AUT | Austria | Both sexes | 19.5 |
 
-
 Before you can model anything, it is often necessary to look more deeply at the metadata that accompanies the data. According to the definition on the web page, this indicator represents:
 
-
-_Percentage of school-going adolescents of a specified age range who report smoking cigarettes either daily or occasionally. Numerator: Number of school going adolescents of a specified age range who report having smoked cigarettes either daily or occasionally. Denominator: Total number of school-going adolescents of this specified age range._
+_Percentage of school-going adolescents of a specified age range who report smoking cigarettes either daily or occasionally. Numerator: Number of school going adolescents of a specified age range who report having smoked cigarettes either daily or occasionally. Denominator: Total number of school-going adolescents of this specified age range.
 
 Clearly the population type here is "adolescent". (In this dataset, adolescents are defined as being in the age range of 13-17.) The measured property is the "prevalence of smoking". Finally, the stat type is a ratio: the percentage of adolescents who smoke vs. the total adolescent population.
 
@@ -204,7 +202,6 @@ The following fields are always mandatory:
 
 * `statType`: This is the measurement represented by this variable. It could be a count, an average, a rate, a ratio, etc. For historical reasons, stat type properties are dispersed around the graph: you can see some at  <https://datacommons.org/browser/StatisticalVariable>{: target="_blank"} and its older, deprecated counterpart <https://datacommons.org/browser/StatisticalPopulation>{: target="_blank"}, under the **domainIncludes** section of the page. Some stat types are part of various enums, such as [`BinaryOperatorEnum`](https://datacommons.org/browser/BinaryOperatorEnum){: target="_blank"}.
 
-
 ### Stat type-specific required fields
 
 The following fields are sometimes required, depending on the stat type:
@@ -242,14 +239,14 @@ The following fields are always optional:
 
 Additionally, you can specify any number of property-value pairs representing the constraints (known as `constraintProperties` in the schema) on the type identified by `populationType`. In our examples above, we use the constraint property `gender` which is an indirect property. Constraint property values are typically enumerations: [`GenderType`](https://datacommons.org/browser/GenderType){: target="_blank"} is an enum that serves as the type of `gender`.
 
-You can look up existing properties as described in 
+You can look up existing properties as described in [Search for existing properties](#search-properties). If you don't find an existing property that suits your use case, you'll need to define one, as described in [Properties of variables](#propsvars).
 
 ### Key modelling decisions for variables
 
 When you're modelling new variables, determining the population type, measured property, and so on, can be a grey area with many possible approaches. The following are suggestions for questions to ask during the modelling process.
 
 {:.no_toc}
-#### 1. What is the population type?
+##### 1. What is the population type?
 
 In the case of variables that count things, the population is usually easy to identify, for example, `Person`.  In other cases, the level of aggregation is not obvious, especially when the thing being measured is an abstract, macro-level, uncountable entity such as "government" or  "economy activity" or "ocean". Actual examples of such measurements are: gross domestic product, rainfall, debt, harvested area of land. In these cases, we recommend that you use the observed entity as the `populationType`, typically a place type. Here are some examples:
 
@@ -265,7 +262,7 @@ In the case of variables that count things, the population is usually easy to id
 Other examples include measurements of actual places, such as land area, ocean depth, air quality, etc.
 
 {:.no_toc}
-#### 2. `constraintProperties` or separate `populationType`?
+##### 2. `constraintProperties` or separate `populationType`?
 
 Constraint properties represent subsets of the population, or slices, broken down by different characteristics. Each slice, when added together, constitutes a total. For example, for a `Person` population, it could be various demographic attributes such as age, sex, race, language. For a `Patient` population it could be type of illness/injury, type of treatment/intervention, inpatient/outpatient, type of treating facility, etc. 
 
@@ -284,7 +281,7 @@ But what if the dataset only reports on a single value of a slice? In the exampl
 If you think it will never include another slice, then you may wish to keep things simple and just treat the slice as a (more specific) `populationType`. Revisiting the examples in the table above, if the dataset only reported on one value of the property, you could conceivably just define the following as population types and not use any constraint properties: `Women`, `SolarEnergy`, `Farmland`, `PrivateSector`, `GovernmentDebt`.
 
 {:.no_toc}
-#### 3. `measuredProperty` or `constraintProperties`?
+##### 3. `measuredProperty` or `constraintProperties`?
 
 If you're not sure whether a property should be a `measuredProperty` or a constraint property, use this rule of thumb: `measuredProperty` is the key attribute that's being applied to all members population being measured, while constraint properties are ways of slicing or breaking down the data into segments.  For example, if you were measuring the average age of a population, "age" would be a `measuredProperty` because it is the main metric being reported. But for a metric that counts the number of smokers in a population, it's the smoking behavior that is the key metric; the age of the members of the population is a secondary dimensions and hence a constraint property.
 
@@ -447,13 +444,14 @@ dcid:Hospital,106410891,Sequoia Hospital,170 Alameda De Las Pulgas,dcid:geoId/06
 ```
 
 Here are the important points to note in this example:
+
 * You can mix multiple entity types in one CSV file; you specify the type of the row in one column, in this example called `type`. In this example, there is only one type, but it could be possible to have two types, such as, say, `PublicHospital` and `PrivateHospital`. (Or see the section on [Properties and enumerations schema](#props) for another hospital category you could use in this way.)
 * You must have one column that defines DCIDs for the entities. Here we use the `hospitalId`.
 * Each entity CSV file can contain as many columns as you need to define various properties of the entity.
 * Columns can be in any order, with any heading. Even the column defining the DCIDs does not need to be first; you will identify the column to use for DCIDs in the [configuration file](data_prep.md#config).
 * For any cells that reference existing entities, if you want to link your entities to them, you must specify them by DCID, with the prefix `dcid:`. If you don't use a DCID, they will be considered as `text` fields in the nodes created.
 
-> **Important:** Whenever you want to link properties of entities you are defining to existing entities, the cell values must contain DCIDs of the relevant entities. To look up geographical entity DCIDs, see [Find the DCID for a place or variable](/data_model.html#find-dcid). To look up non-geographical entity DCIDs, see xxx
+> **Important:** Whenever you want to link properties of entities you are defining to existing entities, the cell values must contain DCIDs of the relevant entities. To look up geographical entity DCIDs, see [Find the DCID for a place or variable](/data_model.html#find-dcid). To look up non-geographical entity DCIDs, see [Search for existing non-geographical entities](#search-entities).
 
 ### Variables for new entities
 
@@ -513,7 +511,7 @@ In addition to defining new entities and entity types, you may also need to defi
 
 ### Properties of entities
 
-As an example, the California Department of Health Care Access and Information (HCAI) defines different license categories for hospitals, including these 3
+As an example, the California Department of Health Care Access and Information (HCAI) defines different license categories for hospitals, including these 3:
 * General Acute Care
 * Acute Psychiatric
 * Chemical Dependency Recovery Hospital
@@ -557,10 +555,10 @@ These are the important fields to note:
 
 * `name` and `description` are always required for enum and property nodes.
 * For the node representing the enum itself, it must be of type `Class` and must be a subclass of `Enumeration`.
-* For the nodes representing the allowed values of the enum, they must be of the type you have defined as the enum. They must also specify a `specializationOf` field, which is akin to the `subClassOf` field for a class/entity type
-* For the property, it must be of type `Property` and must specify:
+* For the nodes representing the allowed values of the enum, they must be of the type you have defined as the enum. They must also specify a `specializationOf` field, which is akin to the `subClassOf` field for a class/entity type.
+* For the node representing the property, it must be of type `Property` and must specify:
   * `domainIncludes`, which specify the entity type to which the property can be applied. In this case, it is any entity of `Hospital` type.
-  * `rangeIncludes`, which specify the allowable types of the property. In this case, it is the hospital type enum.
+  * `rangeIncludes`, which specify the allowable types of the property. In this case, it is the hospital category enum.
 
 Then, you could add the `hospitalCategory` property as a column in your entity definition CSV. For example:
 
@@ -603,6 +601,7 @@ typeOf: dcid:PatientTypeEnum
 description: "Patient who is kept in a medical facility for less than one day"
 specializationOf: dcid:Patient
 ```
+
 Now we can finally define the property that can be used in `constraintProperties` in a variable:
 
 ```
@@ -622,25 +621,26 @@ constraintProperties: dcid:patientType
 patientType:Inpatient
 ```
 
-For an example of defining a new property and enum values that are used as constraintProperties in variables, see https://github.com/datacommonsorg/datacommons/blob/main/samples/CMS_hospital_data/schema.mcf
+For another example of defining a new property and enum values that are used as `constraintProperties` in variables, see the [CMS_hospital_data](https://github.com/datacommonsorg/datacommons/tree/main/samples/CMS_hospital_data){: target="_blank"} sample in the Data Commons Github repo.
 
 
-### Key modelling decisions
+### Key modelling decisions for properties
 
 {:.no_toc}
 #### New class or enum value? 
 
-
-
+This decision is similar to the decision regarding `constraintProperties`/`populationType` for variables. The decision essentially boils down to two considerations:
+* Whether a given property only has a single value or can have multiple values. For example, if you are only ever studying inpatient hospitals and will never have data about outpatients, it's probably sufficient to just declare an `Inpatient` class.
+* If the property can have multiple values, whether those values will ever be used in comparison or aggregation. For example, perhaps your dataset includes data about both inpatients and outpatients. However, if the indicators for both types of patients entirely separate and there is no possibility of ever aggregating observations, then it is again simpler to just declare `Inpatient` and `Outpatient` classes. If, on the other hand, you have an indicator that breaks down the data into inpatient and outpatient segments, then you will want to create a "patient type" enum. 
 
 ## Multi-entity variables and observations schema {#multi}
 
-Multi-entity observations allow you to specify up to 3 different entity types in a single observation. This is specifically for the case in which observations inherently involve some reciprocal relationships, where it doesn't make sense to break down the data by entity. A concrete common example is data involving two or more countries, such as a source and destination country. Other examples might include lenders and borrowers; buyers and sellers; awarders and awardees. In many scenarios involving these bilateral relationships, the second entity is not like a constraint property because it doesn't represent a slice of the total data. That is, the observations are indivisible.
+Multi-entity observations allow you to specify up to 3 different entity types in a single observation. This is specifically for the case in which observations inherently involve reciprocal relationships, where it doesn't make sense to break down the data by entity. A concrete common example is data involving two or more countries, such as a source and destination country. Other examples might include lenders and borrowers; buyers and sellers; awarders and awardees. In many scenarios involving these bilateral relationships, the second entity is not like a constraint property because it doesn't represent a slice of the total data. That is, the observations are indivisible.
 
 > **Tip**: Although this is not the primary use case for multi-entity variables, you may also use them in the case that constraint properties have a high cardinality of possible values and would result in an explosion of hundreds of statistical variables. 
 
-Here is an example that illustrates this scenario very well. The [University of Denver Pardee Institute's Diplometrics dataset](https://korbel.du.edu/pardee/diplomatic-representation/){: target=
-"_blank"} categorizes the level of diplomatic relationships between countries. They define an index based on two measures, an embassy code that defines the bureaucratic presence, and a "focus" code which describes the level of focus dedicated to the mission. The index consists of 6 discrete values between 0 and 1. (The details are available at <https://dataverse.harvard.edu/file.xhtml?fileId=10756861&version=3.0>.) Clearly there is no additive or aggregatable values in this dataset. Here is a small subset of the data.
+Here is an example that illustrates this scenario. The [University of Denver Pardee Institute's Diplometrics dataset](https://korbel.du.edu/pardee/diplomatic-representation/){: target=
+"_blank"} categorizes the level of diplomatic relationships between countries. The dataset defines an index based on two measures, an embassy code that defines the bureaucratic presence, and a "focus" code which describes the level of focus dedicated to the mission. The index consists of 6 discrete values between 0 and 1. (The details are available at <https://dataverse.harvard.edu/file.xhtml?fileId=10756861&version=3.0>.) Clearly there are no additive or aggregatable values in this dataset. Here is a small subset of the data.
 
 | SendingCountry | DestinationCountry | Year | LevelOfRepresentation |
 |-----------------------|---------------------------|--------|---------------------------------|
@@ -659,8 +659,7 @@ Here is an example that illustrates this scenario very well. The [University of 
 | Albania | Bulgaria | 2025 | 1 |
 | Albania | Canada | 2025 | 1 |
 
-
-Clearly the `LevelOfRepresentation` measurement is not additive or aggregatable in any way. There is no way to represent each sending or destination country as a constraint property because each measurement is completely independent of every other one. This is an excellent candidate for a multi-entity variable. Furthermore, if you were to use `constraintProperties` for one of the countries, you would have 300 different variables for every country represented.
+There is no way to represent each sending or destination country as a constraint property because each measurement is completely independent of every other one. This is an excellent candidate for a multi-entity variable. Furthermore, if you were to use `constraintProperties` for one of the countries, you would have 300 different variables for every country represented.
 
 To define a multi-entity variable, you specify the observation entities as `observationProperties`. In this case, the two properties are `sendingCountry` and `destinationCountry`. (For the `populationType` we can reuse the existing class `Embassy`; for the `measuredProperty`, let's assume that we've created a new property called `diplomaticRepresentation`.)
 
@@ -710,7 +709,7 @@ country/ALB,country/BGR,2025,Index_DiplomaticRepresentation_Embassy,1
 country/ALB,country/CAN,2025,Index_DiplomaticRepresentation_Embassy,1
 ```
 
-Note that the heading columns can be whatever you want; they don't have to match the edges you defined in MCF, as you will map them in the configuration file. 
+As usual, the heading columns can be whatever you want; they don't have to match the edges you defined in MCF, as you will map them in the [configuration file](data_prep.md#config). 
 
 On the other hand, every value of an observation property column must already exist in the Data Commons database. In this case, we are using countries, which are already defined. For some other property, you may have to add entities for all the values.
 
@@ -726,6 +725,10 @@ Similar to question 1, if there is more than one property, do they represent sli
 
 | Metric |  Entities/Properties | observationProperties or constraintProperties? |
 | 
+
+Test T8 — question: Indicator slice or observed entity?
+Slice → constraintProperty: Demographics (gender: Female), statuses (employmentStatus: Unemployed), diseases (healthOutcome: Diabetes, ICD-10), taxonomies (naics 2–6-digit, occupation, energySource, cropType).
+Observed entity → observationAbout / observationProperty: Places, bilateral partnerCountry, origin, destination (US → China exports: goodsType: Merchandise on StatVar; observationAbout: country/USA, partnerCountry: country/CHN on Obs ⚠️ Pipeline support pending), companies, and facilities (emissions by company or facility use same sumValue StatVar as county total; observationAbout: <facility> rolls up facility → county → state).
 
 
 {: #naming}
@@ -764,11 +767,9 @@ Variable names should be no more than 80 characters. (256 characters is a hard l
   * `Difference_Between_Median_Male_And_Female_Wages_AsAFractionOf_Median_Male_Wages`
 * Multiple constraint values should be ordered according to the alphabetical precedence of the property name. For example, the property `gender` precedes `race` alphabetically, so constraint value `Male` would come before constraint value `AsianAlone`. For example: `Count_Person_Male_AsianAlone`.
 
-{: #search-entities}
-
-
 ## Search for existing entities, enums and properties
 
+{: #search-entities}
 ### Search for existing non-geographical entity types and entities
 
 It is currently not possible to get a full list of entity types or entities in the datacommons.org website browser. To do a complete search for an entity type or entity, you need to use the REST or Python APIs.
@@ -777,7 +778,7 @@ To search using the REST APIs:
 
 1. Use the Node API through your browser to get a complete list of entity types: see [Get a list of all existing entity types](/api/rest/v2/node.html#list-entity-types) in the REST API V2 reference. Be sure to set the `nextToken` parameter until you find the relevant entity type or no `nextToken` is returned in the response. 
 1. If you find a relevant entity type, note the DCID of the entity type of interest. The DCID of entity types is usually a meaningful name, capitalized, such as `Hospital` or `PowerPlant` or `PublicSchool`.
-1. Use the Node API through your browser to look up all incoming arcs by the `typeof` property:
+1. Use the Node API through your browser to look up all incoming arcs by the `typeOf` property:
 
     <pre>https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=<var>ENTITY_TYPE</var>&property=<-typeOf</pre>
     _ENTITY_TYPE_ is the DCID you've obtained in the previous step, such as `Hospital` or `PublicSchool`. For example:
@@ -803,14 +804,14 @@ To search using the Python APIs:
     ```
 1. If your entity is listed, note its DCID. 
 
-### Search for existing enums
+### Search for existing enums {#search-enums}
 
 To search using the datacommons.org website:
 
 1. Go to <https://datacommons.org/browser/Enumeration>{: target="_blank"}.
 1. Scroll to the **subClassOf** section.
 
-![Data Commons browser](/assets/images/dcp/enum_browser.png){: width="900"}
+   ![Data Commons browser](/assets/images/dcp/enum_browser.png){: width="900"}
 
 To search using the REST APIs:
 
@@ -819,20 +820,20 @@ Use the Node API through your browser to get a complete list of enums: enter <ht
 To search using the Python APIs:
 
 1. Start your Python interactive environment and [create a client for Google Data Commons](/api/python/v2/index.html).
-1. Call the `Node` `fetch` method to get all entities that are subclasses of  `Enumeration`:
+1. Call the `Node` `fetch` method to get all nodes that are subclasses of `Enumeration`:
 
   ```python
   client.node.fetch(node_dcids=["Enumeration"], expression="<-subClassOf")
   ```
 
-### Search for existing properties
+### Search for existing properties {#search-properties}
 
 To search using the datacommons.org website:
 
 1. Go to <https://datacommons.org/browser/Property>{: target="_blank"}.
 1. Scroll to the **typeOf** section.
 
-![Data Commons browser](/assets/images/dcp/property_browser.png){: width="900"}
+   ![Data Commons browser](/assets/images/dcp/property_browser.png){: width="900"}
 
 To search using the REST APIs:
 
@@ -841,7 +842,7 @@ Use the Node API through your browser to get a complete list of properties: ente
 To search using the Python APIs:
 
 1. Start your Python interactive environment and [create a client for Google Data Commons](/api/python/v2/index.html).
-1. Call the `Node` `fetch` method to get all entities that are types of `Property`:
+1. Call the `Node` `fetch` method to get all nodes that have the type `Property`:
 
   ```python
   client.node.fetch(node_dcids=["Property"], expression="<-typeOf")
