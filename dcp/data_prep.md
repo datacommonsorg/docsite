@@ -118,11 +118,9 @@ ingestion_base /
 
 In Data Commons, a *source* is the provider of the data, usually an organization, represented by their web page URL. A *provenance* is the actual origin data, typically a database, a table in a database, or a CSV file. For public data, it is typically provided as a download from a specific web page.
 
-All data files must be assigned to a provenance. Each provenance must reference a source.
+All data files must be assigned to a provenance. Each provenance must reference a source. Many files may be assigned to the same provenance.
 
-Many files may be assigned to the same provenance.
-
-You may have several provenances and sources and you may want to use provenances or sources as an organizing principle for imports.
+You may have several provenances and sources and you may want to use provenances or sources as an organizing principle for imports -- for example, one subdirectory per provenance.
 
 ### Identify or define a source
 
@@ -191,13 +189,13 @@ The following fields are required:
 
 * Node: The DCID of the provenance you are defining.
 * `typeOf`: This must be `dcs:Provenance`.
-* `name`: A human-readable name. For example: "Current Population Survey (CPS) Monthly Labor Force Statistics".
-* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity granularity (e.g. national, state, county, census tract). For example: "Monthly and annual Consumer Price Index (CPI) datasets across US national, regional, and metropolitan area levels, produced by the U.S. Bureau of Labor Statistics (BLS)."
+* `name`: A human-readable name. For example: `"Current Population Survey (CPS) Monthly Labor Force Statistics"`.
+* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity granularity (e.g. national, state, county, census tract). For example: `"Monthly and annual Consumer Price Index (CPI) datasets across US national, regional, and metropolitan area levels, produced by the U.S. Bureau of Labor Statistics (BLS)."`
 * `source`: The provider of the data, using its DCID. This may be a source that already exists in base Data Commons, like the OECD in this example. If there is no suitable existing source, you need to define one, as described above and then refer to it here.
-* `url`: The public landing page that embeds the data or refers to a downloadable artifact. It must include the prefix, i.e. http(s). For example: "https://www.bls.gov/cpi/".
-* `sourceDataUrl`: The URL of a direct download or API call. It must include the prefix, i.e. http(s). For example: "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems".
-* `citation`: The publisher citation (organization, edition, table title/ID and URL). For example: "U.S. Bureau of Labor Statistics, Consumer Price Index, https://www.bls.gov/cpi/".
-* `license`: The URL of the web page that provides the license or terms of use of the data. For example: "https://www.bls.gov/bls/linksite.htm".
+* `url`: The public landing page that embeds the data or refers to a downloadable artifact. It must include the prefix, i.e. http(s). For example: `"https://www.bls.gov/cpi/"`.
+* `sourceDataUrl`: The URL of a direct download or API call. It must include the prefix, i.e. http(s). For example: `"https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"`.
+* `citation`: The publisher citation (organization, edition, table title/ID and URL). For example: `"U.S. Bureau of Labor Statistics, Consumer Price Index, https://www.bls.gov/cpi/"`.
+* `license`: The URL of the web page that provides the license or terms of use of the data. For example: `"https://www.bls.gov/bls/linksite.htm"`.
 * `licenseType`: The DCID of the value of the Data Commons [`LicenseTypeEnum`](https://datacommons.org/browser/LicenseTypeEnum){: target="_blank"} for the license. For example: `dcs:PublicDomain`.
 
 You can also include the following optional metadata:
@@ -205,13 +203,13 @@ You can also include the following optional metadata:
 * `descriptionUrl`: Metadata, codebook, or methodology page that describes the data. Recommended.
 * `earliestObservationDate` and/or `latestObservationDate`: This should be in ISO format, i.e. *YYYY*, *YYYY*-*MM*, or *YYYYY*-*MM*-*DD*
 
-## Step 4: Define variables in MCF
+## Step 4: Define nodes in MCF
 
-See [Model your data](data_model.md) for details.
+See [Model your data](/dcp/data_model.html) for details.
 
-## Step 5: Prepare the CSV observation files
+## Step 5: Prepare CSV files
 
-See [Model your data](data_modelmd) for details.
+See [Model your data](/dcp/data_model.html) for details.
 
 Your files can have any column headings you want; you will map them to DCIDs, as described in [Step 6: Write your config.json file](#config). Columns can be in any order.
 
@@ -309,6 +307,7 @@ The config.json file would be as follows:
   ]
 }
 ```
+
 {:.no_toc}
 #### Example 2: Column mappings for multi-entity observations
 
@@ -419,6 +418,7 @@ The `config.json `file would look like this:
 }
 ```
 
+{:.no_toc}
 #### Example 5: 1 MCF file, 1 observation + 1 entity CSV files, 1 provenance, single directory
 
 If you're importing both entity and CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modelling page](data_model.md#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both variables and observations. Let's say the the files are organized into the same directory, as follows:
