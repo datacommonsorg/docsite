@@ -170,7 +170,7 @@ If you receive an alert, you will need to take some remedial action. The first t
       1. [Release the ingestion lock](/dcp/emergency.html#release).
       1. Perform a full [restore from backup](/dcp/emergency.html#restore).
 
-## Isolate your instance's network traffic
+## Isolate your instance's network traffic {#isolate}
 
 The following diagram shows the communication flows between the various components that make up a Data Commons Platform instance:
 
