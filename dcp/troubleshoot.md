@@ -67,4 +67,4 @@ This likely indicates that the BigQuery reservation for your project was deleted
 1. Go to [https://console.cloud.google.com/bigquery](https://console.cloud.google.com/bigquery/admin/reservations){: target="_blank"} for your project.
 2. From the left panel, select **Workload management**.
 3. From the **Capacity Management** tab, from the **Location** menu, select a location.
-4. Under **Slot Reservations**, you should see a default entry. If you don't, check all the other locations. If there is no reservation, you need to create one: In your Terraform configuration, set `spanner_create_bigquery_reservation = true` and rerun `terraform apply`. Also see [Handle resource creation variables](update.md#handle) for further details.
+4. Under **Slot Reservations**, you should see a default entry. If you don't, check all the other locations. If there is no reservation, you need to create one: In your Terraform configuration, set `spanner_create_bigquery_reservation = true` and rerun `terraform apply`. Also see [Handle resource creation variables](/dcp/update.html#handle) for further details.

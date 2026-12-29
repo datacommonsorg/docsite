@@ -325,7 +325,7 @@ Ratio_Smokers_Adolescents_Male,2024,country/AUT,17.2
 ...
 ```
 
-Note that the headings of the columns don't matter (you will map them to required names in a [configuration file](data_prep.md#config)), but we'll give their canonical names below.
+Note that the headings of the columns don't matter (you will map them to required names in a [configuration file](/dcp/data_prep.html#config)), but we'll give their canonical names below.
 
 ### Required columns
 
@@ -448,7 +448,7 @@ Here are the important points to note in this example:
 * You can mix multiple entity types in one CSV file; you specify the type of the row in one column, in this example called `type`. In this example, there is only one type, but it could be possible to have two types, such as, say, `PublicHospital` and `PrivateHospital`. (Or see the section on [Properties and enumerations schema](#props) for another hospital category you could use in this way.)
 * You must have one column that defines DCIDs for the entities. Here we use the `hospitalId`.
 * Each entity CSV file can contain as many columns as you need to define various properties of the entity.
-* Columns can be in any order, with any heading. Even the column defining the DCIDs does not need to be first; you will identify the column to use for DCIDs in the [configuration file](data_prep.md#config).
+* Columns can be in any order, with any heading. Even the column defining the DCIDs does not need to be first; you will identify the column to use for DCIDs in the [configuration file](/dcp/data_prep.html#config).
 * For any cells that reference existing entities, if you want to link your entities to them, you must specify them by DCID, with the prefix `dcid:`. If you don't use a DCID, they will be considered as `text` fields in the nodes created.
 
 > **Important:** Whenever you want to link properties of entities you are defining to existing entities, the cell values must contain DCIDs of the relevant entities. To look up geographical entity DCIDs, see [Find the DCID for a place or variable](/data_model.html#find-dcid). To look up non-geographical entity DCIDs, see [Search for existing non-geographical entities](#search-entities).
@@ -708,7 +708,7 @@ country/ALB,country/BGR,2025,Index_DiplomaticRepresentation_Embassy,1
 country/ALB,country/CAN,2025,Index_DiplomaticRepresentation_Embassy,1
 ```
 
-As usual, the heading columns can be whatever you want; they don't have to match the edges you defined in MCF, as you will map them in the [configuration file](data_prep.md#config). 
+As usual, the heading columns can be whatever you want; they don't have to match the edges you defined in MCF, as you will map them in the [configuration file](/dcp/data_prep.html#config). 
 
 On the other hand, every value of an observation property column must already exist in the Data Commons database. In this case, we are using countries, which are already defined. For some other property, you may have to add entities for all the values.
 

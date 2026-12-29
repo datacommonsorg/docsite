@@ -22,7 +22,7 @@ We recommend that you do not use Cloud Console or gcloud to edit your configurat
 
 **Important:** Please be sure to read the section below regarding [special resource creation variables](#handle) before proceeding.
 
-See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+See [Permission roles](/dcp/install.html#permission-roles) for the permissions needed to run this procedure.
 
 To make deployment changes:
 
@@ -71,7 +71,7 @@ Terraform maintains state across the lifecycle of a deployment. For stateful and
 
 Data Commons Platform is under ongoing development, with new versions being released frequently, as well as database schema changes that require migration. All container images and the Dataflow template are versioned with the same numbering system, represented as a tag at the end of the image name; for example, <code><var>IMAGE_NAME</var>:1.1.4</code>.
 
-See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+See [Permission roles](/dcp/install.html#permission-roles) for the permissions needed to run this procedure.
 
 If you'd like to copy and paste the commands below directly to a command line interface, provide the values for the following variables; this will automatically populate all occurrences.
 

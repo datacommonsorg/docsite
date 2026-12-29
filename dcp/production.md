@@ -380,7 +380,7 @@ If you encounter performance problems after launch, there are a few Redis parame
 redis_memory_size_gb = 4
 ```
 
-1. [Run the Terraform deployment](update.md#update-deployment-infrastructure) as usual.
+1. [Run the Terraform deployment](/dcp/update.html#update-deployment-infrastructure) as usual.
 
 You may also want to enable read-only replication; you can set `redis_replica_count = 3` if needed.
 

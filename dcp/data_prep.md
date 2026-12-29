@@ -13,9 +13,9 @@ include_scripts: /assets/js/syntax_highlighting.js
 {:toc}
 
 
-The following procedures assume that you are familiar with defining nodes in MCF and structuring CSV file data. If not, please familiarize yourself with [Model your data](data_model.md) before proceeding.
+The following procedures assume that you are familiar with defining nodes in MCF and structuring CSV file data. If not, please familiarize yourself with [Model your data](/dcp/data_model.html) before proceeding.
 
-If you'd like to just start with some sample data, you can download the files from [https://github.com/datacommonsorg/datacommons/tree/main/samples/](https://github.com/datacommonsorg/datacommons/tree/main/samples/){: target="_blank"} and skip to [Import your data](data_import.md).
+If you'd like to just start with some sample data, you can download the files from [https://github.com/datacommonsorg/datacommons/tree/main/samples/](https://github.com/datacommonsorg/datacommons/tree/main/samples/){: target="_blank"} and skip to [Import your data](/dcp/data_import.html).
 
 ## Step 1: Decide on a file and directory structure for your data
 
@@ -133,7 +133,7 @@ A provenance must be linked to a specific source. Your source may already exist 
     https://api.datacommons.org/v2/node?key=<var>YOUR_API_KEY</var>&nodes=Source&property=%3C-typeOf</pre>
     If you don't find your source here, you will need to define one.
 
-You define your source(s) in MCF. For example, let's define the source of hospital data described in the [data modelling page](data_model.md) in [Entity types and entities schema](data_model.md#entities).
+You define your source(s) in MCF. For example, let's define the source of hospital data described in the [data modelling page](/dcp/data_model.html) in [Entity types and entities schema](/dcp/data_model.html#entities).
 
 ```
 Node: dcid:CalHCAI
@@ -159,7 +159,7 @@ When you link to this source in a provenance definition, you use its DCID, in th
 
 ### Define a provenance
 
-You declare provenances for your data files in an MCF file. Let's define a provenance for the adolescent smoking dataset from the World Health Organization (WHO), descibed in [data modelling page](data_model.md) in [Statistical variables](data_model.md#vars). In this case, the WHO is already defined as a source in Data Commons, so we don't need to redefine it.
+You declare provenances for your data files in an MCF file. Let's define a provenance for the adolescent smoking dataset from the World Health Organization (WHO), descibed in [data modelling page](/dcp/data_model.html) in [Statistical variables](/dcp/data_model.html#vars). In this case, the WHO is already defined as a source in Data Commons, so we don't need to redefine it.
 
 ```
 Node: dcid:WHOPrevalenceOfAdolescentSmoking
@@ -171,7 +171,7 @@ url: "https://platform.who.int/data/maternal-newborn-child-adolescent-ageing/ind
 sourceDataUrl: "https://platform.who.int/data/maternal-newborn-child-adolescent-ageing/indicator-explorer-new/MCA/prevalence-of-current-cigarette-smoking-among-adolescents"
 ```
 
-And here's an example for the California hospitals data described in descibed in [data modelling page](data_model.md) in [Entity types and entities schema](data_model.md#entities).
+And here's an example for the California hospitals data described in descibed in [data modelling page](/dcp/data_model.html) in [Entity types and entities schema](/dcp/data_model.html#entities).
 
 ```
 Node: dcid:CalHCAIHospitalUtilization
@@ -268,7 +268,7 @@ The fields are as follows:
 * `importType`: Specifies whether the CSV files matching the pattern contain observations or entities. (The default is `observations`).
 * `columnMappings`: Required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) 
    * For observations imports, the first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs. The _ENTITY_ is `dcid:observationAbout` or <code>dcid:<var>CUSTOM_OBSERVATION_PROPERTY_NAME</var></code> you have defined in MCF.
-   * For entities imports, the first 2 mappings are always required, and mappings are required for all remaining columns. (If there is no existing entity type to which to map your heading, you will need to [create one](data_model.md#entity-types-schema).)
+   * For entities imports, the first 2 mappings are always required, and mappings are required for all remaining columns. (If there is no existing entity type to which to map your heading, you will need to [create one](/dcp/data_model.html#entity-types-schema).)
 * `ignoreColumns`: Required if any of the CSV files have additional columns that are not listed in the column mappings. Not needed otherwise.
 
 ### Examples
@@ -278,7 +278,7 @@ In the following examples, all files constitute a single import.
 {:.no_toc}
 #### Example 1: 1 MCF file, 1 CSV file, 1 provenance, single directory {#ex1}
 
-The following example uses the smokers sample from the [data modelling page](data_model.md#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the the files are organized into the same directory, as follows:
+The following example uses the smokers sample from the [data modelling page](/dcp/data_model.html#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the the files are organized into the same directory, as follows:
 
 
 ```
@@ -311,7 +311,7 @@ The config.json file would be as follows:
 {:.no_toc}
 #### Example 2: Column mappings for multi-entity observations
 
-Using the example diplomatic relationships dataset described in [data modelling page](data_model.md#multi) involving a multi-entity variable, the column mappings would look like this:
+Using the example diplomatic relationships dataset described in [data modelling page](/dcp/data_model.html#multi) involving a multi-entity variable, the column mappings would look like this:
 
 ```
 ...
@@ -421,7 +421,7 @@ The `config.json `file would look like this:
 {:.no_toc}
 #### Example 5: 1 MCF file, 1 observation + 1 entity CSV files, 1 provenance, single directory
 
-If you're importing both entity and CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modelling page](data_model.md#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both variables and observations. Let's say the the files are organized into the same directory, as follows:
+If you're importing both entity and CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modelling page](/dcp/data_model.html#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both variables and observations. Let's say the the files are organized into the same directory, as follows:
 
 ```
 ingestion_base /

@@ -93,11 +93,11 @@ Depending on the amount of data being processed, the full workflow can take from
 1.  Click the `Workflow Console Link` in the CLI output. (This is always shown.)
 1.  On the Cloud Console page for the workflow execution, look for the **Executions > State** heading. When the workflow is complete, it shows **return result - succeeded**. 
 
-If you encounter workflow failures, see [Troubleshoot problems](troubleshoot.md) for tips on debugging configuration or data issues.
+If you encounter workflow failures, see [Troubleshoot problems](/dcp/troubleshoot.html) for tips on debugging configuration or data issues.
 
 > **Note:** If you need to restart the workflow for any reason, never try to execute it from the Cloud Console, but be sure to use the `datacommons-cli` command. The CLI passes in parameters that are needed for the workflow, so if you try to run the workflow without the CLI, the workflow will fail.
 
-> **Important!:** Do not manually cancel a workflow anytime after the **run_preprocessing** stage, or your database will be corrupted. If you do need to cancel a workflow at this stage, you won't be able to restart it without clearing the database lock. See [Release database lock from ingestion workflow](emergency.md#release) for the procedure.
+> **Important!:** Do not manually cancel a workflow anytime after the **run_preprocessing** stage, or your database will be corrupted. If you do need to cancel a workflow at this stage, you won't be able to restart it without clearing the database lock. See [Release database lock from ingestion workflow](/dcp/emergency.html#release) for the procedure.
 
 ### Optional: View the pre-ingestion report {#report}
 
@@ -111,7 +111,7 @@ uvx datacommons-cli admin ingest view --workflow_id=<var>WORKFLOW_EXECUTION_ID</
 
 ### Imports with dependencies {#dependencies}
 
-A common pattern (similar to [example 4](data_prep.md#example4)) is to have an import that defines a "shared" schema that is referenced by other imports, like this:
+A common pattern (similar to [example 4](/dcp/data_prep.html#example4)) is to have an import that defines a "shared" schema that is referenced by other imports, like this:
 
 ```
 ingestion_base /
@@ -155,8 +155,8 @@ To issue SQL or GQL queries, go back to the table details page and click **Spann
 To update data you've already imported:
 
 1. If necessary, make changes to your schema MCF file(s). If you make changes to MCF files contained in an import that are referenced by other imports, see the note below.
-2. If necessary, make changes to your [`config.json` file(s)](data_prep.md#config) (e.g. to add new CSV files, new directories, etc.).
-3. [Upload the new/updated files to Cloud Storage](data_import.md#upload).
+2. If necessary, make changes to your [`config.json` file(s)](/dcp/data_prep.html#config) (e.g. to add new CSV files, new directories, etc.).
+3. [Upload the new/updated files to Cloud Storage](/dcp/data_import.html#upload).
 4. [Run the ingestion workflow](#workflow) as usual. 
 
 > **Note:** If your import depends on "shared" MCF files in a different import, you do not need to reingest the shared files unless they have changed. Conversely, if you do make changes to the shared files, you will also need to reingest all imports that depend on them. Be sure to run the ingestion command(s) correctly; see [Imports with dependencies](#dependencies) for details.
@@ -181,7 +181,7 @@ The general procedure for deleting data at the file level is as follows:
 {:.no_toc}
 #### Example 1: Delete all data from an import with a single MCF file
 
-For [example 1](data_prep.md#ex1), you would do the following:
+For [example 1](/dcp/data_prep.html#ex1), you would do the following:
 
 * Delete all definitions from the `schema.mcf` file except the provenance. 
 * Remove the CSV input files from the `config.json` file. 
@@ -202,7 +202,7 @@ The `config.json` would look like this:
 {:.no_toc}
 #### Example 2: Delete all data from an import with 2 data-specific MCFs
 
-For [example 3](data_prep.md#ex3) above, you would do the following:
+For [example 3](/dcp/data_prep.html#ex3) above, you would do the following:
 
 * Delete all the definitions from the MCF files in the subdirectories (`provenance1/schema1.mcf` and `provenance2/schema2.mcf`), except the provenances. 
 * Revise the input file patterns in `config.json` to only reference the MCF files.
@@ -228,7 +228,7 @@ The `config.json` would look like this:
 {:.no_toc}
 #### Example 3: Delete one CSV file from an import with 1 shared MCF 
 
-For [example 1](data_prep.md#ex1), let's assume you want to remove `smokers_single_entity.csv`.
+For [example 1](/dcp/data_prep.html#ex1), let's assume you want to remove `smokers_single_entity.csv`.
 
 You would do the following:
 
@@ -262,7 +262,7 @@ The `config.json` file would look like this:
 {:.no_toc}
 #### Example 4: Delete 1 CSV file in an import with 1 shared MCF and 2 data-specific MCFs
 
-For [example 4](data_prep.md#ex4), let's assume you want to remove the file `single_entity_files/smokers_single_entity.csv`. To do so, you would:
+For [example 4](/dcp/data_prep.html#ex4), let's assume you want to remove the file `single_entity_files/smokers_single_entity.csv`. To do so, you would:
 
 * Remove the file `single_entity_files/single_entity_schema.mcf`.
 * Remove the entry for `single_entity_files/smokers_single_entity.csv` in the `config.json` file.

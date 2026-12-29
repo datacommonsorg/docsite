@@ -50,7 +50,7 @@ For details on request syntax, query parameters, response format, and single-ent
 
 ### Multi-entity variable examples
 
-The following examples use the diplomatic representation dataset described in [Multi-entity variables](data_model.md#multi).
+The following examples use the diplomatic representation dataset described in [Multi-entity variables](/dcp/data_model.html#multi).
 
 {:.no_toc}
 #### Example 1: Get all the entities that have data for a corresponding entity
@@ -349,7 +349,7 @@ For details on request syntax, query parameters, response format, and single-ent
 
 ### Multi-entity variable query examples
 
-The following examples use the diplomatic representation dataset described in [Multi-entity variables](data_model.md#multi).
+The following examples use the diplomatic representation dataset described in [Multi-entity variables](/dcp/data_model.html#multi).
 
 {:.no_toc}
 #### Example 1: Get all the observations for 1 property (sending country) 

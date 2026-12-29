@@ -46,7 +46,7 @@ For the following use cases, you don't need your own Data Commons:
 | Access controls | n/a | yes, using any supported Cloud Run mechanisms<sup>1</sup> |
 | Fine-grained data access controls<sup>2</sup> |  no | no | 
 
-1. For example, Virtual Private Cloud, Cloud IAM, and so on. Please see [Isolate your instance's network traffic](production.md#isolate) for more information on these options. 
+1. For example, Virtual Private Cloud, Cloud IAM, and so on. Please see [Isolate your instance's network traffic](/dcp/production.html#isolate) for more information on these options. 
 1. You cannot set access controls on specific data, only the entire custom site.
 
 ## System overview
@@ -90,5 +90,5 @@ For a fully operational, robust production instance, you may also want:
 * Cloud Load balancing
 * Cloud Memorystore for Redis
 * Cloud Monitoring
-See [Productionize your instance](production.md) for more details.
+See [Productionize your instance](/dcp/production.html) for more details.
 
