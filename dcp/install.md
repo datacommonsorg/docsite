@@ -8,11 +8,12 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
+{:.no_toc}
+# Install Data Commons Platform
+
 * TOC
 {:toc}
 
-{:.no_toc}
-# Install Data Commons Platform
 
 Installing Data Commons Platform creates a completely new deployment in Google Cloud Platform. It has no effect on existing Custom Data Commons deployments.
 

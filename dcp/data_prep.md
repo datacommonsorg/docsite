@@ -6,11 +6,12 @@ noindex: true
 include_scripts: /assets/js/syntax_highlighting.js
 ---
 
+{:.no_toc}
+# Prepare your input files
+
 * TOC
 {:toc}
 
-{:.no_toc}
-# Prepare your input files
 
 The following procedures assume that you are familiar with defining nodes in MCF and structuring CSV file data. If not, please familiarize yourself with [Model your data](data_model.md) before proceeding.
 

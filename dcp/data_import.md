@@ -8,12 +8,11 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Import your data
 
+* TOC
+{:toc}
 
 ## (Optional) Step 0: Set variable values for this page
 

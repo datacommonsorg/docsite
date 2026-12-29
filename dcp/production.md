@@ -8,11 +8,11 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Productionize your instance
+
+* TOC
+{:toc}
 
 Many of the default settings in the Terraform configuration are intended for development environments. Before you launch your application, there are a number of required and optional infrastructure features you will want to set up to ensure the robustness, performance, and security of your application. 
 

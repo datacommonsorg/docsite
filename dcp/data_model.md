@@ -6,11 +6,11 @@ noindex: true
 include_scripts: /assets/js/syntax_highlighting.js
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Model your data
+
+* TOC
+{:toc}
 
 This page discusses how to model your data according to the Data Commons schema – independent of data or file formats or other practical tasks. Before proceeding, you should familiarize yourself with the basics of the Data Commons data model by reading through [Key concepts](/data_model.html), in particular, entities, statistical variables, and observations.
 

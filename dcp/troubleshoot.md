@@ -5,11 +5,11 @@ nav_exclude: true
 noindex: true
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Troubleshoot problems
+
+* TOC
+{:toc}
 
 In general, to troubleshoot any GCP problems, you should go to the Cloud Console for the component causing issues, and find the **Observability** > **Logs** page to look for service errors.
 

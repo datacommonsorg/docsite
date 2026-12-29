@@ -5,11 +5,11 @@ nav_exclude: true
 noindex: true
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # About Data Commons Platform
+
+* TOC
+{:toc}
 
 ## Overview
 

@@ -6,11 +6,12 @@ noindex: true
 include_scripts: /assets/js/user-supplied-variables.js
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Emergency procedures
+
+
+* TOC
+{:toc}
 
 ## (Optional) Set variable values for this page
 

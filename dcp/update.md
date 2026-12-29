@@ -8,11 +8,11 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Update your instance
+
+* TOC
+{:toc}
 
 ## Update deployment infrastructure
 
