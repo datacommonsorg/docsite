@@ -651,30 +651,33 @@ Here is an example that illustrates this scenario very well. The [University of 
 
 Clearly the `LevelOfRepresentation` measurement is not additive or aggregatable in any way. There is no way to represent each sending or destination country as a constraint property because each measurement is completely independent of every other one. This is an excellent candidate for a multi-entity variable. Furthermore, if you were to use `constraintProperties` for one of the countries, you would have 300 different variables for every country represented.
 
-To define a multi-entity variable, you specify the observation entities as `observationProperties`. In this case, the two entities are `SendingCountry` and `DestinationCountry`. (For the `populationType` we can reuse the existing class `Embassy`; for the `measuredProperty`, let's assume that we've created a new property called `DiplomaticRepresentation`.) The first step is to create entities for those properties:
+To define a multi-entity variable, you specify the observation entities as `observationProperties`. In this case, the two properties are `sendingCountry` and `destinationCountry`. (For the `populationType` we can reuse the existing class `Embassy`; for the `measuredProperty`, let's assume that we've created a new property called `diplomaticRepresentation`.)
 
 
 ```
-Node: dcid:SendingCountry
-name: "Sending/guest/origin country"
-typeOf: schema:Class
-subClassOf: dcs:Country
+Node: dcid:sendingCountry
+typeOf: schema:Property
+name: "Sending country"
+domainIncludes: dcid:StatisticalVariable
+rangeIncludes: dcs:Country
 
-Node: dcid:DestinationCountry
-name: "Receiving/host/destination country"
-typeOf: schema:Class
-subClassOf: dcs:Country
+Node: dcid:destinationCountry
+typeOf: schema:Property
+name: "Destination country"
+domainIncludes: dcid:StatisticalVariable
+rangeIncludes: dcs:Country
 ```
+
 Now we can define the variable as follows:
 
 ```
 Node: dcid:Index_DiplomaticRepresentation_Embassy
-name: "Diplomatic level of representation of foreign embassy"
 typeOf: dcs:StatisticalVariable
+name: "Diplomatic level of representation index"
 populationType: dcs:Embassy
 measuredProperty: dcid:diplomaticRepresentation
-observationProperties: dcid:SendingCountry, dcid:DestinationCountry
 statType: dcs:index
+observationProperties: dcid:destinationCountry, dcid:sendingCountry
 ```
 
 Finally, for multiple-entity observations, you add a column for each observation property you have defined (in addition to the other [standard required and optional columns](#obs)). The CSV file could look like this:
