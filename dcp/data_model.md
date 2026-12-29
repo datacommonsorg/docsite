@@ -727,8 +727,8 @@ Similar to question 1, if there is more than one property, do they represent sli
 ### Case
 
 * Variable DCIDs should be in PascalCase with underscores between properties.
-* Class and enum DCIDs should be in PascalCase 
-* Property DCIDs should be in camelCase
+* Class and enum DCIDs should be in PascalCase.
+* Property DCIDs should be in camelCase.
 
 ### Quoting
 All values that do not reference another node must be in quotation marks.
@@ -776,7 +776,6 @@ To search using the REST APIs:
     ```
     https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=PublicSchool&property=<-typeOf
     ```
-
 1. If your entity is listed, note its DCID.
 
 To search using the Python APIs:
