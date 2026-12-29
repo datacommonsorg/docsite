@@ -719,16 +719,7 @@ On the other hand, every value of an observation property column must already ex
 {:.no_toc}
 #### observationProperties or constraintProperties?
 
-Similar to question 1, if there is more than one property, do they represent slices of the population being measured, or are they inseparable observation entities? The clearest test is whether the observations can be broken down into additive categories. If they can, likely you should use `constraintProperties`. On the other hand, if it's possible to break them down but not useful for the dataset in question, then you want `observationProperties`. Here are some examples:
-
-
-| Metric |  Entities/Properties | observationProperties or constraintProperties? |
-| 
-
-Test T8 — question: Indicator slice or observed entity?
-Slice → constraintProperty: Demographics (gender: Female), statuses (employmentStatus: Unemployed), diseases (healthOutcome: Diabetes, ICD-10), taxonomies (naics 2–6-digit, occupation, energySource, cropType).
-Observed entity → observationAbout / observationProperty: Places, bilateral partnerCountry, origin, destination (US → China exports: goodsType: Merchandise on StatVar; observationAbout: country/USA, partnerCountry: country/CHN on Obs ⚠️ Pipeline support pending), companies, and facilities (emissions by company or facility use same sumValue StatVar as county total; observationAbout: <facility> rolls up facility → county → state).
-
+Similar to question 1, if there is more than one property, do they represent slices of the population being measured, or are they inseparable observation entities? The clearest test is whether the observations can be broken down into additive categories. If they can, likely you should use `constraintProperties`. On the other hand, if it's possible to break them down but not useful for the dataset in question, then you want `observationProperties`. 
 
 {: #naming}
 ## Naming conventions
