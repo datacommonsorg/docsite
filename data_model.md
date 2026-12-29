@@ -97,18 +97,18 @@ DCIDs are not restricted to entities; statistical variables also have DCIDs. For
 
 ![Stat Var Explorer](/assets/images/dc/concept7.png){: width="900"}
 
-### Task: Find a DCID for an entity or variable {#find-dcid}
+### Task: Find the DCID for a place or variable {#find-dcid}
 
 Many Data Commons tools and APIs require that you provide a DCID as input for a query. There are a few ways to do this.
 
 To find the DCID for a place using the datacommons.org website:
 
-1. Go to [https://docs.datacommons.org/place_types.html](https://docs.datacommons.org/place_types.html){: target="_blank"}. 
-1. Click the link on the place type of interest and click its link to open the Knowledge Graph page for the entity; for example, **City**.
-1. Scroll to the **In Arcs** section to look up the places of interest. 
-1. If necessary, continue to drill down on links until you find the place of interest. 
+1. In the search bar, enter the name of the place you are looking for. Matching names appear; choose the one that exactly matches what you are looking for.
 
-![KG browser](/assets/images/dc/concept8.png){: width="900"}
+   ![Search bar](/assets/images/dc/concept8.png){: width="400"}
+
+1. In the resulting place page, in the upper-right-hand corner, look at the **Knowedge Graph** link.
+   ![Place page](/assets/images/dc/concept8b.png){: width="900"}
 
 To find the DCID for a place using other methods:
 
@@ -130,7 +130,9 @@ To find the DCID for a statistical variable using other methods:
 
 ## Property
 
-Every node also contains properties or characteristics that describe its entity, event, or statistical variable. Each property is actually an edge to another node, with a label. If the object node is a primitive type, such as a string, date, or number, it is a "leaf", or terminal node, which we call an _attribute_. Examples are properties such as `latitude`, `year`, various unique IDs and so on. 
+Every node also contains properties or characteristics that describe its entity, event, or statistical variable. Each property is actually an edge to another node, with a label. Because the schema itself is also part of the knowledge graph, and a property can have other properties, a property is also a node!
+
+If a linked object node is a primitive type, such as a string, date, or number, it is a "leaf", or terminal node, which we call an _attribute_. Examples are properties such as `latitude`, `year`, various unique IDs and so on. 
 
 Other properties are links to other entities/events/ etc. In the Knowledge Graph, you can click through links to non-terminal nodes. 
 
