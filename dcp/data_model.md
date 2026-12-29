@@ -490,7 +490,7 @@ statType: dcs:meanValue
 
 Note that if the dataset also included data about outpatients, you would probably want to have a constraint property defined for "patient type", and have different variables for `patientType: outpatient` and `patientType: inpatient`. To define such a property, see [Properties of variables](#propsvars).
 
-Just like for geographical entities, you provide observations for these variables in a CSV file. The CSV observations file uses the same variable-per-row format and [column headings](custom_data.md#exp-csv) as places: the indicators have to appear in separate rows and not columns. The only difference from a place-based CSV is that the entity column contains the DCIDs of the entities you have defined in a separate CSV (or MCF) file, instead of places. In our example, the DCIDs are the facility IDs of the hospitals. We also add a unit (days) where it's relevant and the observation period of one year.
+Just like for geographical entities, you provide observations for these variables in a CSV file. The CSV observations file uses the same variable-per-row format and [column headings](#obs) as places: the indicators have to appear in separate rows and not columns. The only difference from a place-based CSV is that the entity column contains the DCIDs of the entities you have defined in a separate CSV (or MCF) file, instead of places. In our example, the DCIDs are the facility IDs of the hospitals. We also add a unit (days) where it's relevant and the observation period of one year.
 
 ```csv
 hospital_id,year,variable,value,unit,observationPeriod
@@ -639,8 +639,7 @@ Multi-entity observations allow you to specify up to 3 different entity types in
 
 > **Tip**: Although this is not the primary use case for multi-entity variables, you may also use them in the case that constraint properties have a high cardinality of possible values and would result in an explosion of hundreds of statistical variables. 
 
-Here is an example that illustrates this scenario. The [University of Denver Pardee Institute's Diplometrics dataset](https://korbel.du.edu/pardee/diplomatic-representation/){: target=
-"_blank"} categorizes the level of diplomatic relationships between countries. The dataset defines an index based on two measures, an embassy code that defines the bureaucratic presence, and a "focus" code which describes the level of focus dedicated to the mission. The index consists of 6 discrete values between 0 and 1. (The details are available at <https://dataverse.harvard.edu/file.xhtml?fileId=10756861&version=3.0>.) Clearly there are no additive or aggregatable values in this dataset. Here is a small subset of the data.
+Here is an example that illustrates this scenario. The [University of Denver Pardee Institute's Diplometrics dataset](https://korbel.du.edu/pardee/diplomatic-representation/){: target="_blank"} categorizes the level of diplomatic relationships between countries. The dataset defines an index based on two measures, an embassy code that defines the bureaucratic presence, and a "focus" code which describes the level of focus dedicated to the mission. The index consists of 6 discrete values between 0 and 1. (The details are available at <https://dataverse.harvard.edu/file.xhtml?fileId=10756861&version=3.0>.) Clearly there are no additive or aggregatable values in this dataset. Here is a small subset of the data.
 
 | SendingCountry | DestinationCountry | Year | LevelOfRepresentation |
 |-----------------------|---------------------------|--------|---------------------------------|
@@ -747,7 +746,7 @@ All values that do not reference another node must be in quotation marks.
 All fields that reference another node in the graph must be prefixed by `dcid:` or `dcs:` or `schema:`. Use the following guidelines to determine which to use:
 
 * If the node exists in [schema.org](https://schema.org/docs/schemas.html){: target="_blank"} (you can look them up in the **Term Finder**), use `schema`.
-* If the node exists in the core Data Commons schema, [dcschema.mcf](https://github.com/datacommonsorg/schema/blob/main/core/dcschema.mcf){: target="blank"}, use `dcs`.
+* If the node exists in the core Data Commons schema, [dcschema.mcf](https://github.com/datacommonsorg/schema/blob/main/core/dcschema.mcf){: target="_blank"}, use `dcs`.
 * Otherwise, use `dcid` for all others.
 
 ### Variable names

@@ -93,7 +93,7 @@ Depending on the amount of data being processed, the full workflow can take from
 1.  Click the `Workflow Console Link` in the CLI output. (This is always shown.)
 1.  On the Cloud Console page for the workflow execution, look for the **Executions > State** heading. When the workflow is complete, it shows **return result - succeeded**. 
 
-If you encounter workflow failures, see the [Troubleshoot problems](#troubleshoot-problems) section for tips on debugging configuration or data issues.
+If you encounter workflow failures, see [Troubleshoot problems](troubleshoot.md) for tips on debugging configuration or data issues.
 
 > **Note:** If you need to restart the workflow for any reason, never try to execute it from the Cloud Console, but be sure to use the `datacommons-cli` command. The CLI passes in parameters that are needed for the workflow, so if you try to run the workflow without the CLI, the workflow will fail.
 
@@ -262,7 +262,7 @@ The `config.json` file would look like this:
 {:.no_toc}
 #### Example 4: Delete 1 CSV file in an import with 1 shared MCF and 2 data-specific MCFs
 
-For [example 2](data_prep.md#ex2), let's assume you want to remove the file `single_entity_files/smokers_single_entity.csv`. To do so, you would:
+For [example 4](data_prep.md#ex4), let's assume you want to remove the file `single_entity_files/smokers_single_entity.csv`. To do so, you would:
 
 * Remove the file `single_entity_files/single_entity_schema.mcf`.
 * Remove the entry for `single_entity_files/smokers_single_entity.csv` in the `config.json` file.

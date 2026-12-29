@@ -34,7 +34,7 @@ This normally indicates a missing, invalid, or expired API key. To check if the 
     ```
     {"message": "UNAUTHENTICATED: Method doesn't allow unregistered callers (callers without established identity). Please use API Key or other form of API consumer identity to call this API. Visit apikeys.datacommons.org to create or manage API keys.", "code": 401}
     ```
-2. To look up your key, go to [apikeys.datacommons.org](http://apikeys.datacommons.org){: target="_blank"}, sign in, select your app, and check the status of the key. If it has expired, refresh it. 
+2. To look up your key, go to [apikeys.datacommons.org](https://apikeys.datacommons.org/){: target="_blank"}, sign in, select your app, and check the status of the key. If it has expired, refresh it. 
 3. Copy the key to the `auth-dc-api-key` variable in your `terraform.tfvars` file and rerun `terraform apply`.
 4. Rerun `datacommons ingest start`.
 
@@ -64,7 +64,7 @@ If your Cloud Workflow fails with the following error:
 
 This likely indicates that the BigQuery reservation for your project was deleted from the Terraform deployment where it was originally set, or was never created, in the location where the ingestion workflow runs. To verify that this is the problem:
 
-1. Go to [https://console.cloud.google.com/bigquery](https://console.cloud.google.com/bigquery/admin/reservations){target="_blank"} for your project.
+1. Go to [https://console.cloud.google.com/bigquery](https://console.cloud.google.com/bigquery/admin/reservations){: target="_blank"} for your project.
 2. From the left panel, select **Workload management**.
 3. From the **Capacity Management** tab, from the **Location** menu, select a location.
 4. Under **Slot Reservations**, you should see a default entry. If you don't, check all the other locations. If there is no reservation, you need to create one: In your Terraform configuration, set `spanner_create_bigquery_reservation = true` and rerun `terraform apply`. Also see [Handle resource creation variables](update.md#handle) for further details.

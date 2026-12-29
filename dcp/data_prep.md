@@ -268,7 +268,7 @@ The fields are as follows:
 * `importType`: Specifies whether the CSV files matching the pattern contain observations or entities. (The default is `observations`).
 * `columnMappings`: Required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) 
    * For observations imports, the first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs. The _ENTITY_ is `dcid:observationAbout` or <code>dcid:<var>CUSTOM_OBSERVATION_PROPERTY_NAME</var></code> you have defined in MCF.
-   * For entities imports, the first 2 mappings are always required, and mappings are required for all remaining columns. (If there is no existing entity type to which to map your heading, you will need to [create one]().)
+   * For entities imports, the first 2 mappings are always required, and mappings are required for all remaining columns. (If there is no existing entity type to which to map your heading, you will need to [create one](data_model.md#entity-types-schema).)
 * `ignoreColumns`: Required if any of the CSV files have additional columns that are not listed in the column mappings. Not needed otherwise.
 
 ### Examples
@@ -372,7 +372,7 @@ The `config.json `file would look like this:
 ```
 
 {:.no_toc}
-#### Example 4: 1 shared MCF file, 2 specific MCF files, 2 CSV files, 2 provenances, 2 subdirectories {#ex3}
+#### Example 4: 1 shared MCF file, 2 specific MCF files, 2 CSV files, 2 provenances, 2 subdirectories {#ex4}
 
 This is the same example as above, but let's imagine that we had to create a new source for the OECD. Instead of redefining the source for every provenance, we can create a top-level file that defines it once.
 

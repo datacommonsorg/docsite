@@ -9,7 +9,7 @@ noindex: true
 
 - [About Data Commons Platform](/dcp/about.html)
 - [Install Data Commons Platform](/dcp/install.html)
-- [Model your data](dcp/data_model.html)
+- [Model your data](/dcp/data_model.html)
 - [Prepare your input files](/dcp/data_prep.html)
 - [Import your data](/dcp/data_import.html)
 - [Query your data with SDMX](/dcp/query_sdmx.html)

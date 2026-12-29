@@ -264,9 +264,9 @@ The cost for a Cloud NAT gateway involves an hourly baseline fee for the NAT gat
 
 ## Add a caching layer to improve serving performance
 
-Depending on your traffic volume, you are likely going to need to provision a caching layer to boost query performance. Data Commons provisions [Google Cloud Memorystore for Redis](https://cloud.google.com/memorystore){: target="\_blank"}, a fully managed solution that delivers high-throughput, in-memory response caching. Redis caches API query results and entity nodes, which significantly accelerates frontend response time for natural-language queries and regular database lookups.
+Depending on your traffic volume, you are likely going to need to provision a caching layer to boost query performance. Data Commons provisions [Google Cloud Memorystore for Redis](https://cloud.google.com/memorystore){: target="_blank"}, a fully managed solution that delivers high-throughput, in-memory response caching. Redis caches API query results and entity nodes, which significantly accelerates frontend response time for natural-language queries and regular database lookups.
 
-Redis Memorystore runs as a standalone instance in a Google-managed virtual private cloud (VPC), and connects to your VPC network via direct peering](https://cloud.google.com/vpc/docs/vpc-peering){: target="\_blank"}. Your Cloud Run service connects to the instance using [direct VPC egress](https://cloud.google.com/run/docs/configuring/vpc-direct-vpc){: target="\_blank"}.
+Redis Memorystore runs as a standalone instance in a Google-managed virtual private cloud (VPC), and connects to your VPC network via [direct peering](https://cloud.google.com/vpc/docs/vpc-peering){: target="_blank"}. Your Cloud Run service connects to the instance using [direct VPC egress](https://cloud.google.com/run/docs/configuring/vpc-direct-vpc){: target="_blank"}.
 
 
 ### View query performance data
@@ -350,7 +350,7 @@ It will take several minutes to create the Redis instance. To verify that querie
 To verify that traffic is hitting the cache:
 
 1. Run some queries against your running Cloud Run service.
-1. Go to <https://console.cloud.google.com/memorystore/redis/instances>{: target="\_blank"} for your project.
+1. Go to <https://console.cloud.google.com/memorystore/redis/instances>{: target="_blank"} for your project.
 1. Select the Redis instance that has just been created.
 1. Under **Instance Functions**, click **Monitoring**.
 1. Scroll to the **Cache Hit Ratio** graph. You should see a significant percentage of your traffic hitting the cache.
@@ -372,7 +372,7 @@ By default, the Terraform scripts configure the Redis instance with the followin
 
 If you encounter performance problems after launch, there are a few Redis parameters you can adjust. In particular, if needed, we suggest increasing the memory allocation.
 
-1. Go to <https://console.cloud.google.com/memorystore/redis/instances>{: target="\_blank"} for your project and select your Redis instance.
+1. Go to <https://console.cloud.google.com/memorystore/redis/instances>{: target="_blank"} for your project and select your Redis instance.
 1. Go to **Overview** > **Monitoring** and from the **Chart** menu, select **Memory usage/Max memory graph**.
 1. If you notice that memory usage is approaching the max memory, add the following variable in your production `.tfvars` file, with this recommended value:
 
@@ -380,7 +380,7 @@ If you encounter performance problems after launch, there are a few Redis parame
 redis_memory_size_gb = 4
 ```
 
-1. [Run the Terraform deployment](deploy_cloud.md#multiple) as usual.
+1. [Run the Terraform deployment](update.md#update-deployment-infrastructure) as usual.
 
 You may also want to enable read-only replication; you can set `redis_replica_count = 3` if needed.
 
