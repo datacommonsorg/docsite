@@ -16,7 +16,7 @@ include_scripts:
 
 ## (Optional) Step 0: Set variable values for this page
 
-If you'd like to copy and paste commands directly from this page to a command line interface, provide the value of the following variable; this will automatically populate all occurrences on this page.
+If you'd like to copy and paste commands directly from this page to a command line interface, provide the values for the following variables; this will automatically populate all occurrences on this page.
 
 <label for="project">Google Cloud Platform project ID:</label>
 <input type="text" id="project" data-bind="project" placeholder="Your GCP project ID" />
@@ -59,7 +59,7 @@ To upload files from a local directory:
 
 1. Go to the top-level local directory where your data files are located.
 2. Run the following command:
-    <pre>gcloud storage cp -R * gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var>/</pre>
+    <pre>gcloud storage cp -r * gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var>/</pre>
 
 To copy files from another Cloud Storage bucket and/or folder:
 
@@ -89,7 +89,7 @@ uvx datacommons-cli admin ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1
 
 > **Note:** When you combine multiple imports in the same command, they are ingested concurrently and there is no guarantee of processing order. If processing order is important because, for example, you have imports with dependencies on each other, follow the procedure in [Imports with dependencies](#dependencies) below.
 
-Depending on the amount of data being processed, the full workflow can take from 10 minutes to over an hour to complete. To view the status of the workflow beyond the postprocessing stage (if you're not running in dry run mode):
+Depending on the amount of data being processed, the full workflow can take from 10 minutes to over an hour to complete. To view the status of the workflow beyond the preprocessing stage (if you're not running in dry run mode):
 1.  Click the `Workflow Console Link` in the CLI output. (This is always shown.)
 1.  On the Cloud Console page for the workflow execution, look for the **Executions > State** heading. When the workflow is complete, it shows **return result - succeeded**. 
 
@@ -134,13 +134,13 @@ To ensure that the entities in the shared schema are created _before_ dependent 
 1. Run `uvx datacommons-cli admin ingest start --imports shared_schema_import`.
 1. Wait until the workflow completes successfully: click the `Workflow Console Link` in the output and look for the **Executions** > **State** heading in the Cloud Console. When the workflow is complete, it shows **return result** - **succeeded**. 
 1. [Verify](#verify) that all the required nodes from `shared_schema_import` are present in the database.
-1. Run the remaining imports: `uvx datacommons-cli admin ingest start --imports data_import_1,data_import_2`
+1. Run the remaining imports: `uvx datacommons-cli admin ingest start --imports data_import_1,data_import_2`.
 
 ## Step 3: Verify data {#verify}
 
 To verify that the data has been imported correctly:
 
-1. Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INSTANCE</var>/databases/<var>DATABASE</var>/details/table</code>.
+1. Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INSTANCE</var>/databases/<var>DATABASE</var>/details/tables</code>.
 2. From the list of tables, click the **TimeSeries** table link.
 3. From the left pane menu, click **Data** to view data.
 
@@ -148,7 +148,7 @@ To issue SQL or GQL queries, go back to the table details page and click **Spann
 
 * To verify the creation of new nodes, such as statistical variables, provenances or new classes/entities, use the **Node** table.
 * To verify the creation of new properties and view triples, use the **Edge** table.
-* To verify observations data, use the **TimeSeries** and **Observation** table. 
+* To verify observations data, use the **TimeSeries** and **Observation** tables. 
 
 ## Update imported data or add new imports
 
@@ -156,7 +156,7 @@ To update data you've already imported:
 
 1. If necessary, make changes to your schema MCF file(s). If you make changes to MCF files contained in an import that are referenced by other imports, see the note below.
 2. If necessary, make changes to your [`config.json` file(s)](/dcp/data_prep.html#config) (e.g. to add new CSV files, new directories, etc.).
-3. [Upload the new/updated files to Cloud Storage](/dcp/data_import.html#upload).
+3. [Upload the new/updated files to Cloud Storage](#upload).
 4. [Run the ingestion workflow](#workflow) as usual. 
 
 > **Note:** If your import depends on "shared" MCF files in a different import, you do not need to reingest the shared files unless they have changed. Conversely, if you do make changes to the shared files, you will also need to reingest all imports that depend on them. Be sure to run the ingestion command(s) correctly; see [Imports with dependencies](#dependencies) for details.

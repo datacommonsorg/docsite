@@ -21,9 +21,9 @@ If you'd like to just start with some sample data, you can download the files fr
 
 Data Commons Platform requires the following input:
 
-* One or more MCF files that define your custom [provenances, sources](https://docs.datacommons.org/data_model.html#sources), entities, and statistical variables
+* One or more MCF files that define your custom [provenances, sources](/data_model.html#sources), entities, and statistical variables
 * One or more CSV files that provide the statistical observations
-* One or more config.json file(s) that define "imports"; that is, the subset of data you want to import when you run the ingestion workflow.
+* One or more `config.json` file(s) that define "imports"; that is, the subset of data you want to import when you run the ingestion workflow.
 
 Data Commons Platform allows for per-*provenance* file imports. A provenance corresponds to one or more tables, i.e. CSV files. Rather than batch-ingesting *all* your input data files at the same time, you can specify which files are to be imported in a given workflow. When you run the ingestion workflow, you provide the name of a directory containing the data files you want to import. The directory can contain files from one or more provenances. It can also contain nested subdirectories. 
 
@@ -34,7 +34,6 @@ When you organize your files into directories, keep in mind the following:
 * A single "import" is identified by a directory and a `config.json` file. Each directory constituting a separate import must have its own `config.json` file. You can, however, ingest multiple imports during a single workflow run.
 * Multiple CSV files can belong to the same provenance.
 * A `config.json` file (representing one import) can contain multiple provenances; but one provenance must not be present in multiple `config.json` files.
-* If you want to version your import configurations, you can place old `config.json` / MCFs / CSVs under the “archives” subdirectory. 
 * When you re-ingest an import, all the observations, timeseries and edges in the same provenance are destroyed and recreated. Therefore, once you have ingested an import, be sure to always include all the same files in the import for all future ingestions.
 
 Let's look at a few illustrative examples representing possible import structures and patterns. The methods for configuring these structures are provided in [Step 5: Write your config.json file(s)](#config).
@@ -190,7 +189,7 @@ The following fields are required (some metadata fields are omitted from the exa
 * `Node`: The DCID of the provenance you are defining.
 * `typeOf`: This must be `dcs:Provenance`.
 * `name`: A human-readable name. For example: `"Current Population Survey (CPS) Monthly Labor Force Statistics"`.
-* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity (e.g. national, state, county, census tract). For example: `"Monthly and annual Consumer Price Index (CPI) datasets across US national, regional, and metropolitan area levels, produced by the U.S. Bureau of Labor Statistics (BLS)."`
+* `description`: A 1–2 sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity (e.g. national, state, county, census tract). For example: `"Monthly and annual Consumer Price Index (CPI) datasets across U.S. national, regional, and metropolitan area levels, produced by the U.S. Bureau of Labor Statistics (BLS)."`
 * `source`: The provider of the data, using its DCID. This may be a source that already exists in base Data Commons, like the WHO in the first example above. If there is no suitable existing source, you need to define one, as described above and then refer to it here.
 * `url`: The public landing page that embeds the data or refers to a downloadable artifact. It must include the prefix, i.e. http(s). For example: `"https://www.bls.gov/cpi/"`.
 * `sourceDataUrl`: The URL of a direct download or API call. It must include the prefix, i.e. http(s). For example: `"https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"`.
@@ -201,7 +200,7 @@ The following fields are required (some metadata fields are omitted from the exa
 You can also include the following optional metadata:
 
 * `descriptionUrl`: Metadata, codebook, or methodology page that describes the data. Recommended.
-* `earliestObservationDate` and/or `latestObservationDate`: This should be in ISO format, i.e. *YYYY*, *YYYY*-*MM*, or *YYYY*-*MM*-*DD*
+* `earliestObservationDate` and/or `latestObservationDate`: This should be in ISO format, i.e. *YYYY*, *YYYY*-*MM*, or *YYYY*-*MM*-*DD*.
 
 ## Step 3: Define nodes in MCF
 
@@ -223,7 +222,6 @@ A `config.json` file specifies the following:
 * The sources and provenances of the data in the CSV files.
 * Column mappings between the CSV column headings and DCIDs.
 
-Here is the general structure of the file:
 
 <pre>
 {
@@ -264,9 +262,7 @@ The fields are as follows:
 
     The pattern must match both CSV and MCF files.
 
-* `provenance`: Required for all input files. It applies to all the observations contained in the matched files.
-
-* `importType`: Specifies whether the CSV files matching the pattern contain observations or entities. (The default is `observations`).
+* `importType`: Specifies whether the CSV files matching the pattern contain observations or entities. (The default is `observations`.)
 
 * `columnMappings`: Required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) 
    * For observations imports, the first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs. The _ENTITY_ is `dcid:observationAbout` or <code>dcid:<var>CUSTOM_OBSERVATION_PROPERTY_NAME</var></code> you have defined in MCF.
@@ -292,7 +288,7 @@ ingestion_base /
     |- smokers.csv
 ```
 
-The config.json file would be as follows:
+The `config.json` file would be as follows:
 
 ```json
 {
@@ -422,9 +418,9 @@ The `config.json` file would look like this:
 ```
 
 {:.no_toc}
-#### Example 5: 1 MCF file, 1 observation + 1 entity CSV files, 1 provenance, single directory {#ex5}
+#### Example 5: 1 MCF file, 1 observation CSV file + 1 entity CSV file, 1 provenance, single directory {#ex5}
 
-If you're importing both entity and CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modeling page](/dcp/data_model.html#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both variables and observations. Let's say the files are organized into the same directory, as follows:
+If you're importing both entity and observation CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modeling page](/dcp/data_model.html#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both entities and observations. Let's say the files are organized into the same directory, as follows:
 
 ```
 ingestion_base /

@@ -107,7 +107,7 @@ To find the DCID for a place using the datacommons.org website:
 
    ![Search bar](/assets/images/dc/concept8.png){: width="400"}
 
-1. In the resulting place page, in the upper-right-hand corner, look at the **Knowedge Graph** link.
+1. In the resulting place page, in the upper-right-hand corner, look at the **Knowledge Graph** link.
    ![Place page](/assets/images/dc/concept8b.png){: width="900"}
 
 To find the DCID for a place using other methods:

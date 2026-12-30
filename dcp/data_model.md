@@ -35,13 +35,13 @@ The _OBSERVATION_ENTITY_ is the level to which your data is aggregated. Most com
 
 These examples only involve a single entity. But there may be up to 3 separate entities that make up a single observation; for example, a source country and destination country; a lender and borrower, a donor and recipient, and so on. These are known as _observation properties_ and are discussed in [Multi-entity variables and observations](#multi).
 
-_VARIABLE_MEASURED_ is the name of a specific metric being reported. The variable consists of a measure (e.g. "median age") on a set of things of a certain type (e.g. "persons") that may satisfy some set of constraints (e.g. "gender is female"). (More about this below.) The variable may be one that already exists in Google Data Commons, or it can be one that you define (see [Statistical variables schema](#vars)).
+_OBSERVATION_VARIABLE_ is the name of a specific metric being reported. The variable consists of a measure (e.g. "median age") on a set of things of a certain type (e.g. "persons") that may satisfy some set of constraints (e.g. "gender is female"). (More about this below.) The variable may be one that already exists in Google Data Commons, or it can be one that you define (see [Statistical variables schema](#vars)).
 
 The _OBSERVATION_UNIT_ is the unit of measurement for the observation, such as USD, percent etc.
 
 The last two are additional optional fields that provide more information about the data collection and methodology. These fields are described in [Observations schema](#obs).
 
-Note that, if you want your observations to be linked to other observations or entities in the graph, the cell contents of all these fields (except for the year and date) must be existing nodes (entities and variables) or edges (properties), represented by DCIDs. Therefore, before you can provide observations, you need to find existing nodes/edges to reuse or define the ones you need.
+Note that, if you want your observations to be linked to other observations or entities in the graph, the cell contents of all these fields (except for the date and value) must be existing nodes (entities and variables) or edges (properties), represented by DCIDs. Therefore, before you can provide observations, you need to find existing nodes/edges to reuse or define the ones you need.
 
 ### Variable-per-row schema
 
@@ -83,12 +83,12 @@ Here's an example of how a set of observations would look:
 | geoId/0667000 | 2023 | Count_School_Private_Elementary | 100 |
 | geoId/0667000 | 2023 | Count_School_Private_Middle | 100 |
 | geoId/0667000 | 2023 | Count_School_Private_Secondary | 50 |
-| geoId/06085 | 2023 | Count_School_Public_Elementary | 400 |
-| geoId/06085 | 2023 | Count_School_Public_Middle | 400 |
-| geoId/06085 | 2023 | Count_School_Public_Secondary | 300 |
-| geoId/06085 | 2023 | Count_School_Private_Elementary | 200 |
-| geoId/06085 | 2023 | Count_School_Private_Middle | 200 |
-| geoId/06085 | 2023 | Count_School_Private_Secondary | 100 |
+| geoId/0668000 | 2023 | Count_School_Public_Elementary | 400 |
+| geoId/0668000 | 2023 | Count_School_Public_Middle | 400 |
+| geoId/0668000 | 2023 | Count_School_Public_Secondary | 300 |
+| geoId/0668000 | 2023 | Count_School_Private_Elementary | 200 |
+| geoId/0668000 | 2023 | Count_School_Private_Middle | 200 |
+| geoId/0668000 | 2023 | Count_School_Private_Secondary | 100 |
 
 Because the measure is a simple count, there is no unit: the unit is the same as the thing being counted, in this case, schools.
 
@@ -289,16 +289,16 @@ Another way of thinking about this is whether the property is "additive"; that i
 
 | Property | Metric | `measuredProperty` or constraint property? |
 |----------|--------|------------------------------------------|
-| income | Average Income of a population | `measuredProperty` |
-| income | Fertility rate of a population | constraint property |
+| income | Average income of a population | `measuredProperty` |
+| income | Fertility rate of a population, by income bracket | constraint property |
 | age | Average age of a population | `measuredProperty` |
-| age | Rate of smoking in a population | constraint property |
+| age | Rate of smoking in a population, by age group | constraint property |
 | weight | Average birth weight of a population | `measuredProperty` |
-| weight | Prevalence of diabetes in a population | constraint property |
+| weight | Prevalence of diabetes in a population, by weight category | constraint property |
 | duration | Average duration of a patient hospital stay | `measuredProperty` |
-| duration | Rate of unplanned hospital stays | constraintProperty |
-| revenue | Annual yearly revenue of a company | `measuredProperty` |
-| revenue | Average annual salary of employees of a company | constraintProperty |
+| duration | Rate of unplanned hospital stays, by stay duration | constraint property |
+| revenue | Annual revenue of a company | `measuredProperty` |
+| revenue | Average annual salary of employees, by company revenue tier | constraint property |
 
 ## Observations schema {#obs}
 
@@ -348,7 +348,7 @@ These columns are always mandatory:
 
 These columns are always optional, and allow you to specify additional per-observation properties:
 
-* [`observationPeriod`](/glossary.html#observation-period): The period of time in which the observations were recorded. This must be in ISO duration format, namely `P[0-9][Y|M|D|h|m|s]`. For example, `P1Y` is 1 year, `P3M` is 3 months, `P3h` is 3 hours.
+* [`observationPeriod`](/glossary.html#observation-period): The period of time in which the observations were recorded. This must be in ISO 8601 duration format, namely `P[0-9]+[Y|M|D]` for date periods or `PT[0-9]+[H|M|S]` for time periods. For example, `P1Y` is 1 year, `P3M` is 3 months, `PT3H` is 3 hours.
 
 * [`measurementMethod`](/glossary.html#measurement-method): The method used to gather the observations. This can be a random string or an existing DCID of [`MeasurementMethodEnum`](https://datacommons.org/browser/MeasurementMethodEnum){: target="_blank"} type; for example, `EDA_Estimate` or `WorldBankEstimate`.
 
@@ -372,7 +372,7 @@ An _entity_ is an instance of an entity type. For example, for `PublicSchool`, G
 
 > **Note:** You should always reuse existing entity types and entities from base Data Commons rather than re-defining them. This way, you get all the properties already defined for those entities and all their linked nodes, and can more easily join with base data if needed. On the other hand, do not  "override" an entity/entity type definition by changing the value of existing fields. If you need to override the values of existing fields, you should create a new entity/entity type, with a new DCID.
 
-In the previous data example, the primary entity of the observations was `Country` and we were able to reuse existing entities. Now let's look at a more complex example where we need to define 3 variables and several new entities. This example concerns yearly [hospital utilization data](https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report){: target="_blank"} provided by the [California Department of Health Care Access and Information](https://hcai.ca.gov/){: target="_blank"}. Here is a small subset of the data:
+In the previous data example, the primary entity of the observations was `Country` and we were able to reuse existing entities. Now let's look at a more complex example where we need to define 4 variables and several new entities. This example concerns yearly [hospital utilization data](https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report){: target="_blank"} provided by the [California Department of Health Care Access and Information](https://hcai.ca.gov/){: target="_blank"}. Here is a small subset of the data:
 
 | facility_no | facility_name | facility_address | facility_city | facility_county | facility_zip | year | total_inpatient_beds | total_inpatient_discharges | total_inpatient_days | total_inpatient_average_length_of_stay |
 |------------|-----------------|-----------------|-----------------|--------------|-----------------|------------|--------|-------------|--------------|---------------|
@@ -418,7 +418,7 @@ description: "A time spent in hospital as an inpatient, longer than one day."
 For entity types, an MCF block definition must include the following fields:
 
 * `Node`: This is the DCID of the entity you are defining. DCIDs can be a maximum of 256 characters long. It must be preceded by the prefix `dcid:`. 
-* `name`: This is the descriptive, human-readable name of the variable.
+* `name`: This is the descriptive, human-readable name of the entity type.
 * `description`: A one-sentence description that provides more context on the entity.
 * `typeOf`: For an entity type, this must be `schema:Class`.
 * `subClassOf`: To link your new entity type to existing types in the knowledge graph, this can be any existing class that can act as a parent. This inserts the entity type into a class hierarchy. You may also define sub-types of types you define, by using this field to indicate the parent class.
@@ -438,7 +438,7 @@ dcid:Hospital,106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard
 dcid:Hospital,106414139,Kaiser Foundation Hospital - Redwood City,1100 Veterans Blvd.,dcid:geoId/0660102,94063,dcid:geoId/06081
 dcid:Hospital,106410806,Kaiser Foundation Hospital - South San Francisco,1200 El Camino Real,dcid:geoId/0673262,94080,dcid:geoId/06081
 dcid:Hospital,106410852,Mills-Peninsula Medical Center,1501 Trousdale Drive,dcid:geoId/0609066,94010,dcid:geoId/06081
-dcid:Hospital,106410782,San Mateo Medical Center,222 West 39Th Avenue,dcid:geoId/0668252,94403,dcid:geoId/06081
+dcid:Hospital,106410782,San Mateo Medical Center,222 West 39th Avenue,dcid:geoId/0668252,94403,dcid:geoId/06081
 dcid:Hospital,106410891,Sequoia Hospital,170 Alameda De Las Pulgas,dcid:geoId/0660102,94062,dcid:geoId/06081
 ...
 ```
@@ -459,20 +459,20 @@ Now we can define the variables:
 
 ```
 Node: dcid:Count_HospitalBeds
-typeOf: schema:StatisticalVariable
+typeOf: dcs:StatisticalVariable
 name: "Total number of inpatient beds utilized in the calendar year"
 populationType: dcid:HospitalBed
 statType: dcs:count
 
 Node: dcid:Count_InpatientDischarges
-typeOf: schema:StatisticalVariable
+typeOf: dcs:StatisticalVariable
 name: "Total number of inpatient discharges"
 description: "Total number of inpatient discharges over the entire year"
 populationType: dcid:HospitalStay
 statType: dcs:count
 
 Node: dcid:Count_Days_Inpatients
-typeOf: schema:StatisticalVariable
+typeOf: dcs:StatisticalVariable
 name: "Total number of days of all inpatients in hospital"
 description: "Total number of days for all inpatient stays over the entire year"
 populationType: dcid:HospitalStay
@@ -480,7 +480,7 @@ measuredProperty: dcid:duration
 statType: dcs:count
 
 Node: dcid:Mean_Duration_HospitalStay_Inpatients
-typeOf: schema:StatisticalVariable
+typeOf: dcs:StatisticalVariable
 name: "Average length of stay of all inpatients in hospital"
 description: "Mean length of stay, in days, of all inpatient stays over the entire year. Calculated as the total number of patient days divided by the number of patient discharges."
 populationType: dcid:HospitalStay
@@ -488,7 +488,7 @@ measuredProperty: dcid:duration
 statType: dcs:meanValue
 ```
 
-Note that if the dataset also included data about outpatients, you would probably want to have a constraint property defined for "patient type", and have different variables for `patientType: outpatient` and `patientType: inpatient`. To define such a property, see [Properties of variables](#propsvars).
+Note that if the dataset also included data about outpatients, you would probably want to have a constraint property defined for "patient type", and have different variables for `patientType: dcid:Outpatient` and `patientType: dcid:Inpatient`. To define such a property, see [Properties of variables](#propsvars).
 
 Just like for geographical entities, you provide observations for these variables in a CSV file. The CSV observations file uses the same variable-per-row format and [column headings](#obs) as places: the indicators have to appear in separate rows and not columns. The only difference from a place-based CSV is that the entity column contains the DCIDs of the entities you have defined in a separate CSV (or MCF) file, instead of places. In our example, the DCIDs are the facility IDs of the hospitals. We also add a unit (days) where it's relevant and the observation period of one year.
 
@@ -496,7 +496,7 @@ Just like for geographical entities, you provide observations for these variable
 hospital_id,year,variable,value,unit,observationPeriod
 106410782,2024,Count_HospitalBeds,448,,P1Y
 106410782,2024,Count_InpatientDischarges,2746,,P1Y
-106410782,2024,Count_Days_Inpatients,112527,,P1Y
+106410782,2024,Count_Days_Inpatients,112527,Day,P1Y
 106410782,2024,Mean_Duration_HospitalStay_Inpatients,41,Day,P1Y
 106410806,2024,Count_HospitalBeds,120,,P1Y
 106410806,2024,Count_InpatientDischarges,6172,,P1Y
@@ -507,7 +507,7 @@ hospital_id,year,variable,value,unit,observationPeriod
 
 ## Properties and enumerations schema {#props}
 
-In addition to defining new entities and entity types, you may also need to define new _properties_. Previously we have seen the use of constraint properties on statistical variables. Properties are defined as attributes of classes; the classes to which they apply is specified by a concept called `domainIncludes`.
+In addition to defining new entities and entity types, you may also need to define new _properties_. Previously we have seen the use of constraint properties on statistical variables. Properties are defined as attributes of classes; the classes to which they apply are specified by a concept called `domainIncludes`.
 
 ### Properties of entities
 
@@ -557,15 +557,15 @@ These are the important fields to note:
 * For the node representing the enum itself, it must be of type `Class` and must be a subclass of `Enumeration`.
 * For the nodes representing the allowed values of the enum, they must be of the type you have defined as the enum. They must also specify a `specializationOf` field, which is akin to the `subClassOf` field for a class/entity type.
 * For the node representing the property, it must be of type `Property` and must specify:
-  * `domainIncludes`, which specify the entity type to which the property can be applied. In this case, it is any entity of `Hospital` type.
-  * `rangeIncludes`, which specify the allowable types of the property. In this case, it is the hospital category enum.
+  * `domainIncludes`, which specifies the entity type to which the property can be applied. In this case, it is any entity of `Hospital` type.
+  * `rangeIncludes`, which specifies the allowable types of the property. In this case, it is the hospital category enum.
 
 Then, you could add the `hospitalCategory` property as a column in your entity definition CSV. For example:
 
 ```
-hospitalId,hospitalName,hospitalAddress,City,zip,County,hospitalCategory
-106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,dcid:geoId/0617918,94015,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
-106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,dcid:geoId/0649446,94038,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
+type,hospitalId,hospitalName,hospitalAddress,City,zip,County,hospitalCategory
+dcid:Hospital,106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,dcid:geoId/0617918,94015,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
+dcid:Hospital,106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,dcid:geoId/0649446,94038,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
 ...
 ```
 
@@ -588,6 +588,7 @@ Node: dcid:PatientTypeEnum
 name: "Patient type enum"
 typeOf: schema:Class
 subClassOf: schema:Enumeration
+description: "Classification of patients based on length of hospital stay"
 
 Node: dcid:Inpatient
 name: "Inpatient"
@@ -608,6 +609,7 @@ Now we can finally define the property that can be used in `constraintProperties
 Node: dcid:patientType
 name: "Patient type"
 typeOf: schema:Property
+description: "Indicates whether a patient is an inpatient or outpatient"
 domainIncludes: dcs:StatisticalVariable,dcs:StatVarObservation
 rangeIncludes: dcid:PatientTypeEnum
 ```
@@ -666,14 +668,16 @@ To define a multi-entity variable, you specify the observation entities as `obse
 Node: dcid:sendingCountry
 typeOf: schema:Property
 name: "Sending country"
-domainIncludes: dcid:StatisticalVariable
-rangeIncludes: dcs:Country
+description: "The country sending diplomatic representation"
+domainIncludes: dcs:StatisticalVariable
+rangeIncludes: schema:Country
 
 Node: dcid:destinationCountry
 typeOf: schema:Property
 name: "Destination country"
-domainIncludes: dcid:StatisticalVariable
-rangeIncludes: dcs:Country
+description: "The country receiving diplomatic representation"
+domainIncludes: dcs:StatisticalVariable
+rangeIncludes: schema:Country
 ```
 
 Now we can define the variable as follows:
@@ -719,7 +723,7 @@ On the other hand, every value of an observation property column must already ex
 {:.no_toc}
 #### observationProperties or constraintProperties?
 
-Similar to question 1, if there is more than one property, do they represent slices of the population being measured, or are they inseparable observation entities? The clearest test is whether the observations can be broken down into additive categories. If they can, likely you should use `constraintProperties`. On the other hand, if it's possible to break them down but not useful for the dataset in question, then you want `observationProperties`. 
+Similar to questions 2 and 3 above, if there is more than one property, do they represent slices of the population being measured, or are they inseparable observation entities? The clearest test is whether the observations can be broken down into additive categories. If they can, likely you should use `constraintProperties`. On the other hand, if it's possible to break them down but not useful for the dataset in question, then you want `observationProperties`. 
 
 {: #naming}
 ## Naming conventions
@@ -747,7 +751,7 @@ Variable names should be no more than 80 characters. (256 characters is a hard l
 
   _`[measurementQualifier]_statType_[measuredProperty]_populationType[_constraintValue1_constraintValue2]`_
 
-  Example: `GrowthRate_Amount_GrossDomesticProduction_`
+  Example: `GrowthRate_Amount_GrossDomesticProduction`
 
 * For a variable with a `measurementQualifier` property, add the value to the prefix. Examples:
   * `Annual_Average_RetailPrice_Electricity`
@@ -781,7 +785,7 @@ To search using the REST APIs:
 To search using the Python APIs:
 
 1. Start your Python interactive environment and [create a client for Google Data Commons](/api/python/v2/index.html).
-1. Call the `Node` method `fetch_all_classes`: see [Get node properties](https://docs.datacommons.org/api/python/v2/node.html#fetch_all_classes) for details. (Tip: Use the `to_dict()` method on the response to get readable output.) 
+1. Call the `Node` method `fetch_all_classes`: see [Get node properties](/api/python/v2/node.html#fetch_all_classes) for details. (Tip: Use the `to_dict()` method on the response to get readable output.) 
 1. If you find a relevant entity type, note the DCID of the entity type of interest. The DCID of entity types is usually a meaningful name, capitalized, such as `Hospital` or `PowerPlant` or `PublicSchool`.
 1. Use the `fetch_property_values` method to find all the instances of the type:
 

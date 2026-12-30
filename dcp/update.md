@@ -16,7 +16,7 @@ include_scripts:
 
 ## Update deployment infrastructure
 
-Whenever you need to make changes to your deployment, including pointing to a new data input folder, changing the tag or name of the web service image, changing environment variables on the web service, you should always do so using Terraform. 
+Whenever you need to make changes to your deployment, including pointing to a new data input folder, changing the tag or name of the Data Commons service image, or changing environment variables on the Data Commons service, you should always do so using Terraform. 
 
 We recommend that you do not use Cloud Console or gcloud to edit your configuration. If you try to run Terraform again, it will override any changes you have made outside of Terraform. Make all changes inside Terraform to ensure your deployment state is synchronized at all times.
 
@@ -30,13 +30,13 @@ To make deployment changes:
 2. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 3. Run `terraform plan` to validate the changes.
 4. Run `terraform apply`.
-5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the web service as well:
+5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the Data Commons service as well:
 
   ```shell
   uvx datacommons-cli admin ingest start --imports ...
   ```
 
-   If you have only made changes affecting the web service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
+   If you have only made changes affecting the Data Commons service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
 
 To deploy several Data Commons Platform instances, in multiple environments (e.g. dev, staging, pre-prod etc.), you should use Terraform Workspaces. See [Manage multiple Terraform deployments](https://docs.datacommons.org/custom_dc/deploy_cloud.html#multiple) for details. (Substitute the Terraform modules directory with your Terraform directory.)
 
@@ -50,7 +50,7 @@ Terraform maintains state across the lifecycle of a deployment. For stateful and
 
     If you want to actually *recreate* any of these resources from scratch, do the following:
 
-    1. Run<code> terraform destroy -target <var>RESOURCE_NAME</var></code>.
+    1. Run <code>terraform destroy -target <var>RESOURCE_NAME</var></code>.
     2. Make any other changes to Terraform variables.
     3. Rerun `terraform apply`.
 
@@ -86,8 +86,7 @@ To migrate your system to the latest version of the platform, follow this proced
 
 1. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 1. Go to your project (instance) directory:
-   <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span>
-   </pre>
+   <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span></pre>
 1. Back up your Terraform variables file:
    ```shell
    cp terraform.tfvars terraform.tfvars.backup

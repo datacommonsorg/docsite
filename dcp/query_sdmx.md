@@ -7,12 +7,12 @@ include_scripts: /assets/js/syntax_highlighting.js
 ---
 
 {:.no_toc}
-# Query data using SDMX
+# Query your data with SDMX
 
 * TOC
 {:toc}
 
-In addition to the [REST](/api/rest/v2/index.html) and [Python](/api/python/v2/index.html) APIs, Data Commons Platform supports a limited version of the [SDMX](https://sdmx.org/){: target="_blank"} (Statistical Data and Metadata eXchange) [version 3.0](https://sdmx.org/wp-content/uploads/SDMx_3-0-0_Major_Changes_FINAL-1_0.pdf){: target="_blank"} standard API GET requests. Currently, the equivalent of the REST Observation API is supported: you can query to discover what data is available for given entities, and to fetch time series data (observations), both single-entity and multi-entity. 
+In addition to the [REST](/api/rest/v2/index.html) and [Python](/api/python/v2/index.html) APIs, Data Commons Platform supports a subset of the [SDMX](https://sdmx.org/){: target="_blank"} (Statistical Data and Metadata eXchange) [version 3.0](https://sdmx.org/wp-content/uploads/SDMx_3-0-0_Major_Changes_FINAL-1_0.pdf){: target="_blank"} standard API GET requests. Currently, the equivalent of the REST Observation API is supported: you can query to discover what data is available for given entities, and to fetch time series data (observations), both single-entity and multi-entity. 
 
 > **Note:** Currently, *only* the SDMX API can be used to query multi-entity observations. You can continue to use REST and Python for single-entity observations.
 
@@ -21,7 +21,7 @@ In addition to the [REST](/api/rest/v2/index.html) and [Python](/api/python/v2/i
 The base URL for SDMX endpoints is:
 
 <pre>
-<var>YOUR_APPLICATION_URL</var>/core/api/sdmx/v3/
+https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/
 </pre>
 
 The currently supported endpoints are:
@@ -34,7 +34,7 @@ The currently supported endpoints are:
 
 ### Common parameters
 
-All endpoints use the following parameters after the endpoint, that represent the standard SDMX parameters `context`, `agencyID`, `resourceID`, `version` and `key`, respectively:
+All endpoints use the following parameters after the endpoint, which represent the standard SDMX parameters `context`, `agencyID`, `resourceID`, `version` and `key`, respectively:
 
 ```
 dataflow/DC/DF_OBS/1.0.0/*
