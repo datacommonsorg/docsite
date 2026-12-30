@@ -49,7 +49,7 @@ Data Commons uses a schema that is called "variable-per-row". This means that ev
 
 
 | CITY | YEAR | SCHOOL_TYPE | SCHOOL_LEVEL | COUNT |
-|------|------|----------------|-------|
+|------|------|-------------|--------------|-------|
 | San Francisco | 2023 | public | elementary | 300 |
 | San Francisco | 2023 | public | middle | 300 |
 | San Francisco | 2023 | public | secondary | 200 |
@@ -98,7 +98,7 @@ Note that all non-numeric column values must be existing DCIDs.
 
 Before a statistical variable can be used in an observation, it must be defined as a node in the Data Commons knowledge graph. Data Commons already has thousands of statistical variables in its knowledge graph; you may be able to simply reuse or extend existing ones. Before creating a new variable, take a look at the [Statistical Variable Explorer](https://datacommons.org/tools/statvar){: target="_blank"} to check if you can use an existing variable to represent the data you are importing. This is important if you want to correctly link your data to data in Google Data Commons. In addition, if you ever plan to contribute your data to datacommons.org, it's very important to reuse variables as much as possible, to avoid creating unnecessary duplication that can lead to misleading query results.
 
-But it's likely you'll need to define new statistical variables. To do so, you define them as new _nodes_ in Metacontent Format (MCF). When you define any node in Data commons, you explicitly assign it a DCID.
+But it's likely you'll need to define new statistical variables. To do so, you define them as new _nodes_ in Metacontent Format (MCF). When you define any node in Data Commons, you explicitly assign it a DCID.
 
 > **Note:** You cannot "override" a variable definition by changing the value of existing fields. If you need to override the values of existing fields, you should create a new variable, with a new DCID.
 
@@ -136,7 +136,7 @@ To make these concepts more concrete, let's look at a real-life example from a W
 
 Before you can model anything, it is often necessary to look more deeply at the metadata that accompanies the data. According to the definition on the web page, this indicator represents:
 
-_Percentage of school-going adolescents of a specified age range who report smoking cigarettes either daily or occasionally. Numerator: Number of school going adolescents of a specified age range who report having smoked cigarettes either daily or occasionally. Denominator: Total number of school-going adolescents of this specified age range.
+_Percentage of school-going adolescents of a specified age range who report smoking cigarettes either daily or occasionally. Numerator: Number of school going adolescents of a specified age range who report having smoked cigarettes either daily or occasionally. Denominator: Total number of school-going adolescents of this specified age range._
 
 Clearly the population type here is "adolescent". (In this dataset, adolescents are defined as being in the age range of 13-17.) The measured property is the "prevalence of smoking". Finally, the stat type is a ratio: the percentage of adolescents who smoke vs. the total adolescent population.
 
@@ -159,14 +159,14 @@ name: "Prevalence of current cigarette smoking among adolescents"
 description: "Percentage of all adolescents who are current cigarette smokers"
 populationType: dcid:Adolescents
 measuredProperty: dcid:Smoking
-statType: dcid:Ratio
+statType: dcs:Ratio
 measurementDenominator: dcid:Count_Person_13To17Years
 
 Node: dcid:Ratio_Smokers_Adolescents_Female
 typeOf: dcs:StatisticalVariable
 name: "Prevalence of current cigarette smoking among adolescents (female)"
 description: "Percentage of adolescents who are current cigarette smokers among all female adolescents"
-populationType: schema:Adolescents
+populationType: dcid:Adolescents
 measuredProperty: dcid:Smoking
 statType: dcs:Ratio
 constraintProperties: dcid:gender
@@ -177,7 +177,7 @@ Node: dcid:Ratio_Smokers_Adolescents_Male
 typeOf: dcs:StatisticalVariable
 name: "Prevalence of current cigarette smoking among adolescents (male)"
 description: "Percentage of adolescents who are current cigarette smokers among all male adolescents"
-populationType: schema:Adolescents
+populationType: dcid:Adolescents
 measuredProperty: dcid:Smoking
 statType: dcs:Ratio
 constraintProperties: dcid:gender
@@ -198,7 +198,7 @@ The following fields are always mandatory:
 
 * `name`: This is the descriptive, human-readable name of the variable. It should be concise and UI/chart-ready.
 
-* `populationType`: This is the type of the thing being measured, and its value must be an existing `Class` or `Enumeration` type. In this example it is `schema:Person`. To get a full list of existing entity types, see the section [Search for existing entities](#search-entities). If the thing you are measuring does not exist in the knowledge graph, you will need to create a new [entity type](#entities) for it.
+* `populationType`: This is the type of the thing being measured, and its value must be an existing `Class` or `Enumeration` type. In this example it is `dcid:Adolescents`. To get a full list of existing entity types, see the section [Search for existing entities](#search-entities). If the thing you are measuring does not exist in the knowledge graph, you will need to create a new [entity type](#entities) for it.
 
 * `statType`: This is the measurement represented by this variable. It could be a count, an average, a rate, a ratio, etc. For historical reasons, stat type properties are dispersed around the graph: you can see some at  <https://datacommons.org/browser/StatisticalVariable>{: target="_blank"} and its older, deprecated counterpart <https://datacommons.org/browser/StatisticalPopulation>{: target="_blank"}, under the **domainIncludes** section of the page. Some stat types are part of various enums, such as [`BinaryOperatorEnum`](https://datacommons.org/browser/BinaryOperatorEnum){: target="_blank"}.
 
@@ -208,15 +208,15 @@ The following fields are sometimes required, depending on the stat type:
 
 * `measuredProperty`: This is a property of the thing being measured. It must be defined as a `schema:Property` of the `populationType` you have specified. In this example, it is the prevalence of smoking. The node [`Smoking`](https://datacommons.org/browser/Smoking){: target="_blank"} is a member of the [`HealthBehaviorEnum`](https://datacommons.org/browser/HealthBehaviorEnum){: target="_blank"}, which is a property of `Person`. 
   
-  To view the list of properties for a given `populationType`, you can do do either of the following:
+  To view the list of properties for a given `populationType`, you can do either of the following:
 
   * Go to <code>https://datacommons.org/browser/<var>POPULATION_TYPE</var></code>, e.g. <https://datacommons.org/browser/Person>{: target="_blank"} and scroll to the **domainIncludes** section of the page. For example:
 
-    ![domain incudes](/assets/images/custom_dc/customdc_screenshot9.png){: width="800"}
+    ![domainIncludes](/assets/images/custom_dc/customdc_screenshot9.png){: width="800"}
 
-  * Use the [Node API](/api/rest/v2/node.html#wildcard), filtering on `domainIncludes` incoming arcs: <code>https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=<var>POPULATION_TYPE</var>&property=%3C-domainIncludes</code>. For example, do view all the properties for population type `Person`, do <https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=Person&property=%3C-domainIncludes>{: target="_blank"}.
+  * Use the [Node API](/api/rest/v2/node.html#wildcard), filtering on `domainIncludes` incoming arcs: <code>https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=<var>POPULATION_TYPE</var>&property=%3C-domainIncludes</code>. For example, to view all the properties for population type `Person`, go to <https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=Person&property=%3C-domainIncludes>{: target="_blank"}.
 
-  If there is no `measuredProperty` omit it. For example, `Count_Person` has no property being measured; it is just a count of the population. Generally, any variable with `a statType` of `count` doesn't have a `measuredProperty`.
+  If there is no `measuredProperty` omit it. For example, `Count_Person` has no property being measured; it is just a count of the population. Generally, any variable with a `statType` of `count` doesn't have a `measuredProperty`.
 
 * `measurementDenominator`: For variables with a `statType` of `ratio`, this is required. It refers to another statistical variable DCID. For example, for per-capita, the `measurementDenominator` is `Count_Person`. In the examples above, it is a variable that provides the base population that is measured against.
 
@@ -241,12 +241,12 @@ Additionally, you can specify any number of property-value pairs representing th
 
 You can look up existing properties as described in [Search for existing properties](#search-properties). If you don't find an existing property that suits your use case, you'll need to define one, as described in [Properties of variables](#propsvars).
 
-### Key modelling decisions for variables
+### Key modeling decisions for variables
 
-When you're modelling new variables, determining the population type, measured property, and so on, can be a grey area with many possible approaches. The following are suggestions for questions to ask during the modelling process.
+When you're modeling new variables, determining the population type, measured property, and so on, can be a grey area with many possible approaches. The following are suggestions for questions to ask during the modeling process.
 
 {:.no_toc}
-##### 1. What is the population type?
+#### 1. What is the population type?
 
 In the case of variables that count things, the population is usually easy to identify, for example, `Person`.  In other cases, the level of aggregation is not obvious, especially when the thing being measured is an abstract, macro-level, uncountable entity such as "government" or  "economy activity" or "ocean". Actual examples of such measurements are: gross domestic product, rainfall, debt, harvested area of land. In these cases, we recommend that you use the observed entity as the `populationType`, typically a place type. Here are some examples:
 
@@ -262,13 +262,13 @@ In the case of variables that count things, the population is usually easy to id
 Other examples include measurements of actual places, such as land area, ocean depth, air quality, etc.
 
 {:.no_toc}
-##### 2. `constraintProperties` or separate `populationType`?
+#### 2. `constraintProperties` or separate `populationType`?
 
 Constraint properties represent subsets of the population, or slices, broken down by different characteristics. Each slice, when added together, constitutes a total. For example, for a `Person` population, it could be various demographic attributes such as age, sex, race, language. For a `Patient` population it could be type of illness/injury, type of treatment/intervention, inpatient/outpatient, type of treating facility, etc. 
 
-As soon as there is more than one value possible for a given slice, and adding the slices together constitutes a total, it should be a constraint ptoperty. Here are some examples:
+As soon as there is more than one value possible for a given slice, and adding the slices together constitutes a total, it should be a constraint property. Here are some examples:
 
-| `populationType` | `measuredProperty` | constraint property | `possible values |
+| `populationType` | `measuredProperty` | constraint property | possible values |
 |------------------|--------------------|-----------------------|-------------------|
 | `Person` | n/a | `sex` | `Male`, `Female` |
 | place type | `electricityGeneration` | `energySource` | `Solar`, `Wind`, `Coal`, `Hydro` |
@@ -281,9 +281,9 @@ But what if the dataset only reports on a single value of a slice? In the exampl
 If you think it will never include another slice, then you may wish to keep things simple and just treat the slice as a (more specific) `populationType`. Revisiting the examples in the table above, if the dataset only reported on one value of the property, you could conceivably just define the following as population types and not use any constraint properties: `Women`, `SolarEnergy`, `Farmland`, `PrivateSector`, `GovernmentDebt`.
 
 {:.no_toc}
-##### 3. `measuredProperty` or `constraintProperties`?
+#### 3. `measuredProperty` or `constraintProperties`?
 
-If you're not sure whether a property should be a `measuredProperty` or a constraint property, use this rule of thumb: `measuredProperty` is the key attribute that's being applied to all members population being measured, while constraint properties are ways of slicing or breaking down the data into segments.  For example, if you were measuring the average age of a population, "age" would be a `measuredProperty` because it is the main metric being reported. But for a metric that counts the number of smokers in a population, it's the smoking behavior that is the key metric; the age of the members of the population is a secondary dimensions and hence a constraint property.
+If you're not sure whether a property should be a `measuredProperty` or a constraint property, use this rule of thumb: `measuredProperty` is the key attribute that's being applied to all members of the population being measured, while constraint properties are ways of slicing or breaking down the data into segments.  For example, if you were measuring the average age of a population, "age" would be a `measuredProperty` because it is the main metric being reported. But for a metric that counts the number of smokers in a population, it's the smoking behavior that is the key metric; the age of the members of the population is a secondary dimension and hence a constraint property.
 
 Another way of thinking about this is whether the property is "additive"; that is, if you sum all the values of the rows represented by constraint properties, it should result in a total for the population. A measured property applies generally to the total population and is not additive. Here are some examples:
 
@@ -338,7 +338,7 @@ These columns are always mandatory:
 
 * _OBSERVATION_DATE_  (`observationDate`): The date of the observation. This should be in the format _YYYY_, _YYYY_-_MM_, or _YYYY_-_MM_-_DD_.
 
-* _OBSERVATION_VALUE_ (`observationValue`): See [Observation values](#observation-values) for valid values of this column.
+* _OBSERVATION_VALUE_ (`value`): See [Observation values](#observation-values) for valid values of this column.
 
 ### Stat type-specific required columns
 
@@ -362,13 +362,13 @@ Here are the rules for observation values:
 
 ## Entity types and entities schema {#entities}
 
-When you define new variables, you may also need to define new non-entities or possibly entity types. There are various reasons to create new entities or entity types:
+When you define new variables, you may also need to define new non-geographical entities or possibly entity types. There are various reasons to create new entities or entity types:
 * Your data is aggregated for something else besides a geographical entity. This is the target of the `observationAbout` field in an observation. Examples of non-geographical entity types are `Hospital`, `PublicSchool`, `Company`, `BusStation`, `Campground`, `Library` etc.
 * You are measuring a population (i.e. the `populationType` of a variable) that doesn't already exist in Data Commons. Examples could be hospital beds, consumer commodities, Olympic medals, oceans, etc.
 
 An _entity type_ is a high-level concept, and is always represented as a [`Class`](https://datacommons.org/browser/Class){: target="_blank"} type. Schema.org and Data Commons define entity types for just about everything in the world; it's not that common that you would need to create a new entity type, unless you are working in a highly specialized domain. New entity types are defined in an MCF file. It may be the same file in which you define variables, or it can be a separate one.
 
-An _entity_ is an instance of an entity type. For example, for `PublicSchool`, Google Data Commons has many U.S. schools in its knowledge graph, such as [`nces/010162001665`](https://datacommons.org/browser/nces/010162001665){: target="_blank"} (Adams Elementary School) or [`nces/010039000201`](https://datacommons.org/browser/nces/010039000201){: target="_blank"} (Wylam Elementary School). However, for other entity types, there are few, if any entity instances. For example, Data Commons has `Hospital` as a type, but no actual hospitals. There about 100 instances of `Company`, but you may want data for other companies besides those. New entities can be defined in either MCF or CSV files. If you have thousands of new entities, you will likely find it much easier to manage their definitions in a CSV file.
+An _entity_ is an instance of an entity type. For example, for `PublicSchool`, Google Data Commons has many U.S. schools in its knowledge graph, such as [`nces/010162001665`](https://datacommons.org/browser/nces/010162001665){: target="_blank"} (Adams Elementary School) or [`nces/010039000201`](https://datacommons.org/browser/nces/010039000201){: target="_blank"} (Wylam Elementary School). However, for other entity types, there are few, if any entity instances. For example, Data Commons has `Hospital` as a type, but no actual hospitals. There are about 100 instances of `Company`, but you may want data for other companies besides those. New entities can be defined in either MCF or CSV files. If you have thousands of new entities, you will likely find it much easier to manage their definitions in a CSV file.
 
 > **Note:** You should always reuse existing entity types and entities from base Data Commons rather than re-defining them. This way, you get all the properties already defined for those entities and all their linked nodes, and can more easily join with base data if needed. On the other hand, do not  "override" an entity/entity type definition by changing the value of existing fields. If you need to override the values of existing fields, you should create a new entity/entity type, with a new DCID.
 
@@ -379,7 +379,7 @@ In the previous data example, the primary entity of the observations was `Countr
 | 106410782 | San Mateo Medical Center | 222 West 39th Avenue | San Mateo | San Mateo | 94403 | 2024 | 448 | 2746 | 112527 | 41.0 |
 | 106410806 | Kaiser Foundation Hospital - South San Francisco | 1200 El Camino Real | South San Francisco | San Mateo | 94080 | 2024 | 120 | 6172 | 26154 | 4.2 |
 | 106410817 | AHMC Seton Medical Center | 1900 Sullivan Avenue | Daly City | San Mateo | 94015 | 2024 | 256 | 5897 | 23027 | 3.9 |
-| 106410828 | AHMC Seton Medical Center Coastside | 600 Marine Boulevard | Moss Beach | San Mateo | 94038 | 01/14/2024 | 121 |
+| 106410828 | AHMC Seton Medical Center Coastside | 600 Marine Boulevard | Moss Beach | San Mateo | 94038 | 2024 | 121 | | | |
 | 106410852 | Mills-Peninsula Medical Center | 1501 Trousdale Drive | Burlingame | San Mateo | 94010 | 2024 | 301 | 14208 | 64553 | 4.5 |
 | 106410891 | Sequoia Hospital | 170 Alameda De Las Pulgas | Redwood City | San Mateo | 94062 | 2024 | 184 | 4390 | 16762 | 3.8 |
 | 106414139 | Kaiser Foundation Hospital - Redwood City | 1100 Veterans Blvd. | Redwood City | San Mateo | 94063 | 2024 | 153 | 7658 | 25379 | 3.3 |
@@ -564,8 +564,8 @@ Then, you could add the `hospitalCategory` property as a column in your entity d
 
 ```
 hospitalId,hospitalName,hospitalAddress,City,zip,County,hospitalCategory
-106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,geoId/0617918,94015,geoId/06081,GeneralAcuteCare
-106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,geoId/0649446,94038,geoId/06081,GeneralAcuteCare
+106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,dcid:geoId/0617918,94015,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
+106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,dcid:geoId/0649446,94038,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
 ...
 ```
 
@@ -615,23 +615,23 @@ rangeIncludes: dcid:PatientTypeEnum
 Now a variable can include the following:
 ```
 Node: dcid:MyVariable
-typeOf: StatisticalVariable
+typeOf: dcs:StatisticalVariable
 ...
 constraintProperties: dcid:patientType
-patientType:Inpatient
+patientType: dcid:Inpatient
 ```
 
-For another example of defining a new property and enum values that are used as `constraintProperties` in variables, see the [CMS_hospital_data](https://github.com/datacommonsorg/datacommons/tree/main/samples/CMS_hospital_data){: target="_blank"} sample in the Data Commons Github repo.
+For another example of defining a new property and enum values that are used as `constraintProperties` in variables, see the [CMS_hospital_data](https://github.com/datacommonsorg/datacommons/tree/main/samples/CMS_hospital_data){: target="_blank"} sample in the Data Commons GitHub repo.
 
 
-### Key modelling decisions for properties
+### Key modeling decisions for properties
 
 {:.no_toc}
 #### New class or enum value? 
 
 This decision is similar to the decision regarding `constraintProperties`/`populationType` for variables. The decision essentially boils down to two considerations:
 * Whether a given property only has a single value or can have multiple values. For example, if you are only ever studying inpatient hospitals and will never have data about outpatients, it's probably sufficient to just declare an `Inpatient` class.
-* If the property can have multiple values, whether those values will ever be used in comparison or aggregation. For example, perhaps your dataset includes data about both inpatients and outpatients. However, if the indicators for both types of patients entirely separate and there is no possibility of ever aggregating observations, then it is again simpler to just declare `Inpatient` and `Outpatient` classes. If, on the other hand, you have an indicator that breaks down the data into inpatient and outpatient segments, then you will want to create a "patient type" enum. 
+* If the property can have multiple values, whether those values will ever be used in comparison or aggregation. For example, perhaps your dataset includes data about both inpatients and outpatients. However, if the indicators for both types of patients are entirely separate and there is no possibility of ever aggregating observations, then it is again simpler to just declare `Inpatient` and `Outpatient` classes. If, on the other hand, you have an indicator that breaks down the data into inpatient and outpatient segments, then you will want to create a "patient type" enum. 
 
 ## Multi-entity variables and observations schema {#multi}
 
@@ -714,7 +714,7 @@ On the other hand, every value of an observation property column must already ex
 
 > **Note:** The observation properties are required to be present in all observations using this variable. If there are observations (rows) missing values for any observation property, your data may be corrupted. Do not include observations that don't provide values for all required properties in a given CSV file. Instead, create a separate variable with the columns that are present, and provide the observations in a separate CSV file.
 
-### Key modelling decisions
+### Key modeling decisions
 
 {:.no_toc}
 #### observationProperties or constraintProperties?
@@ -770,11 +770,11 @@ To search using the REST APIs:
 1. If you find a relevant entity type, note the DCID of the entity type of interest. The DCID of entity types is usually a meaningful name, capitalized, such as `Hospital` or `PowerPlant` or `PublicSchool`.
 1. Use the Node API through your browser to look up all incoming arcs by the `typeOf` property:
 
-    <pre>https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=<var>ENTITY_TYPE</var>&property=<-typeOf</pre>
+    <pre>https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=<var>ENTITY_TYPE</var>&property=%3C-typeOf</pre>
     _ENTITY_TYPE_ is the DCID you've obtained in the previous step, such as `Hospital` or `PublicSchool`. For example:
 
     ```
-    https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=PublicSchool&property=<-typeOf
+    https://api.datacommons.org/v2/node?key=AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI&nodes=PublicSchool&property=%3C-typeOf
     ```
 1. If your entity is listed, note its DCID.
 

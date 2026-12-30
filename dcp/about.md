@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Build your own Data Commons
+title: About Data Commons Platform
 nav_exclude: true
 noindex: true
 ---
@@ -41,7 +41,7 @@ For the following use cases, you don't need your own Data Commons:
 | Model Context Protocol (MCP) server | yes | yes |
 | REST APIs                                                   |  yes | yes |
 | Python and Pandas API wrappers                               |  yes  | yes |
-| SDMX APIs        | yes |
+| SDMX APIs        | yes | yes |
 | Interactive tools (Exploration tools, Statistical Variable Explorer, etc.) |  yes  |   no    |
 | Access controls | n/a | yes, using any supported Cloud Run mechanisms<sup>1</sup> |
 | Fine-grained data access controls<sup>2</sup> |  no | no | 
@@ -73,7 +73,7 @@ The core Data Commons Platform consists of the following Google Cloud Platform s
 
 ## Requirements and cost
 
-You will need a [GCP](http://console.cloud.google.com) billing account and project.
+You will need a [GCP](https://console.cloud.google.com){: target="_blank"} billing account and project.
 
 > **Note:** Data Commons does not support local development.
 
