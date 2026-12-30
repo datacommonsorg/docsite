@@ -37,7 +37,7 @@ These examples only involve a single entity. But there may be up to 3 separate e
 
 _OBSERVATION_VARIABLE_ is the name of a specific metric being reported. The variable consists of a measure (e.g. "median age") on a set of things of a certain type (e.g. "persons") that may satisfy some set of constraints (e.g. "gender is female"). (More about this below.) The variable may be one that already exists in Google Data Commons, or it can be one that you define (see [Statistical variables schema](#vars)).
 
-The _OBSERVATION_UNIT_ is the unit of measurement for the observation, such as USD, percent etc.
+The _OBSERVATION_UNIT_ is the unit of measurement for the observation, such as USD, percent, etc.
 
 The last two are additional optional fields that provide more information about the data collection and methodology. These fields are described in [Observations schema](#obs).
 
@@ -63,7 +63,7 @@ Data Commons uses a schema that is called "variable-per-row". This means that ev
 | San Jose | 2023 | private | middle | 200 |
 | San Jose | 2023 | private | secondary | 100 |
 
-The measure here is a simple count; the set of things is "schools"; and the constraints are the type and levels of the schools, namely "public" and "private"; and "elementary", "middle" and "secondary". In Data Commons, all of these things are encoded as separate variables, with different constraint values. The _properties_ of school type and school level may already be defined in the Data Commons knowledge graph or you may need to define them. In a set of observations, for each school type and level, you would define separate "count" variables to represent each combination. (But see [Multi-entity variables schema](#multi) for an alternative.)
+The measure here is a simple count; the set of things is "schools"; and the constraints are the type and levels of the schools, namely "public" and "private"; and "elementary", "middle" and "secondary". In Data Commons, all of these things are encoded as separate variables, with different constraint values. The _properties_ of school type and school level may already be defined in the Data Commons knowledge graph or you may need to define them. In a set of observations, for each school type and level, you would define separate "count" variables to represent each combination. (But see [Multi-entity variables and observations schema](#multi) for an alternative.)
 
 In our example, you would actually need 6 different variables:
 * `Count_School_Public_Elementary`
@@ -105,7 +105,7 @@ But it's likely you'll need to define new statistical variables. To do so, you d
 The most important concepts that pertain to statistical variables are:
 
 * The `populationType`. This is who or what is being measured. It is often `Person` or a subclass of `Person`. But it could be a non-human population such as "commodity" or "establishment" or "event". 
-* The `measuredProperty`. This is the attribute of the population that is being measured. For a `Person` population, it could be average age, education level, income etc. For a non-person population, it could be something like "revenue", "funding", "temperature", etc. Note that for pure counts of the population, there is no measured property.
+* The `measuredProperty`. This is the attribute of the population that is being measured. For a `Person` population, it could be average age, education level, income, etc. For a non-person population, it could be something like "revenue", "funding", "temperature", etc. Note that for pure counts of the population, there is no measured property.
 * The `statType`. This is the mathematical aggregation operation that the variable represents. In many cases it is simply a `count`. If it is a ratio, the denominator must be represented by another existing variable.
 * The `constraintProperties`, if relevant. These are the aforementioned dimensions by which observational data may be broken down. If constraint properties are present, then values for each property must also be specified in the variable definition.
 
@@ -192,7 +192,7 @@ The following fields are always mandatory:
 
 * `Node`: This is the DCID of the entity you are defining. DCIDs can be a maximum of 256 characters long. It must be preceded by the prefix `dcid:`. 
 
-   > Note: If you plan to contribute your data to Google Data Commons, DCIDs should follow the [DCID naming conventions](#naming).
+   > **Note:** If you plan to contribute your data to Google Data Commons, DCIDs should follow the [DCID naming conventions](#naming).
 
 * `typeOf`: In the case of a statistical variable, this is always `dcs:StatisticalVariable`.
 
@@ -200,7 +200,7 @@ The following fields are always mandatory:
 
 * `populationType`: This is the type of the thing being measured, and its value must be an existing `Class` or `Enumeration` type. In this example it is `dcid:Adolescents`. To get a full list of existing entity types, see the section [Search for existing entities](#search-entities). If the thing you are measuring does not exist in the knowledge graph, you will need to create a new [entity type](#entities) for it.
 
-* `statType`: This is the measurement represented by this variable. It could be a count, an average, a rate, a ratio, etc. For historical reasons, stat type properties are dispersed around the graph: you can see some at  <https://datacommons.org/browser/StatisticalVariable>{: target="_blank"} and its older, deprecated counterpart <https://datacommons.org/browser/StatisticalPopulation>{: target="_blank"}, under the **domainIncludes** section of the page. Some stat types are part of various enums, such as [`BinaryOperatorEnum`](https://datacommons.org/browser/BinaryOperatorEnum){: target="_blank"}.
+* `statType`: This is the measurement represented by this variable. It could be a count, an average, a rate, a ratio, etc. For historical reasons, stat type properties are dispersed around the graph: you can see some at <https://datacommons.org/browser/StatisticalVariable>{: target="_blank"} and its older, deprecated counterpart <https://datacommons.org/browser/StatisticalPopulation>{: target="_blank"}, under the **domainIncludes** section of the page. Some stat types are part of various enums, such as [`BinaryOperatorEnum`](https://datacommons.org/browser/BinaryOperatorEnum){: target="_blank"}.
 
 ### Stat type-specific required fields
 
@@ -229,11 +229,11 @@ The following fields are always optional:
 * `description`: A more detailed textual description of the variable. Although this is optional, it is highly recommended, as the description is used to generate embeddings for natural-language search.
 
 * `measurementQualifier`: This is used to qualify the measurement in a more specific way, to express aspects such as temporal adjustments, aggregation periods, financial specifications, and so on. The value should be a member of an enumeration, such as:
-  * Members of the [`StatAccumulationPeriodEnum`](https://datacommons.org/browser/StatAccumulationPeriodEnum){: target="_blank"} type: `dcid:Weekly`, `dcid:Monthly`, and `dcid:Annual`
+  * Members of the [`StatAccumulationPeriodEnum`](https://datacommons.org/browser/StatAccumulationPeriodEnum){: target="_blank"} type: `dcid:Weekly`, `dcid:Monthly`, and `dcid:Annual`.
   * Members of the [`CurrencyUnitStandardizationEnum`](https://datacommons.org/browser/CurrencyUnitStandardizationEnum){: target="_blank"} type: `dcid:LocalCurrency`, `dcid:StandardizedCurrency`.
   * Members of the [`EconomicMetricEnum`](https://datacommons.org/browser/EconomicMetricEnum){: target="_blank"} type: `dcid:Nominal`, `dcid:Gross`, `dcid:RealValue`, etc.
 
-  Note: Don't use this field for additional constraints that should be specified as `constraintProperties`.
+  > **Note:** Don't use this field for additional constraints that should be specified as `constraintProperties`.
 
 ### Constraint properties
 
@@ -248,7 +248,7 @@ When you're modeling new variables, determining the population type, measured pr
 {:.no_toc}
 #### 1. What is the population type?
 
-In the case of variables that count things, the population is usually easy to identify, for example, `Person`.  In other cases, the level of aggregation is not obvious, especially when the thing being measured is an abstract, macro-level, uncountable entity such as "government" or  "economy activity" or "ocean". Actual examples of such measurements are: gross domestic product, rainfall, debt, harvested area of land. In these cases, we recommend that you use the observed entity as the `populationType`, typically a place type. Here are some examples:
+In the case of variables that count things, the population is usually easy to identify, for example, `Person`. In other cases, the level of aggregation is not obvious, especially when the thing being measured is an abstract, macro-level, uncountable entity such as "government" or "economic activity" or "ocean". Actual examples of such measurements are: gross domestic product, rainfall, debt, harvested area of land. In these cases, we recommend that you use the observed entity as the `populationType`, typically a place type. Here are some examples:
 
 
 | Metric | `populationType` |
@@ -270,7 +270,7 @@ As soon as there is more than one value possible for a given slice, and adding t
 
 | `populationType` | `measuredProperty` | constraint property | possible values |
 |------------------|--------------------|-----------------------|-------------------|
-| `Person` | n/a | `sex` | `Male`, `Female` |
+| `Person` | n/a | `gender` | `Male`, `Female` |
 | place type | `electricityGeneration` | `energySource` | `Solar`, `Wind`, `Coal`, `Hydro` |
 | place type | `landArea` | `landUse` | `Farm`, `Forest`, `Urban` |
 | place type | `revenue` | `sector` | `Private`, `Public` |
@@ -283,7 +283,7 @@ If you think it will never include another slice, then you may wish to keep thin
 {:.no_toc}
 #### 3. `measuredProperty` or `constraintProperties`?
 
-If you're not sure whether a property should be a `measuredProperty` or a constraint property, use this rule of thumb: `measuredProperty` is the key attribute that's being applied to all members of the population being measured, while constraint properties are ways of slicing or breaking down the data into segments.  For example, if you were measuring the average age of a population, "age" would be a `measuredProperty` because it is the main metric being reported. But for a metric that counts the number of smokers in a population, it's the smoking behavior that is the key metric; the age of the members of the population is a secondary dimension and hence a constraint property.
+If you're not sure whether a property should be a `measuredProperty` or a constraint property, use this rule of thumb: `measuredProperty` is the key attribute that's being applied to all members of the population being measured, while constraint properties are ways of slicing or breaking down the data into segments. For example, if you were measuring the average age of a population, "age" would be a `measuredProperty` because it is the main metric being reported. But for a metric that counts the number of smokers in a population, it's the smoking behavior that is the key metric; the age of the members of the population is a secondary dimension and hence a constraint property.
 
 Another way of thinking about this is whether the property is "additive"; that is, if you sum all the values of the rows represented by constraint properties, it should result in a total for the population. A measured property applies generally to the total population and is not additive. Here are some examples:
 
@@ -350,7 +350,7 @@ These columns are always optional, and allow you to specify additional per-obser
 
 * [`observationPeriod`](/glossary.html#observation-period): The period of time in which the observations were recorded. This must be in ISO 8601 duration format, namely `P[0-9]+[Y|M|D]` for date periods or `PT[0-9]+[H|M|S]` for time periods. For example, `P1Y` is 1 year, `P3M` is 3 months, `PT3H` is 3 hours.
 
-* [`measurementMethod`](/glossary.html#measurement-method): The method used to gather the observations. This can be a random string or an existing DCID of [`MeasurementMethodEnum`](https://datacommons.org/browser/MeasurementMethodEnum){: target="_blank"} type; for example, `EDA_Estimate` or `WorldBankEstimate`.
+* [`measurementMethod`](/glossary.html#measurement-method): The method used to gather the observations. This can be an arbitrary string or an existing DCID of [`MeasurementMethodEnum`](https://datacommons.org/browser/MeasurementMethodEnum){: target="_blank"} type; for example, `EDA_Estimate` or `WorldBankEstimate`.
 
 ### Observation values
 
@@ -363,14 +363,14 @@ Here are the rules for observation values:
 ## Entity types and entities schema {#entities}
 
 When you define new variables, you may also need to define new non-geographical entities or possibly entity types. There are various reasons to create new entities or entity types:
-* Your data is aggregated for something else besides a geographical entity. This is the target of the `observationAbout` field in an observation. Examples of non-geographical entity types are `Hospital`, `PublicSchool`, `Company`, `BusStation`, `Campground`, `Library` etc.
+* Your data is aggregated for something else besides a geographical entity. This is the target of the `observationAbout` field in an observation. Examples of non-geographical entity types are `Hospital`, `PublicSchool`, `Company`, `BusStation`, `Campground`, `Library`, etc.
 * You are measuring a population (i.e. the `populationType` of a variable) that doesn't already exist in Data Commons. Examples could be hospital beds, consumer commodities, Olympic medals, oceans, etc.
 
 An _entity type_ is a high-level concept, and is always represented as a [`Class`](https://datacommons.org/browser/Class){: target="_blank"} type. Schema.org and Data Commons define entity types for just about everything in the world; it's not that common that you would need to create a new entity type, unless you are working in a highly specialized domain. New entity types are defined in an MCF file. It may be the same file in which you define variables, or it can be a separate one.
 
 An _entity_ is an instance of an entity type. For example, for `PublicSchool`, Google Data Commons has many U.S. schools in its knowledge graph, such as [`nces/010162001665`](https://datacommons.org/browser/nces/010162001665){: target="_blank"} (Adams Elementary School) or [`nces/010039000201`](https://datacommons.org/browser/nces/010039000201){: target="_blank"} (Wylam Elementary School). However, for other entity types, there are few, if any entity instances. For example, Data Commons has `Hospital` as a type, but no actual hospitals. There are about 100 instances of `Company`, but you may want data for other companies besides those. New entities can be defined in either MCF or CSV files. If you have thousands of new entities, you will likely find it much easier to manage their definitions in a CSV file.
 
-> **Note:** You should always reuse existing entity types and entities from base Data Commons rather than re-defining them. This way, you get all the properties already defined for those entities and all their linked nodes, and can more easily join with base data if needed. On the other hand, do not  "override" an entity/entity type definition by changing the value of existing fields. If you need to override the values of existing fields, you should create a new entity/entity type, with a new DCID.
+> **Note:** You should always reuse existing entity types and entities from base Data Commons rather than re-defining them. This way, you get all the properties already defined for those entities and all their linked nodes, and can more easily join with base data if needed. On the other hand, do not "override" an entity/entity type definition by changing the value of existing fields. If you need to override the values of existing fields, you should create a new entity/entity type, with a new DCID.
 
 In the previous data example, the primary entity of the observations was `Country` and we were able to reuse existing entities. Now let's look at a more complex example where we need to define 4 variables and several new entities. This example concerns yearly [hospital utilization data](https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report){: target="_blank"} provided by the [California Department of Health Care Access and Information](https://hcai.ca.gov/){: target="_blank"}. Here is a small subset of the data:
 
@@ -432,7 +432,7 @@ Continuing our example of hospitals in California, although Google Data Commons 
 In the source data, the entities and observations are provided in the same CSV file. But in Data Commons, we need to separate them. Here's how an entities CSV file might look. The `hospitalId` is a number that uniquely identifies California hospitals, which we can use as the DCIDs. 
 
 ```csv
-type,hospitalId,hospitalName,hospitalAddress,City,zip,County
+type,hospitalId,hospitalName,hospitalAddress,city,zip,county
 dcid:Hospital,106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,dcid:geoId/0617918,94015,dcid:geoId/06081
 dcid:Hospital,106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,dcid:geoId/0649446,94038,dcid:geoId/06081
 dcid:Hospital,106414139,Kaiser Foundation Hospital - Redwood City,1100 Veterans Blvd.,dcid:geoId/0660102,94063,dcid:geoId/06081
@@ -562,7 +562,7 @@ These are the important fields to note:
 
 Then, you could add the `hospitalCategory` property as a column in your entity definition CSV. For example:
 
-```
+```csv
 type,hospitalId,hospitalName,hospitalAddress,City,zip,County,hospitalCategory
 dcid:Hospital,106410817,AHMC Seton Medical Center,1900 Sullivan Avenue,dcid:geoId/0617918,94015,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
 dcid:Hospital,106410828,AHMC Seton Medical Center Coastside,600 Marine Boulevard,dcid:geoId/0649446,94038,dcid:geoId/06081,dcid:GeneralAcuteCareHospital
@@ -639,9 +639,9 @@ This decision is similar to the decision regarding `constraintProperties`/`popul
 
 Multi-entity observations allow you to specify up to 3 different entity types in a single observation. This is specifically for the case in which observations inherently involve reciprocal relationships, where it doesn't make sense to break down the data by entity. A concrete common example is data involving two or more countries, such as a source and destination country. Other examples might include lenders and borrowers; buyers and sellers; awarders and awardees. In many scenarios involving these bilateral relationships, the second entity is not like a constraint property because it doesn't represent a slice of the total data. That is, the observations are indivisible.
 
-> **Tip**: Although this is not the primary use case for multi-entity variables, you may also use them in the case that constraint properties have a high cardinality of possible values and would result in an explosion of hundreds of statistical variables. 
+> **Tip:** Although this is not the primary use case for multi-entity variables, you may also use them in the case that constraint properties have a high cardinality of possible values and would result in an explosion of hundreds of statistical variables. 
 
-Here is an example that illustrates this scenario. The [University of Denver Pardee Institute's Diplometrics dataset](https://korbel.du.edu/pardee/diplomatic-representation/){: target="_blank"} categorizes the level of diplomatic relationships between countries. The dataset defines an index based on two measures, an embassy code that defines the bureaucratic presence, and a "focus" code which describes the level of focus dedicated to the mission. The index consists of 6 discrete values between 0 and 1. (The details are available at <https://dataverse.harvard.edu/file.xhtml?fileId=10756861&version=3.0>.) Clearly there are no additive or aggregatable values in this dataset. Here is a small subset of the data.
+Here is an example that illustrates this scenario. The [University of Denver Pardee Institute's Diplometrics dataset](https://korbel.du.edu/pardee/diplomatic-representation/){: target="_blank"} categorizes the level of diplomatic relationships between countries. The dataset defines an index based on two measures, an embassy code that defines the bureaucratic presence, and a "focus" code which describes the level of focus dedicated to the mission. The index consists of 6 discrete values between 0 and 1. (The details are available at <https://dataverse.harvard.edu/file.xhtml?fileId=10756861&version=3.0>{: target="_blank"}.) Clearly there are no additive or aggregatable values in this dataset. Here is a small subset of the data.
 
 | SendingCountry | DestinationCountry | Year | LevelOfRepresentation |
 |-----------------------|---------------------------|--------|---------------------------------|
@@ -694,7 +694,7 @@ observationProperties: dcid:destinationCountry, dcid:sendingCountry
 
 Finally, for multiple-entity observations, you add a column for each observation property you have defined (in addition to the other [standard required and optional columns](#obs)). The CSV file could look like this:
 
-```
+```csv
 SendingCountry,DestinationCountry,Year,Variable,Value
 country/AFG,country/SWE,2025,Index_DiplomaticRepresentation_Embassy,0.75
 country/AFG,country/CHE,2025,Index_DiplomaticRepresentation_Embassy,1
@@ -742,14 +742,14 @@ All fields that reference another node in the graph must be prefixed by `dcid:` 
 
 * If the node exists in [schema.org](https://schema.org/docs/schemas.html){: target="_blank"} (you can look them up in the **Term Finder**), use `schema`.
 * If the node exists in the core Data Commons schema, [dcschema.mcf](https://github.com/datacommonsorg/schema/blob/main/core/dcschema.mcf){: target="_blank"}, use `dcs`.
-* Otherwise, use `dcid` for all others.
+* Use `dcid` for all other nodes.
 
 ### Variable names
 
 Variable names should be no more than 80 characters. (256 characters is a hard limit.)
 * For a basic variable without `measurementQualifier` or `measurementDenominator` properties, it should look like this:
 
-  _`[measurementQualifier]_statType_[measuredProperty]_populationType[_constraintValue1_constraintValue2]`_
+  _`statType_[measuredProperty]_populationType[_constraintValue1_constraintValue2]`_
 
   Example: `GrowthRate_Amount_GrossDomesticProduction`
 
@@ -761,7 +761,7 @@ Variable names should be no more than 80 characters. (256 characters is a hard l
   * `Difference_Between_Median_Male_And_Female_Wages_AsAFractionOf_Median_Male_Wages`
 * Multiple constraint values should be ordered according to the alphabetical precedence of the property name. For example, the property `gender` precedes `race` alphabetically, so constraint value `Male` would come before constraint value `AsianAlone`. For example: `Count_Person_Male_AsianAlone`.
 
-## Search for existing entities, enums and properties
+## Search for existing entities, enums, and properties
 
 {: #search-entities}
 ### Search for existing non-geographical entity types and entities
@@ -815,9 +815,9 @@ To search using the Python APIs:
 1. Start your Python interactive environment and [create a client for Google Data Commons](/api/python/v2/index.html).
 1. Call the `Node` `fetch` method to get all nodes that are subclasses of `Enumeration`:
 
-  ```python
-  client.node.fetch(node_dcids=["Enumeration"], expression="<-subClassOf")
-  ```
+   ```python
+   client.node.fetch(node_dcids=["Enumeration"], expression="<-subClassOf")
+   ```
 
 ### Search for existing properties {#search-properties}
 
@@ -837,6 +837,6 @@ To search using the Python APIs:
 1. Start your Python interactive environment and [create a client for Google Data Commons](/api/python/v2/index.html).
 1. Call the `Node` `fetch` method to get all nodes that have the type `Property`:
 
-  ```python
-  client.node.fetch(node_dcids=["Property"], expression="<-typeOf")
-  ```
+   ```python
+   client.node.fetch(node_dcids=["Property"], expression="<-typeOf")
+   ```

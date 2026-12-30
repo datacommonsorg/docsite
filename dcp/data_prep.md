@@ -222,6 +222,7 @@ A `config.json` file specifies the following:
 * The sources and provenances of the data in the CSV files.
 * Column mappings between the CSV column headings and DCIDs.
 
+Here is the general structure of the file:
 
 <pre>
 {
@@ -254,13 +255,15 @@ A `config.json` file specifies the following:
 
 The fields are as follows:
 
-* `pattern` (required):  A single file name or a wildcard expression that identifies matching files in the current directory and/or subdirectory. Expressions use glob syntax. Here are some examples:
-    * `*` or `./*` matches all files in the current directory only
-    * `**/*` or `./**/*` matches all files in the current directory and all subdirectories. 
-    * `my_sub/*` matches all files in the `my_sub` directory only
+* `pattern` (required): A single file name or a wildcard expression that identifies matching files in the current directory and/or subdirectory. Expressions use glob syntax. Here are some examples:
+    * `*` or `./*` matches all files in the current directory only.
+    * `**/*` or `./**/*` matches all files in the current directory and all subdirectories.
+    * `my_sub/*` matches all files in the `my_sub` directory only.
     * `{schema.mcf,csv/*}` matches a file named `schema.mcf` and all files under directory `csv`.
 
-    The pattern must match both CSV and MCF files.
+    A pattern can match CSV files, MCF files, or both. Together, your input file entries must match all CSV and MCF files you want to ingest in the import.
+
+* `provenance`: Required for all input files. It specifies the provenance DCID that applies to all the observations or entities contained in the matched files.
 
 * `importType`: Specifies whether the CSV files matching the pattern contain observations or entities. (The default is `observations`.)
 
@@ -441,13 +444,13 @@ The `config.json` file would look like this:
       "provenance": "dcid:CalHCAIHospitalUtilization",
       "importType": "entities",
       "columnMappings": {
-         "dcid:typeOf": "Type",
-         "dcid:dcid": "Facility_ID",
-         "dcid:name": "Name",
-         "dcid:address": "Address",
-         "dcid:City": "City",
-         "dcid:postalCode": "Zip",
-         "dcid:County": "County",
+         "dcid:typeOf": "type",
+         "dcid:dcid": "hospitalId",
+         "dcid:name": "hospitalName",
+         "dcid:address": "hospitalAddress",
+         "dcid:City": "city",
+         "dcid:postalCode": "zip",
+         "dcid:County": "county",
          "dcid:hospitalCategory": "License_type"
     }
   },
@@ -455,10 +458,12 @@ The `config.json` file would look like this:
       "pattern": "{schema.mcf,hospital_observations.csv}",
       "provenance": "dcid:CalHCAIHospitalUtilization",
       "columnMappings": {
-         "dcid:observationAbout": "Facility_ID",
-         "dcid:observationDate": "Year",
-         "dcid:variableMeasured": "Variable",
-         "dcid:value": "Value"
+         "dcid:observationAbout": "hospital_id",
+         "dcid:observationDate": "year",
+         "dcid:variableMeasured": "variable",
+         "dcid:value": "value",
+         "dcid:unit": "unit",
+         "dcid:observationPeriod": "observationPeriod"
       }
     }
   ]

@@ -20,7 +20,7 @@ If you have determined that your data is a [good fit for Data Commons](https://d
 - If you want to maintain governance and licensing over your data, you should use your own instance.
 - If you want the widest possible visibility of your data, including direct access through Google Search, add your data to Google Data Commons.
 
-For detailed comparison on the differences between Google Data Commons and a self-hosted instance, see the [Overview](/dcp/about.html#comparison) page.
+For a detailed comparison of the differences between Google Data Commons and a self-hosted instance, see the [Overview](/dcp/about.html#comparison) page.
 
 ## Privacy and security
 

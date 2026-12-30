@@ -90,8 +90,8 @@ uvx datacommons-cli admin ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1
 > **Note:** When you combine multiple imports in the same command, they are ingested concurrently and there is no guarantee of processing order. If processing order is important because, for example, you have imports with dependencies on each other, follow the procedure in [Imports with dependencies](#dependencies) below.
 
 Depending on the amount of data being processed, the full workflow can take from 10 minutes to over an hour to complete. To view the status of the workflow beyond the preprocessing stage (if you're not running in dry run mode):
-1.  Click the `Workflow Console Link` in the CLI output. (This is always shown.)
-1.  On the Cloud Console page for the workflow execution, look for the **Executions > State** heading. When the workflow is complete, it shows **return result - succeeded**. 
+1. Click the `Workflow Console Link` in the CLI output. (This is always shown.)
+1. On the Cloud Console page for the workflow execution, look for the **Executions > State** heading. When the workflow is complete, it shows **return result - succeeded**. 
 
 If you encounter workflow failures, see [Troubleshoot problems](/dcp/troubleshoot.html) for tips on debugging configuration or data issues.
 
@@ -163,7 +163,7 @@ To update data you've already imported:
 
 ## Delete data
 
-When you remove data from an import, edges, observations and timeseries are removed from Spanner and are no longer available to the web services.
+When you remove data from an import, edges, observations, and time series are removed from Spanner and are no longer available to the Data Commons service.
 
 Deleting row-level data is straightforward: you simply remove the necessary rows from the input CSVs and rerun the ingestion workflow. You aren't changing any nodes in the graph, so you don't need to do anything else.
 
@@ -186,7 +186,7 @@ For [example 1](/dcp/data_prep.html#ex1), you would do the following:
 * Delete all definitions from the `schema.mcf` file except the provenance.
 * Remove the CSV input file (`smokers.csv`) from the `config.json` file by updating the pattern to match only `schema.mcf`.
 
-The `config.json` would look like this:
+The `config.json` file would look like this:
 
 ```json
 {

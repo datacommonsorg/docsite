@@ -67,9 +67,9 @@ The core Data Commons Platform consists of the following Google Cloud Platform s
 * [Workflows](https://cloud.google.com/workflows){: target="_blank"} – workflow orchestration system that manages the data ingestion process from Cloud Storage and Cloud Spanner end to end
 * [Dataflow](https://cloud.google.com/products/dataflow){: target="_blank"} – data processing pipeline that transforms the input data into output data
 * [Cloud Run](https://cloud.google.com/run){: target="_blank"} – application hosting for the serving stack, additional data transformation logic and embeddings generation
-* [Cloud Batch](https://cloud.google.com/batch){: target="_blank"} – additional data transformation logic
+* [Cloud Batch](https://cloud.google.com/batch){: target="_blank"} – preprocessing and data transformation jobs
 
-> **Note**: You have full control and ownership of your data. Your data is stored in a Cloud Storage bucket and a Spanner database, both of which you own and manage. Your data is never transferred to the Data Commons data stores managed by Google; see full details in this [FAQ](/dcp/faq.html#data-security). 
+> **Note:** You have full control and ownership of your data. Your data is stored in a Cloud Storage bucket and a Spanner database, both of which you own and manage. Your data is never transferred to the Data Commons data stores managed by Google; see full details in this [FAQ](/dcp/faq.html#data-security). 
 
 ## Requirements and cost
 

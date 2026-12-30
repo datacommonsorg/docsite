@@ -32,9 +32,9 @@ To make deployment changes:
 4. Run `terraform apply`.
 5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the Data Commons service as well:
 
-  ```shell
-  uvx datacommons-cli admin ingest start --imports ...
-  ```
+   ```shell
+   uvx datacommons-cli admin ingest start --imports ...
+   ```
 
    If you have only made changes affecting the Data Commons service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
 
@@ -82,7 +82,7 @@ If you'd like to copy and paste the commands below directly to a command line in
 <input type="text" id="instance" data-bind="instance" placeholder="Your DCP instance" />
 <br/>
 
-To migrate your system to the latest version of the platform, follow this procedure:
+To upgrade your system to the latest version of the platform, follow this procedure:
 
 1. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 1. Go to your project (instance) directory:
