@@ -54,7 +54,7 @@ For the following use cases, you don't need your own Data Commons:
 
 The Data Commons Platform runs entirely on Google Cloud Platform. It provides a "backend" data ingestion pipeline that transforms and loads your data into the Data Commons knowledge graph; and a "frontend" stack that serves queries for your data. Your instance is federated with the Google Data Commons so that, when a query is sent to your instance, the Data Commons service also sends calls to Google Data Commons to join the data in the response.
 
-Your instance uses data that you provide as CSV and MCF files in Cloud Storage. An ingestion pipeline converts the CSV and MCF data into the Data Commons format and stores the data in a Cloud Spanner database. 
+Your instance uses data that you provide as raw CSV files in Cloud Storage. An ingestion pipeline converts the CSV data into the Data Commons format and stores the data in a Cloud Spanner database. 
 
 The following diagram shows the architecture of Data Commons Platform.
 
