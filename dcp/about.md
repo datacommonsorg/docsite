@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Build your own Data Commons
+title: About Data Commons Platform
 nav_exclude: true
 noindex: true
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # About Data Commons Platform
+
+* TOC
+{:toc}
 
 ## Overview
 
@@ -41,13 +41,13 @@ For the following use cases, you don't need your own Data Commons:
 | Model Context Protocol (MCP) server | yes | yes |
 | REST APIs                                                   |  yes | yes |
 | Python and Pandas API wrappers                               |  yes  | yes |
-| SDMX APIs        | yes |
+| SDMX APIs        | yes | yes |
 | Interactive tools (Exploration tools, Statistical Variable Explorer, etc.) |  yes  |   no    |
 | Access controls | n/a | yes, using any supported Cloud Run mechanisms<sup>1</sup> |
 | Fine-grained data access controls<sup>2</sup> |  no | no | 
 
-1. For example, Virtual Private Cloud, Cloud IAM, and so on. Please see [Isolate your instance's network traffic](production.md#isolate) for more information on these options. 
-1. You cannot set access controls on specific data, only the entire custom site.
+1. For example, Virtual Private Cloud, Cloud IAM, and so on. Please see [Isolate your instance's network traffic](/dcp/production.html#isolate) for more information on these options. 
+1. You cannot set access controls on specific data, only the entire instance.
 
 ## System overview
 {: #system-overview}
@@ -67,17 +67,17 @@ The core Data Commons Platform consists of the following Google Cloud Platform s
 * [Workflows](https://cloud.google.com/workflows){: target="_blank"} – workflow orchestration system that manages the data ingestion process from Cloud Storage and Cloud Spanner end to end
 * [Dataflow](https://cloud.google.com/products/dataflow){: target="_blank"} – data processing pipeline that transforms the input data into output data
 * [Cloud Run](https://cloud.google.com/run){: target="_blank"} – application hosting for the serving stack, additional data transformation logic and embeddings generation
-* [Cloud Batch](https://cloud.google.com/batch){: target="_blank"} – additional data transformation logic
+* [Cloud Batch](https://cloud.google.com/batch){: target="_blank"} – data preprocessing and transformation logic
 
-> **Note**: You have full control and ownership of your data. Your data is stored in a Cloud Storage bucket and a Spanner database, both of which you own and manage. Your data is never transferred to the Data Commons data stores managed by Google; see full details in this [FAQ](/dcp/faq.html#data-security). 
+> **Note:** You have full control and ownership of your data. Your data is stored in a Cloud Storage bucket and a Spanner database, both of which you own and manage. Your data is never transferred to the Data Commons data stores managed by Google; see full details in this [FAQ](/dcp/faq.html#data-security). 
 
 ## Requirements and cost
 
-You will need a [GCP](http://console.cloud.google.com) billing account and project.
+You will need a [GCP](https://console.cloud.google.com){: target="_blank"} billing account and project.
 
 > **Note:** Data Commons does not support local development.
 
-The cost of running a Data Commons instance depends on the size of your data, the traffic you expect to receive, and the throughput you want. Data Commons runs in a single Cloud region. For a service with 5 GB of data serving 1 M queries per month, you can expect a cost of approximately $400 per month. 
+The cost of running a Data Commons instance depends on the size of your data, the traffic you expect to receive, and the throughput you want. Data Commons runs in a single Cloud region. For a service with 5 GB of data serving 1M queries per month, you can expect a cost of approximately $400 per month. 
 
 You can get precise information and cost estimation tools at [Google Cloud pricing](https://cloud.google.com/pricing){: target="_blank"}. The major cost drivers are Cloud Spanner and Cloud Run services. You will also need the following, but their cost is orders of magnitude less:
 * Cloud Storage
@@ -87,8 +87,9 @@ You can get precise information and cost estimation tools at [Google Cloud prici
 
 For a fully operational, robust production instance, you may also want:
 * Cloud Networking
-* Cloud Load balancing
+* Cloud Load Balancing
 * Cloud Memorystore for Redis
 * Cloud Monitoring
-See [Productionize your instance](production.md) for more details.
+
+See [Productionize your instance](/dcp/production.html) for more details.
 

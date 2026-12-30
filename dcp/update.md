@@ -8,21 +8,21 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Update your instance
 
+* TOC
+{:toc}
+
 ## Update deployment infrastructure
 
-Whenever you need to make changes to your deployment, including pointing to a new data input folder, changing the tag or name of the web service image, changing environment variables on the web service, you should always do so using Terraform. 
+Whenever you need to make changes to your deployment, including pointing to a new data input folder, changing the tag or name of the Data Commons services image, or changing environment variables on the Data Commons services, you should always do so using Terraform. 
 
-We recommend that you do not use Cloud Console or gcloud to edit your configuration. If you try to run Terraform again, it will override any changes you have made outside of Terraform. Make all changes inside Terraform to ensure your deployment state is synchronized at all times.
+We recommend that you do not use Cloud Console or gcloud to edit your configuration. If you try to run Terraform again, it will override any changes you have made outside of Terraform. Make all changes inside Terraform to ensure your deployment state is synchronized at all times. 
 
 **Important:** Please be sure to read the section below regarding [special resource creation variables](#handle) before proceeding.
 
-See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+See [Permission roles](/dcp/install.html#permission-roles) for the permissions needed to run this procedure.
 
 To make deployment changes:
 
@@ -30,27 +30,24 @@ To make deployment changes:
 2. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 3. Run `terraform plan` to validate the changes.
 4. Run `terraform apply`.
-5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the web service as well:
+5. If you have made data changes, rerun the data ingestion workflow, which automatically restarts the Data Commons services as well:
 
-  ```shell
-  uvx datacommons-cli admin ingest start --imports ...
-  ```
+   <pre>
+   uvx datacommons-cli admin ingest start --imports <var>IMPORT_NAMES</var></pre>
 
-   If you have only made changes affecting the web service (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
-
-To deploy several Data Commons Platform instances, in multiple environments (e.g. dev, staging, pre-prod etc.), you should use Terraform Workspaces. See [Manage multiple Terraform deployments](https://docs.datacommons.org/custom_dc/deploy_cloud.html#multiple) for details. (Substitute the Terraform modules directory with your Terraform directory.)
+   If you have only made changes affecting the Data Commons services (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
 
 ### Handle resource creation variables {#handle}
 
 Terraform maintains state across the lifecycle of a deployment. For stateful and shared resources, you need to take care in making changes, because Terraform's update behavior may be unintuitive. In particular:
 
-* `spanner_create_instance`,` storage_create_artifacts_bucket`, `spanner_create_database`. Once you have set any of these to `true` and created the resource, *do not change* them to `false` in subsequent updates to the same deployment. Terraform does not create additional instances each time you run `terraform apply`; it checks its state, sees that the resource already exists, and does not recreate it. 
+* `spanner_create_instance`, `storage_create_artifacts_bucket`, `spanner_create_database`. Once you have set any of these to `true` and created the resource, *do not change* them to `false` in subsequent updates to the same deployment. Terraform does not create additional instances each time you run `terraform apply`; it checks its state, sees that the resource already exists, and does not recreate it. 
 
     On the other hand, if you set any of these to `false` after creation, Terraform will actually destroy the resources without replacing them!  
 
     If you want to actually *recreate* any of these resources from scratch, do the following:
 
-    1. Run<code> terraform destroy -target <var>RESOURCE_NAME</var></code>.
+    1. Run <code>terraform destroy -target <var>RESOURCE_NAME</var></code>.
     2. Make any other changes to Terraform variables.
     3. Rerun `terraform apply`.
 
@@ -71,7 +68,7 @@ Terraform maintains state across the lifecycle of a deployment. For stateful and
 
 Data Commons Platform is under ongoing development, with new versions being released frequently, as well as database schema changes that require migration. All container images and the Dataflow template are versioned with the same numbering system, represented as a tag at the end of the image name; for example, <code><var>IMAGE_NAME</var>:1.1.4</code>.
 
-See [Permission roles](install.md#permission-roles) for the permissions needed to run this procedure.
+See [Permission roles](/dcp/install.html#permission-roles) for the permissions needed to run this procedure.
 
 If you'd like to copy and paste the commands below directly to a command line interface, provide the values for the following variables; this will automatically populate all occurrences.
 
@@ -82,12 +79,11 @@ If you'd like to copy and paste the commands below directly to a command line in
 <input type="text" id="instance" data-bind="instance" placeholder="Your DCP instance" />
 <br/>
 
-To migrate your system to the latest version of the platform, follow this procedure:
+To upgrade your system to the latest version of the platform, follow this procedure:
 
 1. Regenerate GCP credentials if needed (run `gcloud auth login` and `gcloud auth application-default login`).
 1. Go to your project (instance) directory:
-   <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span>
-   </pre>
+   <pre>cd <span data-var="instance"><var>Your Data Commons instance name</var></span></pre>
 1. Back up your Terraform variables file:
    ```shell
    cp terraform.tfvars terraform.tfvars.backup
@@ -102,7 +98,7 @@ To migrate your system to the latest version of the platform, follow this proced
     uvx datacommons-cli@<var>VERSION_NUMBER</var> admin init \
     --project-id "<span data-var="project"><var>Your GCP project ID</var></span>" \
     --instance-name "<span data-var="instance"><var>Your Data Commons instance name</var></span>" \
-    --force </pre>
+    --force</pre>
 1. When prompted to use the existing API key secret in Secret Manager, press `Y`.
 1. When prompted to use the existing state bucket, press `Y`.
 1. Go back to your instance directory:

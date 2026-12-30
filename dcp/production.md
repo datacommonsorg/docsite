@@ -8,15 +8,15 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
-* TOC
-{:toc}
-
 {:.no_toc}
 # Productionize your instance
 
+* TOC
+{:toc}
+
 Many of the default settings in the Terraform configuration are intended for development environments. Before you launch your application, there are a number of required and optional infrastructure features you will want to set up to ensure the robustness, performance, and security of your application. 
 
-> **Note:** You should set up a dedicated production Terraform configuration separate from development. You can use Terraform Workspaces to easily manage multiple configurations, as described in [Manage multiple deployments](https://docs.datacommons.org/custom_dc/deploy_cloud.html#multiple).
+> **Note:** You should set up a dedicated production Terraform configuration separate from development.
 
 If you'd like to copy and paste commands directly from this page to a command line interface, provide the values for the following variables; this will automatically populate all occurrences on this page.
 
