@@ -12,7 +12,7 @@ include_scripts: /assets/js/syntax_highlighting.js
 * TOC
 {:toc}
 
-In addition to the [REST](/api/rest/v2/index.html) and [Python](/api/python/v2/index.html) APIs, Data Commons Platform supports a limited version of the [SDMX](https://sdmx.org/){: target="_blank"} (Statistical Data and Metadata eXchange) [version 3.0](https://sdmx.org/wp-content/uploads/SDMx_3-0-0_Major_Changes_FINAL-1_0.pdf){: target="_blank"} standard API GET requests. For Milestone 1, the equivalent of the REST Observation API is supported: you can query to discover what data is available for given entities, and to fetch time series data (observations), both single-entity and multi-entity. 
+In addition to the [REST](/api/rest/v2/index.html) and [Python](/api/python/v2/index.html) APIs, Data Commons Platform supports a limited version of the [SDMX](https://sdmx.org/){: target="_blank"} (Statistical Data and Metadata eXchange) [version 3.0](https://sdmx.org/wp-content/uploads/SDMx_3-0-0_Major_Changes_FINAL-1_0.pdf){: target="_blank"} standard API GET requests. Currently, the equivalent of the REST Observation API is supported: you can query to discover what data is available for given entities, and to fetch time series data (observations), both single-entity and multi-entity. 
 
 > **Note:** Currently, *only* the SDMX API can be used to query multi-entity observations. You can continue to use REST and Python for single-entity observations.
 
@@ -147,7 +147,7 @@ Request:
 {: .example-box-title}
 
 <pre>
-https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/availability/dataflow/DC/DF_OBS/1.0.0/*/country?c[variableMeasured]=Index_DiplomaticRepresentation_Embassy&c[sendingCountry.containedInPlace+]=europe&c[sendingCountry.typeOf]=Country
+curl -g "https://<var>APPLICATION_URL</var>/core/api/sdmx/v3/availability/dataflow/DC/DF_OBS/1.0.0/*/sendingCountry?c[variableMeasured]=Index_DiplomaticRepresentation_Embassy&c[sendingCountry.containedInPlace+]=europe&c[sendingCountry.typeOf]=Country"
 </pre>
 
 Response:
@@ -413,7 +413,7 @@ dataflow,DC:DF_OBS(1.0.0),I,Index_DiplomaticRepresentation_Embassy,country/XKS,c
 {:.no_toc}
 #### Example 2: Get all the observations for 2 properties (sending country and destination country)
 
-This example gets all observations about about Albania as a sending country and Canada as a destination country.
+This example gets all observations about Albania as a sending country and Canada as a destination country.
 
 Request:
 {: .example-box-title}

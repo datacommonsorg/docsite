@@ -37,7 +37,7 @@ When you organize your files into directories, keep in mind the following:
 * If you want to version your import configurations, you can place old `config.json` / MCFs / CSVs under the “archives” subdirectory. 
 * When you re-ingest an import, all the observations, timeseries and edges in the same provenance are destroyed and recreated. Therefore, once you have ingested an import, be sure to always include all the same files in the import for all future ingestions.
 
-Let's look at a few illustrative examples representing possible import structures and patterns. The methods for configuring these structures are provided in [Step 6: Write your config.json file](#config).
+Let's look at a few illustrative examples representing possible import structures and patterns. The methods for configuring these structures are provided in [Step 5: Write your config.json file(s)](#config).
 
 > **Note:** In the following examples, `ingestion_base` is the equivalent of `ingestion/input` or a custom directory you specified in the `ingestion_input_path` Terraform variable. You will store your files in at least one subdirectory of this path.
 
@@ -133,14 +133,14 @@ A provenance must be linked to a specific source. Your source may already exist 
     https://api.datacommons.org/v2/node?key=<var>YOUR_API_KEY</var>&nodes=Source&property=%3C-typeOf</pre>
     If you don't find your source here, you will need to define one.
 
-You define your source(s) in MCF. For example, let's define the source of hospital data described in the [data modelling page](/dcp/data_model.html) in [Entity types and entities schema](/dcp/data_model.html#entities).
+You define your source(s) in MCF. For example, let's define the source of hospital data described in the [data modeling page](/dcp/data_model.html) in [Entity types and entities schema](/dcp/data_model.html#entities).
 
 ```
 Node: dcid:CalHCAI
 typeOf: dcs:Source
-name: "California Department of Health Access and Information"
+name: "California Department of Health Care Access and Information"
 url: "https://hcai.ca.gov/"
-description: "The California Department of Health Access and Information is part of the California Health and Human Services Agency."
+description: "The California Department of Health Care Access and Information is part of the California Health and Human Services Agency."
 ```
 
 The following fields are required:
@@ -159,7 +159,7 @@ When you link to this source in a provenance definition, you use its DCID, in th
 
 ### Define a provenance
 
-You declare provenances for your data files in an MCF file. Let's define a provenance for the adolescent smoking dataset from the World Health Organization (WHO), descibed in [data modelling page](/dcp/data_model.html) in [Statistical variables](/dcp/data_model.html#vars). In this case, the WHO is already defined as a source in Data Commons, so we don't need to redefine it.
+You declare provenances for your data files in an MCF file. Let's define a provenance for the adolescent smoking dataset from the World Health Organization (WHO), described in the [data modeling page](/dcp/data_model.html) in [Statistical variables](/dcp/data_model.html#vars). In this case, the WHO is already defined as a source in Data Commons, so we don't need to redefine it.
 
 ```
 Node: dcid:WHOPrevalenceOfAdolescentSmoking
@@ -171,27 +171,27 @@ url: "https://platform.who.int/data/maternal-newborn-child-adolescent-ageing/ind
 sourceDataUrl: "https://platform.who.int/data/maternal-newborn-child-adolescent-ageing/indicator-explorer-new/MCA/prevalence-of-current-cigarette-smoking-among-adolescents"
 ```
 
-And here's an example for the California hospitals data described in descibed in [data modelling page](/dcp/data_model.html) in [Entity types and entities schema](/dcp/data_model.html#entities).
+And here's an example for the California hospitals data described in the [data modeling page](/dcp/data_model.html) in [Entity types and entities schema](/dcp/data_model.html#entities).
 
 ```
 Node: dcid:CalHCAIHospitalUtilization
 typeOf: dcs:Provenance
 source: dcid:CalHCAI
-name: "Prevalence of current cigarette smoking among adolescents"
+name: "Hospital Annual Utilization Report"
 description: "Annual utilization data reported by hospitals contains basic licensing information including bed classifications; patient demographics including occupancy rates, the number of discharges and patient days by bed classification, and the number of live births; as well as information on the type of services provided including the number of surgical operating rooms, number of surgeries performed (both inpatient and outpatient), the number of cardiovascular procedures performed, and licensed emergency medical services provided."
 url: "https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report"
 sourceDataUrl: "https://data.chhs.ca.gov/dataset/1902083c-f16a-434d-b8ac-f7a573a305df/resource/355051b2-a10c-4429-9da6-69edc65b7834/download/hosp25_util_data_final.xlsx"
 license: "https://data.chhs.ca.gov/pages/terms"
-citation: "Department of Health Care Access and Information, (HCAI) Hospital Annual Utilization Report"
+citation: "Department of Health Care Access and Information (HCAI), Hospital Annual Utilization Report"
 ```
 
-The following fields are required:
+The following fields are required (some metadata fields are omitted from the examples above for brevity):
 
-* Node: The DCID of the provenance you are defining.
+* `Node`: The DCID of the provenance you are defining.
 * `typeOf`: This must be `dcs:Provenance`.
 * `name`: A human-readable name. For example: `"Current Population Survey (CPS) Monthly Labor Force Statistics"`.
-* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity granularity (e.g. national, state, county, census tract). For example: `"Monthly and annual Consumer Price Index (CPI) datasets across US national, regional, and metropolitan area levels, produced by the U.S. Bureau of Labor Statistics (BLS)."`
-* `source`: The provider of the data, using its DCID. This may be a source that already exists in base Data Commons, like the OECD in this example. If there is no suitable existing source, you need to define one, as described above and then refer to it here.
+* `description`: A 1-2-sentence description of the table and metrics covered, the table ID and edition, the coverage (e.g. specific country or global) and granularity (e.g. national, state, county, census tract). For example: `"Monthly and annual Consumer Price Index (CPI) datasets across US national, regional, and metropolitan area levels, produced by the U.S. Bureau of Labor Statistics (BLS)."`
+* `source`: The provider of the data, using its DCID. This may be a source that already exists in base Data Commons, like the WHO in the first example above. If there is no suitable existing source, you need to define one, as described above and then refer to it here.
 * `url`: The public landing page that embeds the data or refers to a downloadable artifact. It must include the prefix, i.e. http(s). For example: `"https://www.bls.gov/cpi/"`.
 * `sourceDataUrl`: The URL of a direct download or API call. It must include the prefix, i.e. http(s). For example: `"https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"`.
 * `citation`: The publisher citation (organization, edition, table title/ID and URL). For example: `"U.S. Bureau of Labor Statistics, Consumer Price Index, https://www.bls.gov/cpi/"`.
@@ -201,19 +201,19 @@ The following fields are required:
 You can also include the following optional metadata:
 
 * `descriptionUrl`: Metadata, codebook, or methodology page that describes the data. Recommended.
-* `earliestObservationDate` and/or `latestObservationDate`: This should be in ISO format, i.e. *YYYY*, *YYYY*-*MM*, or *YYYYY*-*MM*-*DD*
+* `earliestObservationDate` and/or `latestObservationDate`: This should be in ISO format, i.e. *YYYY*, *YYYY*-*MM*, or *YYYY*-*MM*-*DD*
 
-## Step 4: Define nodes in MCF
-
-See [Model your data](/dcp/data_model.html) for details.
-
-## Step 5: Prepare CSV files
+## Step 3: Define nodes in MCF
 
 See [Model your data](/dcp/data_model.html) for details.
 
-Your files can have any column headings you want; you will map them to DCIDs, as described in [Step 6: Write your config.json file](#config). Columns can be in any order.
+## Step 4: Prepare CSV files
 
-## Step 7: Write your config.json file(s) {#config}
+See [Model your data](/dcp/data_model.html) for details.
+
+Your files can have any column headings you want; you will map them to DCIDs, as described in [Step 5: Write your config.json file(s)](#config). Columns can be in any order.
+
+## Step 5: Write your config.json file(s) {#config}
 
 Each `config.json` file (in separate directories) defines a self-contained "import" so that you can control which files to ingest at a given time.
 
@@ -242,8 +242,8 @@ Here is the general structure of the file:
         # The following mappings apply to an entities import:
          "dcid:dcid": "<var>COLUMN_HEADING</var>",
          "dcid:typeOf": "<var>COLUMN_HEADING</var>",
-         "dcid:<var>EXISTING_ENTITY_TYPE</var>": "<var>COLUMN_HEADING3</var>",
-         "dcid:<var>EXISTING_ENTITY_TYPE</var>": "<var>COLUMN_HEADING4</var>",
+         "dcid:<var>PROPERTY</var>": "<var>COLUMN_HEADING3</var>",
+         "dcid:<var>PROPERTY</var>": "<var>COLUMN_HEADING4</var>",
          ...,
       },
       "ignoreColumns": [ "<var>COLUMN_HEADING1</var>", "<var>COLUMN_HEADING2</var>" ], # Required if there are additional columns in the CSV files. 
@@ -264,13 +264,13 @@ The fields are as follows:
 
     The pattern must match both CSV and MCF files.
 
-* `provenance`:  Required for all input files (including MCF files). It applies to all the observations contained in the matched files.
+* `provenance`: Required for all input files. It applies to all the observations contained in the matched files.
 
 * `importType`: Specifies whether the CSV files matching the pattern contain observations or entities. (The default is `observations`).
 
 * `columnMappings`: Required for CSV files. It maps heading columns in the matched CSV files to DCIDs. (It is not needed for MCF files.) 
    * For observations imports, the first 3 mappings are always required, regardless of the number of entities. At least one entity mapping must be present. Additional entity mappings are required for each custom observation property present in your CSVs. The _ENTITY_ is `dcid:observationAbout` or <code>dcid:<var>CUSTOM_OBSERVATION_PROPERTY_NAME</var></code> you have defined in MCF.
-   * For entities imports, the first 2 mappings are always required, and mappings are required for all remaining columns. (If there is no existing entity type to which to map your heading, you will need to [create one](/dcp/data_model.html#entity-types-schema).)
+   * For entities imports, the first 2 mappings are always required, and mappings are required for all remaining columns. (If there is no existing property to which to map your heading, you will need to [create one](/dcp/data_model.html#props).)
    
 * `ignoreColumns`: Required if any of the CSV files have additional columns that are not listed in the column mappings. Not needed otherwise.
 
@@ -281,7 +281,7 @@ In the following examples, all files constitute a single import.
 {:.no_toc}
 #### Example 1: 1 MCF file, 1 CSV file, 1 provenance, single directory {#ex1}
 
-The following example uses the smokers sample from the [data modelling page](/dcp/data_model.html#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the the files are organized into the same directory, as follows:
+The following example uses the smokers sample from the [data modeling page](/dcp/data_model.html#vars). There is a single MCF file that defines all nodes (variables, provenances) for all observations. Let's say the files are organized into the same directory, as follows:
 
 
 ```
@@ -314,7 +314,7 @@ The config.json file would be as follows:
 {:.no_toc}
 #### Example 2: Column mappings for multi-entity observations
 
-Using the example diplomatic relationships dataset described in [data modelling page](/dcp/data_model.html#multi) involving a multi-entity variable, the column mappings would look like this:
+Using the example diplomatic relationships dataset described in the [data modeling page](/dcp/data_model.html#multi) involving a multi-entity variable, the column mappings would look like this:
 
 ```
 ...
@@ -331,7 +331,7 @@ Using the example diplomatic relationships dataset described in [data modelling 
 {:.no_toc}
 #### Example 3: 2 specific MCF files, 2 CSV files, 2 provenances, 2 subdirectories {#ex3}
 
-This example reuses the OECD sample in the [Data Commons Github repo](https://github.com/datacommonsorg/datacommons/tree/main/samples/OECD_wage_data){: target="_blank"}, but separates the 
+This example reuses the OECD sample in the [Data Commons GitHub repo](https://github.com/datacommonsorg/datacommons/tree/main/samples/OECD_wage_data){: target="_blank"}, but separates the 
 2 provenances into subdirectories, which is a common (and recommended) design pattern.
 
 ```
@@ -345,7 +345,7 @@ my_import_directory /
    |– gender_wage_gap.csv 
 ```
 
-The `config.json `file would look like this:
+The `config.json` file would look like this:
 
 ```json
 {
@@ -391,7 +391,7 @@ my_import_directory /
    |– gender_wage_gap.csv 
 ```
 
-The `config.json `file would look like this:
+The `config.json` file would look like this:
 
 ```json
 {
@@ -422,9 +422,9 @@ The `config.json `file would look like this:
 ```
 
 {:.no_toc}
-#### Example 5: 1 MCF file, 1 observation + 1 entity CSV files, 1 provenance, single directory
+#### Example 5: 1 MCF file, 1 observation + 1 entity CSV files, 1 provenance, single directory {#ex5}
 
-If you're importing both entity and CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modelling page](/dcp/data_model.html#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both variables and observations. Let's say the the files are organized into the same directory, as follows:
+If you're importing both entity and CSV files, each needs its own input file declaration. This example uses the hospitals data sample from the [data modeling page](/dcp/data_model.html#entities). There is a single MCF file that defines all nodes (source, provenance, entity types, enums, and variables) for both variables and observations. Let's say the files are organized into the same directory, as follows:
 
 ```
 ingestion_base /
@@ -435,7 +435,7 @@ ingestion_base /
     |- hospital_observations.csv
 ```
 
-The `config.json `file would look like this:
+The `config.json` file would look like this:
 
 ```json
 {
@@ -459,7 +459,7 @@ The `config.json `file would look like this:
       "pattern": "{schema.mcf,hospital_observations.csv}",
       "provenance": "dcid:CalHCAIHospitalUtilization",
       "columnMappings": {
-         "dcid:observationAbout": "FacilityID",
+         "dcid:observationAbout": "Facility_ID",
          "dcid:observationDate": "Year",
          "dcid:variableMeasured": "Variable",
          "dcid:value": "Value"

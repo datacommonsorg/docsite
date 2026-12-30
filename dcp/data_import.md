@@ -50,7 +50,7 @@ terraform output storage_artifacts_bucket_name
 terraform output ingestion_input_path
 ```
 
-Here we give gcloud commands for uploading files from a local directory or transferring files from another Cloud Storage bucket and/or directory. To transfer files from other source types, you can use the Cloud Console to do so; go to <code>https://console.cloud.google.com/storage/browser/<span data-var="bucket"><var>Your GCS bucket</var></span></code>and select **Transfer** > **Transfer in**.
+Here we give gcloud commands for uploading files from a local directory or transferring files from another Cloud Storage bucket and/or directory. To transfer files from other source types, you can use the Cloud Console to do so; go to <code>https://console.cloud.google.com/storage/browser/<span data-var="bucket"><var>Your GCS bucket</var></span></code> and select **Transfer** > **Transfer in**.
 
 > **Note:** As part of the import process, you must add a subdirectory under the ingestion base path. You can create it in the same command as uploading your files below. Alternatively, you can create it as a first step by running the following command:
   <pre>gcloud storage folders create gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/<var>INGESTION_BASE</var>/<var>IMPORT_FOLDER</var></pre>
@@ -80,7 +80,7 @@ uvx datacommons-cli admin ingest start --imports ALL_IMPORTS | <var>IMPORT_PATH1
 </pre>
 
 * `--imports` (required): Lists out the imports you want to ingest on this run. Specify either of the following arguments:
-  * _`IMPORT_PATH`_ is the name of a directory containing a `config.json` file, relative to the value of the `ingestion_input_path` Terraform variable. So, for example, if you provide a single `config.json` file in `ingestion/input/myimport`, you would specify `--imports myimport`. To ingest multiple imports, specify comma-separated directory names; for example `–-imports import1,import2`. 
+  * _`IMPORT_PATH`_ is the name of a directory containing a `config.json` file, relative to the value of the `ingestion_input_path` Terraform variable. So, for example, if you provide a single `config.json` file in `ingestion/input/myimport`, you would specify `--imports myimport`. To ingest multiple imports, specify comma-separated directory names; for example `--imports import1,import2`. 
   * `ALL_IMPORTS` ingests all data imports.
 
 * `--dry-run` (optional): Runs only the preprocessing stage of the ingestion workflow. Without this option, the entire workflow is run, including Dataflow and postprocessing stages. This option is strongly recommended, along with the `--wait` option, when you are first developing and testing out your data. It generally completes in minutes, allowing for quick and easy debugging of common configuration errors.
@@ -141,7 +141,7 @@ To ensure that the entities in the shared schema are created _before_ dependent 
 To verify that the data has been imported correctly:
 
 1. Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INSTANCE</var>/databases/<var>DATABASE</var>/details/table</code>.
-2. From the list of tables, click the **Timeseries** table link.
+2. From the list of tables, click the **TimeSeries** table link.
 3. From the left pane menu, click **Data** to view data.
 
 To issue SQL or GQL queries, go back to the table details page and click **Spanner Studio**. Select a table and click the **+** button in the right-hand pane to enter queries. Use the following tables:
@@ -167,12 +167,12 @@ When you remove data from an import, edges, observations and timeseries are remo
 
 Deleting row-level data is straightforward: you simply remove the necessary rows from the input CSVs and rerun the ingestion workflow. You aren't changing any nodes in the graph, so you don't need to do anything else.
 
-For removing a subset of file data or all data from an import, you also need to remove the relevant nodes and edges from the graph. (You shouldn't keep dangling nodes/edges in the graph.) To do so, follow this general procedure: 
+For removing a subset of file data or all data from an import, you also need to remove the relevant nodes and edges from the graph. (You shouldn't keep dangling nodes/edges in the graph.)
 
 The general procedure for deleting data at the file level is as follows:
 
 1. For the relevant import, delete all nodes (statistical variables, entities, properties, statistical variable groups) from the schema MCF file(s) that pertain to the CSV observation file(s) you want to remove — _except_ the provenance definition. See below for examples.
-2. In the `config.json `file, remove the entries for the CSV files to remove. You may need to revise patterns to no longer match those files. See below for examples. 
+2. In the `config.json` file, remove the entries for the CSV files to remove. You may need to revise patterns to no longer match those files. See below for examples. 
 3. [Upload the new/updated files to Cloud Storage](#upload).
 4. [Run the ingestion workflow](#workflow) as usual.
 
@@ -183,8 +183,8 @@ The general procedure for deleting data at the file level is as follows:
 
 For [example 1](/dcp/data_prep.html#ex1), you would do the following:
 
-* Delete all definitions from the `schema.mcf` file except the provenance. 
-* Remove the CSV input files from the `config.json` file. 
+* Delete all definitions from the `schema.mcf` file except the provenance.
+* Remove the CSV input file (`smokers.csv`) from the `config.json` file by updating the pattern to match only `schema.mcf`.
 
 The `config.json` would look like this:
 
@@ -193,101 +193,34 @@ The `config.json` would look like this:
   "inputFiles": [
     {
       "pattern": "schema.mcf",
-      "provenance": "dcid:UN_WHO"
+      "provenance": "dcid:WHOPrevalenceOfAdolescentSmoking"
     }
   ]
-} 
+}
 ```
 
 {:.no_toc}
 #### Example 2: Delete all data from an import with 2 data-specific MCFs
 
-For [example 3](/dcp/data_prep.html#ex3) above, you would do the following:
+For [example 3](/dcp/data_prep.html#ex3), you would do the following:
 
-* Delete all the definitions from the MCF files in the subdirectories (`provenance1/schema1.mcf` and `provenance2/schema2.mcf`), except the provenances. 
+* Delete all the definitions from the MCF files in the subdirectories (`annual_average_wages/annual_average_wages.mcf` and `gender_wage_gap/gender_wage_gap.mcf`), except the provenances.
 * Revise the input file patterns in `config.json` to only reference the MCF files.
 
 The `config.json` would look like this:
 
 ```json
 {
-  "includeInputSubdirs": true,
   "inputFiles": [
     {
-      "pattern": "provenance1/schema1.mcf",
+      "pattern": "annual_average_wages/annual_average_wages.mcf",
       "provenance": "dcid:OECDWages"
-     },
+    },
     {
-      "pattern": "provenance2/schema2.mcf",
+      "pattern": "gender_wage_gap/gender_wage_gap.mcf",
       "provenance": "dcid:OECDGenderWageGap"
     }
   ]
 }
 ```
 
-{:.no_toc}
-#### Example 3: Delete one CSV file from an import with 1 shared MCF 
-
-For [example 1](/dcp/data_prep.html#ex1), let's assume you want to remove `smokers_single_entity.csv`.
-
-You would do the following:
-
-* Delete any nodes (statistical variables, entities, properties, provenances) in `schema.mcf` that are solely associated with `smokers_single_entity.csv`. 
-* Remove the `smokers_single_entity.csv` entry from the `config.json` file. 
-
-The `config.json` file would look like this:
-
-```json
-{
-  "inputFiles": [
-    {
-      "pattern": "schema.mcf",
-      "provenance": "dcid:UN_WHO"
-     },
-    {
-      "pattern": "smokers_multi_entity.csv",
-      "provenance": "dcid:UN_WHO",
-      "columnMappings": {
-        "dcid:variableMeasured": "variable",
-        "dcid:SourceCountry": "SourceCountry",
-        "dcid:DestinationCountry": "DestinationCountry",
-        "dcid:observationDate": "year",
-        "dcid:value": "value"
-      }
-    }
-  ]
-}
-```
-
-{:.no_toc}
-#### Example 4: Delete 1 CSV file in an import with 1 shared MCF and 2 data-specific MCFs
-
-For [example 4](/dcp/data_prep.html#ex4), let's assume you want to remove the file `single_entity_files/smokers_single_entity.csv`. To do so, you would:
-
-* Remove the file `single_entity_files/single_entity_schema.mcf`.
-* Remove the entry for `single_entity_files/smokers_single_entity.csv` in the `config.json` file.
-
-The config.json would look like this:
-
-```json
-{
-  "includeInputSubdirs": true,
-  "inputFiles": [
-    {
-      "pattern": "shared.mcf",
-      "provenance": "dcid:UN_WHO"
-    },
-    {
-      "pattern": "multi_entity_files/*",
-      "provenance": "dcid:UN_WHO",
-      "columnMappings": {
-        "dcid:variableMeasured": "variable",
-        "dcid:SourceCountry": "SourceCountry",
-        "dcid:DestinationCountry": "DestinationCountry",
-        "dcid:observationDate": "year",
-        "dcid:value": "value"
-      }
-    }
-  ]
-}
-```
