@@ -30,7 +30,7 @@ Terraform manages the deployment of all GCP service accounts, resources, and sec
 
 ### Permission roles
 
-To install Data Commons, you must have the Project IAM Admin or Owner role on your GCP project, or all of the following:
+To install Data Commons, you must have the IAM Admin or (legacy) Owner role on your GCP project, or all of the following:
 
 * [Service Usage Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage){: target="_blank"}  – to enable Cloud APIs
 * [Service Account Admin](https://docs.cloud.google.com/iam/docs/service-accounts-create){: target="_blank"} – to create service accounts
@@ -213,7 +213,7 @@ gcloud projects add-iam-policy-binding "<span data-var="project"><var>Your GCP p
 Terraform creates a project-wide [service account](https://docs.cloud.google.com/iam/docs/service-account-overview){: target="_blank"} to run the data ingestion workflow:
 <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf-sa@<span data-var="project"><var>Your GCP project ID</var></span>.iam.gserviceaccount.com</code>.
 
-To run the `uvx datacommons-cli admin ingest start` command, you need to impersonate this service account using your own credentials. To do so, create an IAM binding giving your account the Token Creator role:
+To run the command to start a workflow, you need to impersonate this service account using your own credentials. To do so, create an IAM binding giving your account the Token Creator role:
 
 1. Optionally, from your Terraform directory, run the following to get the name of the service account:
    ```shell
@@ -265,7 +265,7 @@ The MCP server is identical to the one [hosted in Google Data Commons](/mcp/inde
 | **Option** | **Default** | **Description** |
 |-----------|------------|----------------|
 | `datacommons_services_mcp_search_scope` | `base_and_custom` | This controls the datasets (Google and/or custom) that are searched in response to AI queries. If you would like to search only your data, set this to `custom_only`. |
-| `datacommons_services_mcp_instructions_path` | `null` | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions). |
+| `datacommons_services_mcp_instructions_path` | null | This allows you to provide customized instructions for the server tools. For details, see [below](#instructions). |
 
 {: #instructions}
 ### Provide custom instructions for the server
