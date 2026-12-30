@@ -8,11 +8,12 @@ include_scripts:
   - /assets/js/syntax_highlighting.js
 ---
 
+{:.no_toc}
+# Install Data Commons Platform
+
 * TOC
 {:toc}
 
-{:.no_toc}
-# Install Data Commons Platform
 
 Installing Data Commons Platform creates a completely new deployment in Google Cloud Platform. It has no effect on existing Custom Data Commons deployments.
 
@@ -20,27 +21,29 @@ Terraform manages the deployment of all GCP service accounts, resources, and sec
 
 ## Prerequisites
 
-* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the [Service Usage API enabled](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"}.
+* You must have a [GCP](https://cloud.google.com/docs/get-started){: target="_blank"} billing account and project, with the following APIs enabled:
+   * [Service Usage API](https://docs.cloud.google.com/service-usage/docs/set-up-development-environment){: target="_blank"}
+   * [Secret Manager API](https://cloud.google.com/secret-manager/docs/configuring-secret-manager){: target="_blank"}
 * You must have a Data Commons API key. If you haven't obtained one yet, go to [https://apikeys.datacommons.org](https://apikeys.datacommons.org/){: target="_blank"} and request a key for the `api.datacommons.org` domain.
 * Install [gcloud CLI](https://cloud.google.com/sdk/docs/install-sdk){: target="_blank"} on your local machine. 
-* Install [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform){: target="_blank"} on your local machine. Terraform is used to automate the setup steps of all the components.
+* Install the latest version of [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform){: target="_blank"} on your local machine. Terraform is used to automate the setup steps of all the components.
 * Install [uv](https://docs.astral.sh/uv/getting-started/installation/){: target="_blank"} on your local machine. uv is used to manage Python packages and is recommended for running the Data Commons CLI.  
 
 ### Permission roles
 
-To install Data Commons, you must have the IAM Admin or (legacy) Owner role on your GCP project, or all of the following:
+To install Data Commons, you must have the Project IAM Admin or Owner role on your GCP project, or all of the following:
 
 * [Service Usage Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage){: target="_blank"}  – to enable Cloud APIs
 * [Service Account Admin](https://docs.cloud.google.com/iam/docs/service-accounts-create){: target="_blank"} – to create service accounts
 * [Project IAM Admin](https://docs.cloud.google.com/resource-manager/docs/access-control-proj){: target="_blank"} – to create bindings between service accounts and resources
 * [API Keys Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage#serviceusage.apiKeysAdmin){: target="_blank"} - to create and manage the Maps API key
 * [Storage Admin](https://docs.cloud.google.com/storage/docs/access-control/iam-roles){: target="_blank"} – to create Cloud Storage buckets and folders
-* [Spanner Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner){: target="_blank"}  – to create Cloud Spanner instances and databases
+* [Spanner Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner){: target="_blank"} – to create Cloud Spanner instances and databases
 * [BigQuery Connection Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery){: target="_blank"} – to create a BigQuery connection to Spanner, for federated queries
-* [Workflow Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/workflows){: target="_blank"} – to create Cloud Workflows
-* [Run Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/run) – to create[ Cloud Run services and jobs](https://docs.cloud.google.com/iam/docs/roles-permissions/secretmanager){: target="_blank"}
+* [Workflows Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/workflows){: target="_blank"} – to create Cloud Workflows
+* [Cloud Run Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/run){: target="_blank"} – to create [Cloud Run services and jobs](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run){: target="_blank"}
 * [Secret Manager Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/secretmanager){: target="_blank"} – to create and manage secrets
-* (Optional) [Memory Redis Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/redis){: target="_blank"} – to create a Memorystore for Redis instance + [Serverless VPC Access Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/vpcaccess) – to create a [virtual private connection](https://docs.cloud.google.com/vpc/docs/serverless-vpc-access){: target="_blank"} to send traffic between Cloud Run services and Memorystore
+* (Optional) [Memorystore Redis Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/redis){: target="_blank"} – to create a Memorystore for Redis instance + [Serverless VPC Access Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/vpcaccess){: target="_blank"} – to create a [virtual private connection](https://docs.cloud.google.com/vpc/docs/serverless-vpc-access){: target="_blank"} to send traffic between Cloud Run services and Memorystore
 
 ## Step 1: Authenticate to Google Cloud Platform {#step1}
 
@@ -55,30 +58,37 @@ This step does the following:
 
 * Creates a subdirectory to store Terraform modules and scripts
 * Creates a basic `terraform.tfvars` configuration file in the subdirectory
-* By default, stores Terraform state files remotely, in a Google Cloud Storage bucket. You can provide an existing bucket in the same project that you are using for Terraform state files, or create a new one.  You can disable remote state management, in which case state files are saved locally. However, to ensure that state is maintained correctly across multiple administrators, we _strongly_ recommend that you keep the default option.
+* Creates and stores a secret for your Data Commons API key in Google Cloud Secret Manager.
+* By default, stores Terraform state files remotely, in a Google Cloud Storage bucket. You can provide an existing bucket in the same project that you are using for Terraform state files, or create a new one. You can disable remote state management, in which case state files are saved locally. However, to ensure that state is maintained correctly across multiple administrators, we _strongly_ recommend that you keep the default option.
 
-1. From any project directory where you will store and run Terraform script, run the following command:
+1. Optionally, to enable the CLI to pick up your API key from your environment, set it as an environment variable:
+   <pre>
+   export DC_API_KEY=<var>YOUR_API_KEY</var>
+   </pre>
+1. From any project directory where you would like to store and run the Terraform scripts, run the following command:
 
     <pre>
-    uvx datacommons-cli admin init \ 
+    uvx datacommons-cli admin init \
     --project-id "<var>YOUR_GOOGLE_CLOUD_PROJECT_ID</var>" \
     --instance-name "<var>INSTANCE_NAME</var>" \
-    --dc-api-key "<var>YOUR_DATA_COMMONS_API_KEY</var>" \
     [--no-tf-remote-state] | [--tf-state-bucket "<var>BUCKET_NAME</var>"] \
-    [--tf-state-bucket-location "<var>REGION</var>" ]
+    [--tf-state-bucket-location "<var>REGION</var>"]
     </pre>
 
-    * _`INSTANCE_NAME`_ should be a meaningful name that will be used as a prefix for various resource names. If you intend to set up multiple deployments (e.g. "staging", "production", etc.), it's a good idea to include the environment in the name.
+    * _`INSTANCE_NAME`_ should be a meaningful name that will be used as a prefix for various resource names. It is also used as the name of the subdirectory that is created. If you intend to set up multiple deployments (e.g. "staging", "production", etc.), it's a good idea to include the environment in the name. 
 
         > **WARNING:** You _must_ provide a name that is different from any Terraform namespaces you have used previously, to avoid destroying or corrupting existing components.
 
-    * To reuse an existing bucket, or to create a new bucket with a specified name, provide a bucket name with `–-tf-state-bucket`. If you omit this flag, the tool creates a new bucket using the format <code><var>INSTANCE_NAME</var>-datacommons-data-<var>PROJECT_ID</var></code>.
+    * To reuse an existing bucket, or to create a new bucket with a specified name, provide a bucket name with `--tf-state-bucket`. If you omit this flag, the tool creates a new bucket using the format <code><var>INSTANCE_NAME</var>-datacommons-data-<var>PROJECT_ID</var></code>.
 
     * If you are creating a new bucket, by default it is created in the `US` location, which is a [multi-region zone](https://docs.cloud.google.com/storage/docs/locations#location-dr){: target="_blank"}. To specify an alternate location, use `--tf-state-bucket-location`. (See [Bucket locations -- Cloud Storage](https://docs.cloud.google.com/storage/docs/locations){: target="_blank"} for supported locations.)
 
+1. When prompted to create the state file bucket, press `Y` to proceed.
+1. If you didn't set your Data Commons API key as an environment variable, enter it when prompted.
+
     A new subdirectory is created named according to your instance name, and a basic `terraform.tfvars` file is created with required variables set. 
 
-2. Check the defaults set in the following files:
+1. Check the defaults set in the following files:
 
     <pre>
     cd <var>INSTANCE_NAME</var>
@@ -87,6 +97,7 @@ This step does the following:
 
 If you're happy with the settings as they are, you can skip ahead to step 4. More likely, you will want to change some of the default settings in step 3 before proceeding.
 
+> **Tip:** Once your instance Terraform directory is created, whenever you run the Data Commons CLI, if you run it from that directory, you can omit the `--project-id` and `--instance-name` flags. If you run it from any other directory, you will always need to add those flags. Throughout this documentation, we will use the short form.
 
 ## Step 3: Set/edit optional Terraform variables
 
@@ -102,15 +113,15 @@ Here are some variables you may wish to modify:
 
 | **Option** | **Default** | **Description** |
 | :----------|:------------|:----------------|
-| `region` | `"us-central1"`, close to the base Data Commons deployment | The data center locations where your Data Commons resources are provisioned. If you want to set this to a different value, for a list of supported regions, see [Geography and regions](https://docs.cloud.google.com/docs/geography-and-region){: target="_blank"}. |
-| `storage_create_artifacts_bucket` | `true` | Create a new Cloud Storage bucket to store your CSV, MCF and `config.json` files.<br/>If you already have a bucket in the same project that you want to reuse, set this to `false` and provide the name of your bucket using `storage_artifacts_bucket_name`.<br/>**Note:** We do not recommend reusing a bucket in which you have previously stored Data Commons data.This risks unintended data corruption or deletion. | 
+| `region` | `"us-central1"`, close to the base Data Commons deployment | The data center location where your Data Commons resources are provisioned. If you want to set this to a different value, for a list of supported regions, see [Geography and regions](https://docs.cloud.google.com/docs/geography-and-regions){: target="_blank"}. |
+| `storage_create_artifacts_bucket` | `true` | Create a new Cloud Storage bucket to store your CSV, MCF and `config.json` files.<br/>If you already have a bucket in the same project that you want to reuse, set this to `false` and provide the name of your bucket using `storage_artifacts_bucket_name`.<br/>**Note:** We do not recommend reusing a bucket in which you have previously stored Data Commons data. This risks unintended data corruption or deletion. | 
 | `ingestion_input_path` | `"ingestion/input"` | The Cloud Storage folder where you will store your input files (MCF, CSV, `config.json`). |
 | `spanner_create_instance` | `true` | Creates a new Cloud Spanner instance. If you want to reduce costs, and already have a Spanner instance that you want to reuse, set this to `false` and provide the name of the instance using `spanner_instance_id`.<br/>**Note:** If you are creating multiple deployments, e.g. dev and prod, we recommend that you reuse a single instance (but not a database): set this to `false` for all other deployments. |
-| `spanner_create_bigquery_reservation` | `true` | Data Commons uses [BigQuery federated queries](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro){: target="_blank"} internally to write data to Spanner. The first time you create a deployment in a given region, set this to `true` to create a BigQuery capacity reservation.<br/>**Important!** The reservation must only be created *once*, for the first deployment instance.There can only be one reservation per project per region. If another is created in the same deployment or other deployments in the same project/region, the ingestion pipeline will fail. On the other hand, if you set the variable to `false` after creation, Terraform will destroy it and break other deployments. The solution is to remove the resource from Terraform tracking in the first deployment; please see [Handle resource creation special variables](#handle) for procedures. |
-| `enable_redis` | `false` | Google Cloud [Memorystore for Redis](https://docs.cloud.google.com/memorystore/docs/redis/memorystore-for-redis-overview){: target="_blank"} is a caching service that speeds up website and API performance. We recommend keeping it disabled during development. When you launch to production, depending on your traffic load, you may wish to enable it. | 
-| `stateful_deletion_protection`  | `false` | Determines whether you will be allowed to destroy your "stateful" resources which are Spanner, and the artifacts GCS bucket. We recommend setting this to `true` for production. | 
-| `stateless_deletion_protection` |  `false` | Determines whether you will be allowed to `destroy` your "stateless" resources which are the resources that can be re-spun up with no data loss (Cloud Run Services and Jobs, Redis, Workflows). We recommend setting this to `true` for production. | 
-| `spanner_version_retention_period` | `"24h"` | The Spanner database is configured to retain data for this period. You can set this to up to `"7d"`. See [Increase the Spanner data retention period](/dcp/production.html#retention) for more information. |
+| `spanner_create_bigquery_reservation` | `true` | Data Commons uses [BigQuery federated queries](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro){: target="_blank"} internally to write data to Spanner. The first time you create a deployment in a given region, set this to `true` to create a BigQuery capacity reservation.<br/>**Important!** The reservation must only be created *once*, for the first deployment instance. There can only be one reservation per project per region. If another is created in the same deployment or other deployments in the same project/region, the ingestion pipeline will fail. On the other hand, if you set the variable to `false` after creation, Terraform will destroy it and break other deployments. The solution is to remove the resource from Terraform tracking in the first deployment; please see [Handle resource creation special variables](/dcp/update.html#handle) for procedures. |
+| `enable_redis` | `false` | Google Cloud [Memorystore for Redis](https://docs.cloud.google.com/memorystore/docs/redis/memorystore-for-redis-overview){: target="_blank"} is a caching service that speeds up API and query performance. We recommend keeping it disabled during development. When you launch to production, depending on your traffic load, you may wish to enable it. | 
+| `stateful_deletion_protection`  | `false` | Determines whether you can run `terraform destroy` against your "stateful" resources, which are Cloud Spanner and the artifacts Cloud Storage bucket. We recommend setting this to `true` for production. | 
+| `stateless_deletion_protection` |  `false` | Determines whether can run `terraform destroy` against your "stateless" resources, which can be re-spun up with no data loss (Cloud Run Services and Jobs, Redis, Workflows). We recommend setting this to `true` for production. | 
+| `spanner_version_retention_period` | `"24h"` | The Spanner database is configured to retain data for this period. You can set this to up to `"7d"`. See [Manage Spanner data retention](/dcp/production.html#retention) for more information. |
 
 ## (Optional) Step 3a: Set variable values for this page
 
@@ -134,10 +145,9 @@ If you'd like to copy and paste commands directly from this page to a command li
 This step does the following:
 
 * Creates various [service accounts](https://docs.cloud.google.com/iam/docs/service-account-overview){: target="_blank"} for your project and instance name and assigns them various permissions ([IAM roles](https://docs.cloud.google.com/iam/docs/roles-overview){: target="_blank"}).
-* Enables all necessary APIs. (For the full list of APIs enabled, see the `main.tf` file in your Terraform directory.)
-* Provisions and deploys all the infrastructure components listed in the [architecture section](index.md#architecture).
-* Stores all secrets (API keys and database passwords) in the [Cloud Secret Manager](https://cloud.google.com/secret-manager/docs/overview){: target="_blank"}.
-* Creates a URL for accessing your service in the browser.
+* Enables all remaining necessary APIs. (For the full list of APIs enabled, see the `main.tf` file in your Terraform directory.)
+* Provisions and deploys all the infrastructure components listed in the [architecture section](/dcp/about.html#system-overview).
+* References the Data Commons API key secret and stores other generated secrets (such as a Google Maps API key) in the [Cloud Secret Manager](https://cloud.google.com/secret-manager/docs/overview){: target="_blank"}.
 
 1. From the directory where your Terraform configuration is stored, run the following command one time:
     ```shell
@@ -159,7 +169,7 @@ This step does the following:
 <pre>
 terraform output [<var>VARIABLE_NAME</var>]
 </pre>
-For example, to get the live value of the variable `datacommons_services_name`, you can run:
+For example, to get the live value of the variable `datacommons_service_name`, you can run:
 
 ```shell
 terraform output datacommons_service_name
@@ -202,7 +212,7 @@ gcloud projects add-iam-policy-binding "<span data-var="project"><var>Your GCP p
 Terraform creates a project-wide [service account](https://docs.cloud.google.com/iam/docs/service-account-overview){: target="_blank"} to run the data ingestion workflow:
 <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf-sa@<span data-var="project"><var>Your GCP project ID</var></span>.iam.gserviceaccount.com</code>.
 
-To run the `datacommons admin ingest start` command, you need to impersonate this service account using your own credentials. To do so, create an IAM binding giving your account the Token Creator role:
+To run the `uvx datacommons-cli admin ingest start` command, you need to impersonate this service account using your own credentials. To do so, create an IAM binding giving your account the Token Creator role:
 
 1. Optionally, from your Terraform directory, run the following to get the name of the service account:
    ```shell
@@ -218,15 +228,15 @@ To run the `datacommons admin ingest start` command, you need to impersonate thi
 To verify that your account has been added as a principal to the service account, you can look up the details as follows:
 
 1. Go to <code>https://console.cloud.google.com/iam-admin/serviceaccounts?project=<span data-var="project"><var>Your GCP project ID</var></span></code>.
-1. From the list of service accounts, click on the <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf</code> account and select **Principals with access**. You should see your user account in the list.
+1. From the list of service accounts, click on the <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-ing-wf-sa</code> account and select **Principals with access**. You should see your user account in the list.
 
 ## Step 6: Create the Spanner schema and tables
 
-From the directory where your Terraform configuration is stored, run the following command:
+From your Terraform directory, run:
 
-```shell
+<pre>
 uvx datacommons-cli admin init-db
-```
+</pre>
 
 This command connects directly to Cloud Spanner using your authenticated credentials to execute the bundled DDL schema and apply pending migrations.
 
@@ -237,12 +247,12 @@ Go to <code>https://console.cloud.google.com/spanner/instances/<var>SPANNER_INST
 * Your <code><var>SPANNER_INSTANCE</var></code> is set by the Terraform `spanner_instance_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-instance</code>. To look it up, from your Terraform directory, you can run:
 
   ```shell
-    terraform output spanner_instance_id
+  terraform output spanner_instance_id
   ```
-* The _`DATABASE`_ is set by the Terraform `spanner_database_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-db.</code> To look it up, from your Terraform directory, you can run:
+* The _`DATABASE`_ is set by the Terraform `spanner_database_id` variable. If you didn't set this explicitly, the default is <code><span data-var="instance"><var>Your Data Commons instance name</var></span>-dc-db</code>. To look it up, from your Terraform directory, you can run:
 
   ```shell
-    terraform output spanner_database_id
+  terraform output spanner_database_id
   ```
   You should see a list of tables at the bottom of the page.
 
@@ -283,7 +293,7 @@ To provide customized instructions files:
 1. Make the desired edits to the local files.
 1. Create a Cloud Storage directory and copy the files to it. For example:
    <pre>
-   gcloud storage cp -r mcp-instructions/* gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/mcp-instructions
+   gcloud storage cp -r mcp-instructions/* gs://<span data-var="bucket"><var>Your GCS bucket</var></span>/mcp-instructions/
    </pre>
 1. In your `terraform.tfvars` file, set the `datacommons_services_mcp_instructions_path` to the top-level GCS path. For example:
    <pre>
