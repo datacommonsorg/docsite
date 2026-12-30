@@ -18,7 +18,7 @@ include_scripts:
 
 Whenever you need to make changes to your deployment, including pointing to a new data input folder, changing the tag or name of the Data Commons services image, or changing environment variables on the Data Commons services, you should always do so using Terraform. 
 
-We recommend that you do not use Cloud Console or gcloud to edit your configuration. If you try to run Terraform again, it will override any changes you have made outside of Terraform. Make all changes inside Terraform to ensure your deployment state is synchronized at all times.
+We recommend that you do not use Cloud Console or gcloud to edit your configuration. If you try to run Terraform again, it will override any changes you have made outside of Terraform. Make all changes inside Terraform to ensure your deployment state is synchronized at all times. 
 
 **Important:** Please be sure to read the section below regarding [special resource creation variables](#handle) before proceeding.
 
@@ -36,8 +36,6 @@ To make deployment changes:
    uvx datacommons-cli admin ingest start --imports <var>IMPORT_NAMES</var></pre>
 
    If you have only made changes affecting the Data Commons services (such as updating the image container tag) and want to skip running the full ingestion workflow, simply rerun `terraform apply`.
-
-To deploy several Data Commons Platform instances, in multiple environments (e.g. dev, staging, pre-prod etc.), you should use Terraform Workspaces. See [Manage multiple Terraform deployments](https://docs.datacommons.org/custom_dc/deploy_cloud.html#multiple) for details. (Substitute the Terraform modules directory with your Terraform directory.)
 
 ### Handle resource creation variables {#handle}
 
