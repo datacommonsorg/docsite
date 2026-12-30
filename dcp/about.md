@@ -23,7 +23,7 @@ Your Data Commons instance is deployed on the Google Cloud Platform (GCP).
 
 If you have the resources to develop and maintain a Data Commons instance, this is a good option for the following use cases:
 
-- You want to host your data in your own Data Commons instance, and take advantage of Data Commons APIs and AI support.
+- You want to host your data on your own website, and take advantage of Data Commons APIs and AI support.
 - You want to overlay your data with Google Data Commons data but want to maintain ownership of the Cloud deployment and data.
 - You want to overlay your private data with Google Data Commons data, and restrict access to it.
 
@@ -67,7 +67,7 @@ The core Data Commons Platform consists of the following Google Cloud Platform s
 * [Workflows](https://cloud.google.com/workflows){: target="_blank"} – workflow orchestration system that manages the data ingestion process from Cloud Storage and Cloud Spanner end to end
 * [Dataflow](https://cloud.google.com/products/dataflow){: target="_blank"} – data processing pipeline that transforms the input data into output data
 * [Cloud Run](https://cloud.google.com/run){: target="_blank"} – application hosting for the serving stack, additional data transformation logic and embeddings generation
-* [Cloud Batch](https://cloud.google.com/batch){: target="_blank"} – preprocessing and data transformation jobs
+* [Cloud Batch](https://cloud.google.com/batch){: target="_blank"} – data preprocessing and transformation logic
 
 > **Note:** You have full control and ownership of your data. Your data is stored in a Cloud Storage bucket and a Spanner database, both of which you own and manage. Your data is never transferred to the Data Commons data stores managed by Google; see full details in this [FAQ](/dcp/faq.html#data-security). 
 
