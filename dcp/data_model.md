@@ -540,7 +540,7 @@ specializationOf: dcid:Hospital
 Node: dcid:ChemicalDependencyRecoveryHospital
 typeOf: dcid:HospitalCategoryEnum
 name: "Chemical dependency recovery hospital"
-description: "A hospital that provides 24-hour inpatient care for persons who have a dependency on alcohol and/or other drugs. including basic services such as patient counseling services, and dietetic services."
+description: "A hospital that provides 24-hour inpatient care for persons who have a dependency on alcohol and/or other drugs, including basic services such as patient counseling services, and dietetic services."
 specializationOf: dcid:Hospital
 
 Node: dcid:hospitalCategory
